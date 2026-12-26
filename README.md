@@ -1,29 +1,46 @@
 # Meridian · 3D World
 
-[Explore the five worlds](https://alind1007.github.io/3D-World/)
+[Explore online](https://alind1007.github.io/3D-World/) · [Download the standalone HTML](https://github.com/Alind1007/3D-World/raw/refs/heads/main/index.html)
 
-Meridian is a free-roaming 3D experience in a single HTML file. There are no objectives, scores, or time limits.
+Choose a landscape and select **Enter world**. Meridian opens in Winter Valley. Explore at your own pace, with no scores or time limits.
 
-**Point to travel.** Move the pointer toward a place and let the camera turn and glide. The farther from center you point, the faster you move. Keep the pointer near an edge to turn continuously. Bring it back to the center to stop. On a touchscreen, hold a finger on the scene and release to stop.
+## Mac and PC
 
-Move the pointer to reveal the world selector. The circular arrow returns you to the starting view. The adjacent button toggles full screen where supported.
+Point with your mouse or trackpad to steer. Keep the pointer near the center for straight travel and move toward an edge for a faster turn. Open **Controls** to adjust steering sensitivity.
 
-| World | What to look for |
+| Input | Action |
 | --- | --- |
-| Ocean | Follow the sandy channel under the stone arch to find the wreck. Look up for sharks and a manta ray. |
-| Orbit | Fly past a solar array toward Earth's night side, the Moon and a belt of rocky debris. |
-| Valley | Trace the river through pines, wildflowers and snowy ridges. |
-| Island | Cross the shallows between two palm-covered islands. |
-| City | Follow the wet boulevard past neon towers. Head east from the starting view to reach the waterfront. |
+| W / S | Move forward / backward |
+| A / D | Strafe left / right |
+| Either Shift (⇧) | Hold to boost while moving |
+| Hold primary click | Travel forward without a keyboard |
+| Space | Toggle auto-glide for hands-free forward movement |
+| Arrow keys | Look around |
+| E / Q | Rise / descend in Ocean and Orbit |
+| R | Return to the starting view |
+| Esc or Worlds | Return to the world selector |
+
+On touchscreens, hold one finger on the scene to travel and slide it to steer. Touch with a second finger to boost. Release to stop.
+
+## Places to explore
+
+| World | Route |
+| --- | --- |
+| Coral Passage | Swim through the schools of fish toward the stone arch. The wreck lies beyond it. |
+| Earth Orbit | Pass the solar arrays and follow the asteroid belt around to the night side. |
+| Winter Valley | Follow the snowy riverbank past the cabin and across the wooden bridge. |
+| Palm Lagoon | Step onto the pier, then head across the shallows toward the smaller island. |
+| Neon Bay | Follow the boulevard and turn right at an intersection to reach the waterfront. |
 
 ## Offline use
 
-[Download index.html](https://github.com/Alind1007/3D-World/raw/refs/heads/main/index.html) and open it in a modern browser with WebGL 2 and hardware acceleration. All scripts, textures, and shaders are embedded. No server, network connection, or installation is needed after downloading.
+Download the complete `index.html` (about 36 MB) and open it in a browser with WebGL 2 and hardware acceleration. All code, textures and preview images are embedded. No installation, server or network connection is needed after downloading.
 
-The environments are generated in the browser with bounded terrain and simplified object collisions. The renderer adjusts resolution to the frame rate. A desktop GPU is recommended.
+The scenes combine procedural geometry, photographic textures, shaders and animated wildlife. They have bounded terrain and simplified collisions. A desktop GPU is recommended. The renderer adjusts resolution while exploring to reduce frame drops.
 
 ## Credits
 
-- [Three.js](https://threejs.org/) r175, MIT license included in the HTML.
-- [Poly Haven](https://polyhaven.com/) CC0 surface textures and sky panoramas. Asset names appear in the HTML.
+- [Three.js](https://threejs.org/) r175, MIT license included in the HTML. Water normal map from the Three.js examples.
+- [Poly Haven](https://polyhaven.com/) CC0 surface textures, normal maps and sky panoramas. Asset names appear in the HTML.
 - Earth, Moon and cloud maps from the [Three.js planet textures](https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets) and the [three-globe night map](https://github.com/vasturiano/three-globe/blob/master/example/img/earth-night.jpg).
+- [NASA Goddard Scientific Visualization Studio](https://svs.gsfc.nasa.gov/3895/) star map.
