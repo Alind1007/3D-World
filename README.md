@@ -4,10 +4,22 @@
 
 Meridian opens in Winter Valley. Pick a world and choose **Missions** to start a three-stage journey. You can also play **Begin the crossing** in Winter Valley, try **Ocean → Begin the dive**, or explore freely in any world.
 
-## Two new worlds
+## Emerald Basin in monsoon season
 
-- **Jungle · Emerald Basin** — Select **Jungle** or press **6** on the world selector. Watch an elephant and calf at the ford, cross the river beneath the birds and follow the spray to Mist Falls. Look for tigers beyond the trees. The animals follow animated routes and some respond when you call them with **F** at a discovery.
-- **Horror · Hollow Parish** — Select **Horror** or press **7**. Follow the lamps to the chapel and explore the cemetery and the well. **Jump scares and sudden sounds are on by default.** Uncheck the box before entering, or disable them in **Controls** before using the field journal to travel there. The setting is saved locally when available. With scares off, all missions, discoveries and treasures remain accessible.
+Select **Jungle** or press **6** on the world selector. Rain changes intensity as you explore. Look for raindrop rings on the river, watch the elephant and calf cross the ford and follow the tiger tracks into the clearing. The animals follow animated routes.
+
+Open the map with **M** and choose a discovery. Use **G** to follow the guide and **F** when you arrive.
+
+- **Crocodile Marsh** lies west of the river. Watch for backs and eyes among the lily pads. Disturb the water to bring a crocodile higher above the surface. A second swamp lies southeast of the ford.
+- **Macaque Grove** lies southwest of the ford. Look along the fallen trunk and call the troop. More monkeys perch above the river.
+
+Press **P** to freeze the scene and save a photo at either location. The journal keeps your earlier discoveries and photos.
+
+## Hollow Parish
+
+Select **Horror** or press **7**. Follow the lamps to the chapel and explore the cemetery and the well. Low fog drifts between the graves. Listen for footsteps and a heartbeat, then watch for a silhouette approaching through the mist.
+
+**Jump scares and sudden sounds are on by default.** Uncheck the box before entering, or disable them in **Controls** before using the field journal to travel there. This also disables the approaching figure and its warning sounds. The setting is saved locally when available. With scares off, all missions, discoveries and treasures remain accessible.
 
 ## Missions
 
@@ -55,7 +67,7 @@ Three silent relays guard the migration route through Coral Passage. Restore the
 
 ## Field journal
 
-Open **Journal** on the world selector and choose any of 21 landmarks to travel there in free exploration. Press **P** or tap the camera to freeze the scene. Drag to aim, adjust the zoom, choose a film look and toggle the grid. **Save PNG** downloads a clean image without the interface. Press **P** again or choose **Exit** to resume.
+Open **Journal** on the world selector and choose any of 23 landmarks to travel there in free exploration. Press **P** or tap the camera to freeze the scene. Drag to aim, adjust the zoom, choose a film look and toggle the grid. **Save PNG** downloads a clean image without the interface. Press **P** again or choose **Exit** to resume.
 
 When the landmark name appears in the viewfinder, saving also adds a small preview to the journal. Returning for a new photo replaces that preview. The collection stays in this browser when local storage is available. Photos and interaction checkmarks are separate.
 
@@ -74,7 +86,7 @@ Press **G** for a trail of lights to the next fire. Turn on **Assist** in Contro
 
 ## Map and discoveries
 
-Free exploration includes 21 interactive discoveries and 70 mission landmarks. Open the map with **M** or tap the minimap. Choose a pin or a location in the list. The blue arrow marks your position. North is up.
+Free exploration includes 23 interactive discoveries and 70 mission landmarks. Open the map with **M** or tap the minimap. Choose a pin or a location in the list. The blue arrow marks your position. North is up.
 
 - **Follow arrow** keeps you in control. The arrow points to the next turn along the dashed route. In Ocean or Orbit, watch for the rise and dive hints.
 - **Guide me** takes you along the route and turns the camera toward the discovery. Use the movement keys or press **G** to take control again.
@@ -117,14 +129,14 @@ On touchscreens, hold one finger on the scene to travel and slide it to steer. T
 | Winter Valley | Light a fire by the cabin, illuminate the bridge and reveal the aurora upstream. |
 | Palm Lagoon | Launch a sailboat, turn on the lighthouse and trigger an eruption at Ember Caldera. |
 | Neon Bay | Remix the neon, start the observation wheel and launch fireworks at the western intersection. |
-| Emerald Basin | Call the herd at Elephant Ford, release butterflies at Mist Falls and summon the tiger in the clearing. |
+| Emerald Basin | Call the herd at Elephant Ford, release butterflies at Mist Falls, summon the tiger, visit Crocodile Marsh and call the macaques. |
 | Hollow Parish | Light the windows of Hollow Chapel, wake the spirits of Raven Cemetery and seal Witch’s Well. |
 
 ## Offline use
 
-Download the complete `index.html` (about 39 MB) and open it in a browser with WebGL 2 and hardware acceleration. All code, textures and preview images are embedded, and all music and sound effects are generated by the page. No installation, server or network connection is needed after downloading.
+Download the complete `index.html` (about 41 MB) and open it in a browser with WebGL 2 and hardware acceleration. All code, textures and preview images are embedded, and all music and sound effects are generated by the page. No installation, server or network connection is needed after downloading.
 
-The scenes combine procedural geometry, photographic textures, shaders and animated wildlife. They have bounded terrain and simplified collisions. A desktop GPU is recommended. The renderer adjusts resolution while exploring to reduce frame drops.
+The elephant, tiger, macaque and crocodile use embedded 3D meshes with procedural skin and fur shaders. The scenes combine procedural geometry, photographic textures, shaders and animated wildlife. They have bounded terrain and simplified collisions. A desktop GPU is recommended. The renderer adjusts resolution while exploring to reduce frame drops.
 
 ## Credits
 
