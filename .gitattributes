@@ -1,0 +1,5 @@
+index.html -text -diff linguist-generated=true
+vendor/* -text linguist-vendored=true
+*.bin binary
+*.jpeg binary
+src/* text eol=lf
