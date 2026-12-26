@@ -4,9 +4,14 @@
 
 Meridian opens in Winter Valley. Pick a world and choose **Missions** to start a three-stage journey. You can also play **Begin the crossing** in Winter Valley, try **Ocean → Begin the dive**, or explore freely in any world.
 
+## Two new worlds
+
+- **Jungle · Emerald Basin** — Select **Jungle** or press **6** on the world selector. Watch an elephant and calf at the ford, cross the river beneath the birds and follow the spray to Mist Falls. Look for tigers beyond the trees. The animals follow animated routes and some respond when you call them with **F** at a discovery.
+- **Horror · Hollow Parish** — Select **Horror** or press **7**. Follow the lamps to the chapel and explore the cemetery and the well. **Jump scares and sudden sounds are on by default.** Uncheck the box before entering, or disable them in **Controls** before using the field journal to travel there. The setting is saved locally when available. With scares off, all missions, discoveries and treasures remain accessible.
+
 ## Missions
 
-Each world has ten missions, ten new landmarks and ten optional treasures. You can take the 50 missions in any order. A mission sends you to three places and gives you a challenge at each stop.
+Each world has ten missions, ten mission landmarks and ten optional treasures. You can take the 70 missions in any order. A mission sends you to three places and gives you a challenge at each stop.
 
 1. Choose **Missions** from the world selector or press **J** in free exploration. Select a brief to see all three stops. The preview shows the final destination.
 2. Follow the arrow or press **G** for a guided trip. Press **M** to see the gold pin on the map. In mission mode, selecting a different pin opens its brief.
@@ -22,6 +27,8 @@ The game saves each completed stage in this browser when local storage is availa
 | High passes | Cedar Mill, Cable Pass, North Observatory | Ice prism |
 | The archipelago | Rain Shrine, Fort Marlin, Moon Harbour | Gold doubloon |
 | Neon after dark | Pulse Station, Prism Walk, Cloud Bridge | Neon cassette |
+| Forest guardians | Kapok Camp, Canopy Tower, Sun Pyramid | Amber orchid |
+| The unquiet dead | Ash Crypt, Bell House, Old Infirmary | Grave key |
 
 One treasure is hidden near each new landmark. A gold diamond appears on the map as you get close. Leave the guided path and approach the object to collect it. In Ocean and Orbit you may need to rise or descend. The brief for each landmark shows whether you found its treasure.
 
@@ -48,7 +55,7 @@ Three silent relays guard the migration route through Coral Passage. Restore the
 
 ## Field journal
 
-Open **Journal** on the world selector and choose any of 15 landmarks to travel there in free exploration. Press **P** or tap the camera to freeze the scene. Drag to aim, adjust the zoom, choose a film look and toggle the grid. **Save PNG** downloads a clean image without the interface. Press **P** again or choose **Exit** to resume.
+Open **Journal** on the world selector and choose any of 21 landmarks to travel there in free exploration. Press **P** or tap the camera to freeze the scene. Drag to aim, adjust the zoom, choose a film look and toggle the grid. **Save PNG** downloads a clean image without the interface. Press **P** again or choose **Exit** to resume.
 
 When the landmark name appears in the viewfinder, saving also adds a small preview to the journal. Returning for a new photo replaces that preview. The collection stays in this browser when local storage is available. Photos and interaction checkmarks are separate.
 
@@ -67,7 +74,7 @@ Press **G** for a trail of lights to the next fire. Turn on **Assist** in Contro
 
 ## Map and discoveries
 
-Free exploration includes 15 interactive discoveries and the 50 new mission landmarks. Open the map with **M** or tap the minimap. Choose a pin or a location in the list. The blue arrow marks your position. North is up.
+Free exploration includes 21 interactive discoveries and 70 mission landmarks. Open the map with **M** or tap the minimap. Choose a pin or a location in the list. The blue arrow marks your position. North is up.
 
 - **Follow arrow** keeps you in control. The arrow points to the next turn along the dashed route. In Ocean or Orbit, watch for the rise and dive hints.
 - **Guide me** takes you along the route and turns the camera toward the discovery. Use the movement keys or press **G** to take control again.
@@ -110,10 +117,12 @@ On touchscreens, hold one finger on the scene to travel and slide it to steer. T
 | Winter Valley | Light a fire by the cabin, illuminate the bridge and reveal the aurora upstream. |
 | Palm Lagoon | Launch a sailboat, turn on the lighthouse and trigger an eruption at Ember Caldera. |
 | Neon Bay | Remix the neon, start the observation wheel and launch fireworks at the western intersection. |
+| Emerald Basin | Call the herd at Elephant Ford, release butterflies at Mist Falls and summon the tiger in the clearing. |
+| Hollow Parish | Light the windows of Hollow Chapel, wake the spirits of Raven Cemetery and seal Witch’s Well. |
 
 ## Offline use
 
-Download the complete `index.html` (about 38 MB) and open it in a browser with WebGL 2 and hardware acceleration. All code, textures and preview images are embedded, and all music and sound effects are generated by the page. No installation, server or network connection is needed after downloading.
+Download the complete `index.html` (about 39 MB) and open it in a browser with WebGL 2 and hardware acceleration. All code, textures and preview images are embedded, and all music and sound effects are generated by the page. No installation, server or network connection is needed after downloading.
 
 The scenes combine procedural geometry, photographic textures, shaders and animated wildlife. They have bounded terrain and simplified collisions. A desktop GPU is recommended. The renderer adjusts resolution while exploring to reduce frame drops.
 
