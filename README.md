@@ -4,12 +4,25 @@
 
 Choose a landscape and select **Enter world**. Meridian opens in Winter Valley. Explore at your own pace, with no scores or time limits.
 
+## Map and discoveries
+
+There are 15 interactive discoveries across five worlds. Open the map with **M** or tap the minimap. Choose a pin or a location in the list. The blue arrow marks your position. North is up.
+
+- **Follow arrow** keeps you in control. The arrow points to the next turn along the dashed route. In Ocean or Orbit, watch for the rise and dive hints.
+- **Guide me** takes you along the route and turns the camera toward the discovery. Use the movement keys or press **G** to take control again.
+- When you arrive, press **F** or tap the action on screen. Use **Next** to find another discovery, or explore freely.
+
+Checkmarks are saved locally when the browser allows storage. The online site and the downloaded file may keep separate progress.
+
 ## Mac and PC
 
 Point with your mouse or trackpad to steer. Keep the pointer near the center for straight travel and move toward an edge for a faster turn. Open **Controls** to adjust steering sensitivity.
 
 | Input | Action |
 | --- | --- |
+| M | Open or close the map |
+| G | Start or stop the guide |
+| F | Interact at the selected destination |
 | W / S | Move forward / backward |
 | A / D | Strafe left / right |
 | Either Shift (⇧) | Hold to boost while moving |
@@ -26,11 +39,11 @@ On touchscreens, hold one finger on the scene to travel and slide it to steer. T
 
 | World | Route |
 | --- | --- |
-| Coral Passage | Swim through the schools of fish toward the stone arch. The wreck lies beyond it. |
-| Earth Orbit | Pass the solar arrays and follow the asteroid belt around to the night side. |
-| Winter Valley | Follow the snowy riverbank past the cabin and across the wooden bridge. |
-| Palm Lagoon | Step onto the pier, then head across the shallows toward the smaller island. |
-| Neon Bay | Follow the boulevard and turn right at an intersection to reach the waterfront. |
+| Coral Passage | Dive into Pearl Grotto for a chest, send up a signal at the wreck, and awaken the crystals in Violet Hollow. |
+| Earth Orbit | Power the station, ignite the plasma gate and call a meteor shower from the lookout. |
+| Winter Valley | Light a fire by the cabin, illuminate the bridge and reveal the aurora upstream. |
+| Palm Lagoon | Launch a sailboat, turn on the lighthouse and trigger an eruption at Ember Caldera. |
+| Neon Bay | Remix the neon, start the observation wheel and launch fireworks at the western intersection. |
 
 ## Offline use
 
