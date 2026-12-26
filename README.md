@@ -4,6 +4,10 @@ A single-file, offline WebGL exploration game. Discover 15 hidden beacons across
 
 ## Play
 
+**[▶ Play 3D World online](https://alind1007.github.io/3D-World/)** — open the game directly in your browser. No download required.
+
+For offline play:
+
 1. Open [index.html](index.html) in GitHub and download the raw file, or clone this repository.
 2. Open the saved `index.html` in a desktop or mobile browser with WebGL enabled.
 3. Explore! There are no external dependencies, build steps, accounts, or network requests required.
