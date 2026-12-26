@@ -1,31 +1,29 @@
-# 3D World
+# Meridian · 3D World
 
-A single-file, offline WebGL exploration game. Discover 15 hidden beacons across five original procedurally generated worlds.
+[Explore the five worlds](https://alind1007.github.io/3D-World/)
 
-## Play
+Meridian is a free-roaming 3D experience in a single HTML file. There are no objectives, scores, or time limits.
 
-**[▶ Play 3D World online](https://alind1007.github.io/3D-World/)** — open the game directly in your browser. No download required.
+**Point to travel.** Move the pointer toward a place and let the camera turn and glide. The farther from center you point, the faster you move. Keep the pointer near an edge to turn continuously. Bring it back to the center to stop. On a touchscreen, hold a finger on the scene and release to stop.
 
-For offline play:
+Move the pointer to reveal the world selector. The circular arrow returns you to the starting view. The adjacent button toggles full screen where supported.
 
-1. Open [index.html](index.html) in GitHub and download the raw file, or clone this repository.
-2. Open the saved `index.html` in a desktop or mobile browser with WebGL enabled.
-3. Explore! There are no external dependencies, build steps, accounts, or network requests required.
-
-| World | Environment |
+| World | What to look for |
 | --- | --- |
-| Opal Deep | Underwater reefs, ruins and a shipwreck |
-| Vesper System | Planets, space stations and an asteroid belt |
-| Pine Valley | Mountains, forests and cabins |
-| Cayo Sol | Tropical island, beach and lighthouse |
-| Neon Bay | Coastal city and driving |
+| Ocean | Follow the sandy channel under the stone arch to find the wreck. Look up for sharks and a manta ray. |
+| Orbit | Fly past a solar array toward Earth's night side, the Moon and a belt of rocky debris. |
+| Valley | Trace the river through pines, wildflowers and snowy ridges. |
+| Island | Cross the shallows between two palm-covered islands. |
+| City | Follow the wet boulevard past neon towers. Head east from the starting view to reach the waterfront. |
 
-## Controls
+## Offline use
 
-- Drag to look or steer; mouse wheel to move.
-- **WASD** or arrow keys to travel, **Shift** for speed.
-- **Q / E** for depth or altitude in Reef and Orbit.
-- **1–5** to switch worlds, **R** to restart the player position.
-- Follow the compass to find three beacons in each world. On-screen controls are available for touch devices.
+[Download index.html](https://github.com/Alind1007/3D-World/raw/refs/heads/main/index.html) and open it in a modern browser with WebGL 2 and hardware acceleration. All scripts, textures, and shaders are embedded. No server, network connection, or installation is needed after downloading.
 
-This is an early playable prototype. The entire game lives in `index.html`; no installation is required.
+The environments are generated in the browser with bounded terrain and simplified object collisions. The renderer adjusts resolution to the frame rate. A desktop GPU is recommended.
+
+## Credits
+
+- [Three.js](https://threejs.org/) r175, MIT license included in the HTML.
+- [Poly Haven](https://polyhaven.com/) CC0 surface textures and sky panoramas. Asset names appear in the HTML.
+- Earth, Moon and cloud maps from the [Three.js planet textures](https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets) and the [three-globe night map](https://github.com/vasturiano/three-globe/blob/master/example/img/earth-night.jpg).
