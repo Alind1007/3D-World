@@ -97,6 +97,22 @@ h1{font-size:12vw}.keys{gap:11px;font-size:12px}.keys span{gap:5px}#enter{height
 @media(max-width:750px){#radar{width:93px;left:3vw;bottom:3vh;padding:3px;border-radius:18px}#mini{border-radius:15px}#directions{bottom:3vh;left:auto;right:3vw;transform:none}#route{font-size:12px;padding:10px 12px;gap:5px}#travel,#next{font-size:11px;padding:0 9px}#layout{display:block}#atlas{padding:19px}#atlas h2{font-size:28px}#plot{max-width:min(35vh,100%);margin:auto}#atlas .place{height:42px;margin:6px 0}#story{min-height:0;font-size:13px;margin:10px 0}#key{margin-bottom:12px}#status{bottom:25vh}}
 @media(min-width:751px) and (max-height:680px){#atlas{padding:16px 22px;width:min(96vw,800px)}#atlas h2{font-size:25px;margin-bottom:12px}#plot{max-width:calc(94vh - 125px);margin:auto}#atlas .place{height:45px}#story{min-height:0}}
 @media(max-width:390px){#actions button{padding:0 7px;font-size:10px}#route{font-size:11px}#radar{width:77px}}
+.row{display:flex;gap:12px;align-items:center}#free{height:53px;padding:0 22px;background:var(--glass);border:1px solid #ffffff47;font-size:15px}#free[hidden]{display:none}
+#hud{display:none;position:fixed;top:4.4vh;left:50%;transform:translateX(-50%);width:min(300px,44vw);pointer-events:none;background:#061623c4;border:1px solid #ffffff30;border-radius:18px;padding:11px 16px 13px}
+.quest #hud{display:block}#tally{font:600 11px system-ui;letter-spacing:.08em;text-align:center;color:var(--mint);margin-bottom:8px;white-space:pre}
+.meter{display:grid;grid-template-columns:62px 1fr;align-items:center;font-size:12px;margin-top:5px}.meter i{display:block;height:7px;border-radius:9px;background:#ffffff24;overflow:hidden}
+.meter b{display:block;height:100%;border-radius:9px;transform-origin:left;background:linear-gradient(90deg,#5fb7ff,#ffd9a0)}#flameBar{background:linear-gradient(90deg,#ff5a1f,#ffd35c);transform:scaleX(0)}#warmBar.low{background:#7fd0ff;animation:pulse .7s infinite alternate}@keyframes pulse{to{opacity:.35}}
+#gust{position:fixed;top:31%;left:50%;transform:translateX(-50%);font:600 clamp(20px,2.6vw,32px) system-ui;color:#ffd473;text-shadow:0 2px 14px #000c;pointer-events:none;white-space:nowrap}#gust.safe{color:var(--mint)}
+#caption{position:fixed;left:50%;bottom:24vh;transform:translateX(-50%);width:min(680px,86vw);text-align:center;font:400 clamp(18px,2vw,25px)/1.35 Georgia,serif;text-shadow:0 1px 4px #000,0 2px 18px #000b;opacity:0;transition:opacity .7s;pointer-events:none}#caption.on{opacity:1}
+#white{position:fixed;inset:0;background:#dfeaf5;opacity:0;transition:opacity 1.3s;pointer-events:none}
+body:before,body:after{content:'';position:fixed;left:0;right:0;height:0;background:#000;transition:height 1.4s;z-index:2;pointer-events:none}body:before{top:0}body:after{bottom:0}
+.cinema:before,.cinema:after{height:9vh}.cinema #expedition,.cinema #hud,.cinema header,.cinema #shield{display:none!important}.cinema #caption{bottom:14vh}
+#shield{display:none;position:fixed;right:4vw;bottom:23vh;width:86px;height:86px;border-radius:50%;background:#092130d9;border:1px solid #ffd47399;touch-action:none}
+@media(pointer:coarse){.quest #shield{display:flex}.quest #caption{bottom:38vh}.quest.cinema #caption{bottom:14vh}}#radar i{font-style:normal}
+@media(max-width:900px){#hud{top:calc(4.4vh + 56px)}#gust{top:36%}.quest #notice:not(:empty){top:27%}}
+@media(max-width:740px){#free{height:47px;padding:0 15px;font-size:14px}}
+article input[type=checkbox]{width:20px;height:20px}#controls{max-height:92dvh;overflow:auto}#controls article{padding:7px 0}
+#results{text-align:center}#stars{font-size:44px;color:#ffd473;letter-spacing:8px}#results footer{display:flex;gap:9px;margin-top:18px}#results footer button{flex:1;border:1px solid #fff4;padding:0 8px}#again{background:var(--mint);color:#062131}
 </style></head>
 <body>
 <canvas aria-label="Interactive 3D landscape"></canvas><div id="shade"></div>
@@ -108,7 +124,7 @@ h1{font-size:12vw}.keys{gap:11px;font-size:12px}.keys span{gap:5px}#enter{height
 <button title="Full screen" aria-label="Full screen" id="full"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button></aside></header>
 <main>
 <div class="line" id="index">World 03 / 05</div><h1>Winter Valley</h1>
-<button id="enter">Enter world <svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+<div class="row"><button id="enter">Enter world <svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button><button id="free" hidden>Explore freely</button></div>
 <div class="keys desktop">
 <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span>
 <span><kbd>⇧ Shift</kbd> Boost</span>
@@ -119,7 +135,7 @@ h1{font-size:12vw}.keys{gap:11px;font-size:12px}.keys span{gap:5px}#enter{height
 <nav aria-label="Choose a world"></nav>
 </main><div id="status"></div>
 <div id="expedition">
-<button id="radar" aria-label="Open map"><canvas id="mini" width="340" height="340"></canvas><span>Map · M</span></button>
+<button id="radar" aria-label="Open map"><canvas id="mini" width="340" height="340"></canvas><span>Map<i class="desktop"> · M</i></span></button>
 <div id="directions"><div id="route"><span id="needle">↑</span><span id="bearing"></span></div><div id="actions"><button id="travel">Guide me</button><button id="next" hidden>Next →</button></div></div>
 <div id="notice" role="status"></div></div>
 <dialog id="atlas" aria-labelledby="area">
@@ -127,18 +143,31 @@ h1{font-size:12vw}.keys{gap:11px;font-size:12px}.keys span{gap:5px}#enter{height
 <div id="layout"><div><div id="plot"><canvas width="720" height="720" id="chart" aria-label="Select a landmark on the map"></canvas></div><span id="key"><em>▲ You</em> &nbsp; · &nbsp; Dashed route &nbsp; · &nbsp; ✓ Discovered</span></div>
 <div><div id="places"></div><p id="story"></p><footer><button id="track">Follow arrow</button><button id="go">Guide me →</button></footer></div>
 </div></dialog>
-<dialog aria-labelledby="guide"><h2 id="guide">Controls</h2><button id="close" aria-label="Close">×</button>
-<p>On Mac or PC, point with your mouse or trackpad to steer. Center the pointer to stop turning. Hold the primary button to travel without a keyboard.</p>
+<dialog id="controls" aria-labelledby="guide"><h2 id="guide">Controls</h2><button id="close" aria-label="Close">×</button>
+<p>Click the scene to look around with the mouse. Hold the primary button to walk without a keyboard. Turn mouse look off to steer by pointing instead.</p>
 <article>Move <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></article>
 <article>Boost <kbd>⇧ Shift</kbd></article>
 <article>Toggle auto-glide <kbd>Space</kbd></article>
 <article>Rise / descend in Ocean &amp; Orbit <span><kbd>E</kbd><kbd>Q</kbd></span></article>
 <article>Look around <kbd>Arrow keys</kbd></article>
-<article>Map and destinations <kbd>M</kbd></article><article>Start / stop guided route <kbd>G</kbd></article><article>Interact nearby <kbd>F</kbd></article><article>Reset view <kbd>R</kbd></article>
+<article>Map and destinations <kbd>M</kbd></article><article>Start / stop guided route <kbd>G</kbd></article><article>Shield your torch <span><kbd>C</kbd> or right mouse</span></article><article>Interact nearby <kbd>F</kbd></article><article>Reset view <kbd>R</kbd></article>
 <article>World selector <kbd>Esc</kbd></article>
 <article><label for="sense">Steering sensitivity</label><input id="sense" type="range" min="25" max="175" value="80"></article>
+<article><label for="music">Music</label><input id="music" type="range" min="0" max="100" value="70"></article>
+<article><label for="effects">Sound effects</label><input id="effects" type="range" min="0" max="100" value="85"></article>
+<article>Mute <kbd>N</kbd></article>
+<article><label for="look">Mouse look</label><input id="look" type="checkbox" checked></article>
+<article><label for="calm">Reduce camera motion</label><input id="calm" type="checkbox"></article>
+<article><label for="assist">Assist: gentler cold and full auto-guide</label><input id="assist" type="checkbox"></article>
 <p>On touchscreens, hold to move and slide to steer. Add a second finger for a speed boost.</p>
-</dialog><div id="load">MERIDIAN</div><script>/*
+</dialog>
+<div id="white"></div>
+<div id="hud"><div id="tally"></div><div class="meter">Warmth<i><b id="warmBar"></b></i></div><div class="meter" id="flameRow">Torch<i><b id="flameBar"></b></i></div></div>
+<div id="gust" role="status"></div><div id="caption" role="status"></div><button id="shield">Shield</button>
+<dialog id="results" aria-labelledby="rTitle"><h2 id="rTitle">The Long Night</h2><div id="stars" role="img"></div>
+<article>Time <span id="rTime"></span></article><article>Aurora shards <span id="rShards"></span></article><article>Collapses <span id="rFalls"></span></article><p id="rHint"></p>
+<footer><button id="again">Play again</button><button id="stay">Keep exploring</button><button id="leave">Worlds</button></footer></dialog>
+<div id="load">MERIDIAN</div><script>/*
 The MIT License
 
 Copyright © 2010-2025 three.js authors
@@ -4024,6 +4053,8 @@ void main(){
 const lib=`
 uniform float t;
 uniform vec3 sun,flags;
+uniform float storm,dusk;
+uniform vec4 fires[3];
 uniform sampler2D grain,sky,depthMap;
 uniform mat4 shadowMat;
 varying vec3 P;
@@ -4075,7 +4106,8 @@ vec3 fog(vec3 c,vec3 d,float l){
  c=mix(scatter,c,exp(-vec3(.072,.05,.039)*l));
  #elif WORLD==2
  vec3 haze=mix(vec3(.69,.77,.92),vec3(1.,.77,.63),pow(max(0.,dot(d,sun)),5.));
- c=mix(c,haze,1.-exp(-l*.008));
+ haze=mix(haze*mix(vec3(1.),vec3(.4,.48,.66),dusk),vec3(.25,.31,.42),min(1.,storm*1.5));
+ c=mix(c,haze,1.-exp(-l*(.008+.06*storm*storm+.012*storm)));
  #elif WORLD==3
  c=mix(c,vec3(.69,.87,.98),1.-exp(-l*.0024));
  #elif WORLD==4
@@ -4177,10 +4209,11 @@ void main(){
  if(kind==14.)cover=smoothstep(.37,.69,.24+.43*abs(n.y)+.42*noise(st*vec2(5.,10.))-.28*st.y);
  if(kind==2.)cover=smoothstep(.14,.57,n.y+.38*(fbm(P.xz*5.)-.4));
  c=mix(c,vec3(.89,.93,1.)*(.8+.23*noise(P.xz*9.)),cover);
- c*=vec3(.48,.599,.79)*(.78+.22*n.y)+vec3(1.,.68,.44)*vis*nd;
+ vec3 albedo=c;
+ c*=(vec3(.48,.599,.79)*(.78+.22*n.y)+vec3(1.,.68,.44)*vis*nd*(1.-min(1.,storm*1.3)))*mix(vec3(1.),vec3(.36,.45,.66),dusk);
  if(kind==1.||cover>.3){
- c+=.28*pow(max(0.,dot(reflect(d,n),sun)),33.)*vis;
- c+=.38*vis*smoothstep(.947,.99,noise(P.xz*270.));
+ c+=.28*pow(max(0.,dot(reflect(d,n),sun)),33.)*vis*(1.-dusk);
+ c+=.38*(1.-.8*dusk)*vis*smoothstep(.947,.99,noise(P.xz*270.));
  }
  vec3 delta=P-vec3(6.,2.2,1.);
  c+=vec3(1.,.42,.09)*.38*exp(-.124*dot(delta,delta));
@@ -4223,8 +4256,12 @@ void main(){
  if(kind==3.&&abs(P.x+17.)<1.3)c+=C*.26;
  c+=glow*zone*.12*pow(max(0.,dot(-d,n)),5.)*noise(P.xz*4.);
  #elif WORLD==2
- c+=vec3(1.,.32,.04)*flags.x*exp(-.28*dot(P-vec3(6.,1.,2.),P-vec3(6.,1.,2.)))*(.63+.1*sin(t*13.));
- c+=vec3(.66,.35,.06)*flags.y*(1.-smoothstep(0.,2.,abs(P.z+15.)))*(1.-smoothstep(4.,7.,abs(P.x-3.)));
+ vec3 warm=vec3(0.);
+ for(int i=0;i<3;i++){
+ float w=fires[i].w;vec3 q=fires[i].xyz-P;float r2=dot(q,q);if(w<.01||r2>240.)continue;
+ warm+=vec3(1.,.47,.15)*w*(.28+.72*max(0.,dot(n,q/sqrt(r2+.001))))*max(0.,1.-r2/240.)/(.75+r2*.19);
+ }
+ c+=albedo*warm*.95/(1.+.85*warm.r);
  #elif WORLD==3
  if(kind==1.&&distance(P.xz,vec2(-30.,-48.))<18.){
  c=texture2D(cliff,P.xz*.16).rgb*vec3(.31,.26,.28)*(.67+.95*nd);
@@ -4285,6 +4322,10 @@ void main(){
  vec2 cell=floor(p)+.5;
  c+=smoothstep(.94,.999,noise(cell))*exp(-64.*dot(fract(p)-.5,fract(p)-.5))*2.;
  c+=vec3(1.,.86,.69)*(.48*pow(max(0.,dot(sun,d)),38.)+pow(max(0.,dot(sun,d)),490.)+2.*pow(max(0.,dot(sun,d)),3600.));
+ #endif
+ #if WORLD==2
+ c*=mix(vec3(1.),vec3(.34,.42,.6),dusk*(1.-flags.z));
+ c=mix(c,vec3(.25,.31,.42),min(1.,storm*2.1));
  #endif
  gl_FragColor=vec4(c,1.);
 }`;
@@ -4640,7 +4681,7 @@ function valley(){
  let endSeed=seed;
  // Keep branch generation deterministic and cull distant trees in patches.
  for(let group of forest.values()){
- for(let [x,y,z,height,r] of group){seed=r;pine(x,y,z,height)}
+ for(let [x,y,z,height,r] of group){if(clearing(x,z))continue;seed=r;pine(x,y,z,height)}
  flush()
  }
  seed=endSeed;
@@ -4673,20 +4714,20 @@ function valley(){
 }
 function flakes(){
  let g=new T.BufferGeometry(),a=[];
- for(let j=0;j<4900;j++)a.push(R(-20,20),R(0,24),R(-20,20));
+ for(let j=0;j<9000;j++)a.push(R(-20,20),R(0,24),R(-20,20));
  g.setAttribute('position',new T.Float32BufferAttribute(a,3));
  let snow=new T.Points(g,material(`
  varying float alpha;
  void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(.93,.97,1.,alpha*(1.-smoothstep(.08,.5,r)));}
  `,`
- uniform float t;varying float alpha;
+ uniform float t,storm;uniform vec2 drift;varying float alpha;
  void main(){
  vec3 p=position;
- p.x+=.36*t+.47*sin(t+p.z);p.z+=.46*cos(p.y+t*.7);p.y-=t*(.63+.3*sin(position.x));
+ p.x+=drift.x+.47*sin(t+p.z);p.z+=drift.y+.46*cos(p.y+t*.7);p.y-=t*(.63+.3*sin(position.x));
  p=mod(p-cameraPosition+vec3(20.,12.,20.),vec3(40.,24.,40.))-vec3(20.,12.,20.);
  gl_Position=projectionMatrix*viewMatrix*vec4(cameraPosition+p,1.);
- float d=length(p);gl_PointSize=clamp(16./max(d,.2),1.,8.);
- alpha=(1.-smoothstep(10.,20.,d))*(.55+.34*cos(position.z*34.))*smoothstep(.2,1.,d);
+ float d=length(p);gl_PointSize=clamp((16.+22.*storm)/max(d,.2),1.,9.);
+ alpha=(1.-smoothstep(10.,20.,d))*(.55+.34*cos(position.z*34.))*smoothstep(.2,1.,d)*step(fract(position.y*7.31),.54+.46*storm);
  }`,{transparent:true,depthWrite:false}));
  snow.frustumCulled=false;scene.add(snow)
 }
@@ -4780,7 +4821,10 @@ function water(){
  c=mix(vec3(.06,.085,.19),texture2D(reflection,vec2(uv.x,1.-uv.y)+vec2(.05,.18)*(wave-.5)).rgb,.38+wave*.34);
  }
  #endif
- gl_FragColor=vec4(fog(c,d,l*.42),1.);
+  #if WORLD==2
+ c*=mix(vec3(1.),vec3(.5,.58,.75),dusk);
+ #endif
+ gl_FragColor=vec4(fog(c,d,l*(.42+.58*min(1.,storm*2.))),1.);
  }`));
 }
 function city(){
@@ -5012,7 +5056,7 @@ const sites=[
  ['Perseid lookout',-55,-46,17,'Call a meteor shower','Fly beyond the station and face the dark sky above the Moon.',-46,-72,36]],
  [['Hearth cabin',5,4,0,'Light the fire pit','Find the lanterns beside the porch. Light a fire to warm the bank.',6,2,1.3],
  ['Frost bridge',1,-10,0,'Light the crossing','Follow the river to the timber bridge and turn on its lanterns.',3,-16,2.25],
- ['Aurora ridge',-7,-33,0,'Reveal the northern lights','Travel upstream to the stone cairn. Look above the pines for a ribbon of light.',-6,-58,15]],
+ ['Aurora ridge',-8,-59.4,0,'Reveal the northern lights','Travel upstream to the stone cairn. Look above the pines for a ribbon of light.',-8,-90,16]],
  [['Lagoon jetty',21,-11,0,'Launch the sailboat','Walk out to the mooring posts and set the nearest sailboat in motion.',31,-17,3],
  ['North light',34,-29,0,'Start the lighthouse','Cross the lagoon to the striped tower and turn on its rotating lamp.',36,-42,8],
  ['Ember caldera',-20,-30,0,'Trigger an eruption','Reach the black sand below the crater and watch the lava fountains.',-30,-48,14]],
@@ -5024,7 +5068,7 @@ const storageKey='meridian-discoveries-1';
 let finds=new Set();
 try{let a=JSON.parse(localStorage.getItem(storageKey));if(Array.isArray(a))finds=new Set(a.filter(i=>Number.isInteger(i)&&i>=0&&i<15))}catch{}
 let chosen=0,trail=[],pilot=false,routeTimer=0,flashEnd=0,chartTime=0,navGrid,relief,arrived=false,settling=0;
-const actionTime=[-100,-100,-100],found=i=>finds.has(3*W+i);
+const actionTime=[-100,-100,-100,-100,-100],found=i=>W===2&&quest.on?!!quest.done[i]:finds.has(3*W+i);
 const region=[[-38,-38,76],[-150,-230,380],[-74,-74,148],[-63,-63,126],[-111,-111,222]];
 const west=-17,east=18;
 function tunnelFloor(x,z,base){
@@ -5133,9 +5177,8 @@ function ridge(){
  box(x,2.37,z,.23,.42,.23,0xffad3c,24);
  box(x,2.62,z,.31,.12,.31,0x64462b)
  }
- let base=ground(-7,-36);
- for(let i=0;i<6;i++)ball(-7,base+i*.33,-36,1-i*.13,.27,.81-i*.09,0x638495,2,13);
- ball(-7,base+2,-36,.19,.23,.19,0x6affdd,21,8);flush()
+ let base=ground(-8,-62);
+ for(let i=0;i<6;i++)ball(-8,base+i*.36,-62,1.15-i*.13,.29,1.02-i*.11,0x8d99a3,2,15);flush()
 }
 function ringParts(x,y,z,r,color,k,count){
  for(let i=0;i<count;i++){
@@ -5225,10 +5268,12 @@ function landmarks(){
  if(W===1){
  station();sparks(1,36,8,-28,2,1900);sparks(2,-49,19,-64,3,2300)
  }
- if(W===2){ridge();sparks(0,6,ground(6,2)+.39,2,4,240)}
+ if(W===2){ridge();winterLevel();sparks(0,6,ground(6,2)+.5,2,4,90)}
  if(W===3){coast();sparks(2,-30,10.8,-48,5,1240)}
  if(W===4){wheel();sparks(2,-40,22,-65,6,3900)}
- anim.push(t=>uniforms.flags.value.set(...[0,1,2].map(i=>found(i)?clamp((t-actionTime[i])*1.45):0)))
+ anim.push(t=>uniforms.flags.value.set(...[0,1,2].map(i=>{
+ let j=W===2&&quest.on&&i===2?4:i;return found(j)?clamp((t-actionTime[j])*(j===4?.19:1.45)):0
+ })))
 }
 const target=new T.WebGLRenderTarget(3072,3072,{depthTexture:new T.DepthTexture(3072,3072)});
 const buffer=new T.WebGLRenderTarget(1,1,{depthTexture:new T.DepthTexture(1,1),samples:2});
@@ -5258,11 +5303,15 @@ function reset(){
  camera.position.set(...[[0,.15,7],[0,0,2],[0,1.84,14],[9,2.25,6],[0,1.85,28]][W]);
  stop()
 }
+// In the level, R returns to the last fire instead of the start.
+function unstick(){if(quest.on&&!quest.cut&&quest.step>0){stop();let s=story[quest.step-1];camera.position.set(s[1],navHeight(s[1],s[2]),s[2])}else reset()}
 function build(i){
  clear();W=i;
  $('h1').textContent=names[i];$('#index').textContent='World 0'+(i+1)+' / 05';seed=45678;reset();
  uniforms={};
  let sun=new V(...[[.32,.69,-.59],[-.77,.41,.58],[.59,.37,-.76],[.56,.74,-.41],[.37,.24,-.78]][W]).normalize();
+ U('storm',0);U('dusk',0);U('cold',0);U('drift',new T.Vector2());U('fires',Array.from({length:3},()=>new target.viewport.constructor(0,0,0,0)));
+ $('#enter').firstChild.data=i===2?'Begin the crossing ':'Enter world ';$('#free').hidden=i!==2;
  U('sun',sun);U('t',0);U('shadowMat',new T.Matrix4());U('depthMap',target.depthTexture);
  U('sky',maps[[6,6,6,7,8][i]]);
  for(let [n,j] of Object.entries({reef:0,sand:1,stone:2,grass:3,bark:4,road:5,earth:9,night:10,cloud:11,moon:12,grain:13,snow:14,snowN:15,cliff:16,cliffN:17,waveN:18,stars:19,reefN:20,sandN:21,wet:22,tarN:23}))U(n,maps[j]);
@@ -5276,7 +5325,7 @@ function build(i){
  skybox.renderOrder=10;
  U('frame',buffer.texture);U('depth',buffer.depthTexture);U('sunUV',new T.Vector3());
  quad=add(new T.PlaneGeometry(2,2),material(`
- varying vec2 v;uniform sampler2D frame,depth,grain;uniform vec3 sunUV;uniform float t;
+ varying vec2 v;uniform sampler2D frame,depth,grain;uniform vec3 sunUV;uniform float t,cold;
  void main(){
  vec3 c=texture2D(frame,v).rgb;
  #if WORLD==0
@@ -5306,6 +5355,12 @@ function build(i){
  vec3 b=texture2D(frame,p).rgb;bloom+=b*max(0.,max(max(b.r,b.g),b.b)-.72);
  }
  c+=bloom*.078;
+ #if WORLD==2
+ vec2 e=abs(v-.5)*2.;
+ float rime=texture2D(grain,v*vec2(.09,.06)).r*.4+texture2D(grain,v*vec2(.05,.24)+.3).r*.3+abs(texture2D(grain,v*vec2(.5,.38)+.6).r-.5)*.45+(texture2D(grain,v*1.7).r-.5)*.22;
+ float ice=smoothstep(1.2-.72*cold,1.56-.68*cold,max(e.x,e.y)*.6+length(e)*.35+.42*(rime-.4));
+ c=mix(c,vec3(.7,.83,.96)*(.5+.62*rime),ice*min(1.,cold*1.7)*.85);
+ #endif
  c=clamp((c-.42)*1.085+.426,0.,1.);
  c*=1.-.47*dot(v-.5,v-.5);
  c+=(fract(sin(dot(v,vec2(321.,945.)))*4321.)-.5)*.016;
@@ -5315,14 +5370,14 @@ function build(i){
  document.querySelectorAll('nav button').forEach((b,n)=>b.setAttribute('aria-pressed',i===n));
  resize();grid();let first=[0,1,2].find(j=>!found(j));setDestination(first??0)
 }
-let scale=1,prev=0,slow=0,fast=0;
+let frameCount=0,scale=1,prev=0,slow=0,fast=0;
 function resize(){
  reflectionDirty=true;
  let w=innerWidth,h=innerHeight,r=min(devicePixelRatio,1.6,sqrt(2400000/(w*h)))*scale;
  renderer.setSize(w*r,h*r,false);camera.aspect=w/h;camera.updateProjectionMatrix();buffer.setSize(floor(w*r),floor(h*r));
  reflectTarget.setSize(floor(w*r*.52),floor(h*r*.52));uniforms.screen.value.set(buffer.width,buffer.height)
 }
-const keys=new Set(),pointers=new Map(),guide=$('dialog');
+const keys=new Set(),pointers=new Map(),guide=$('#controls');
 let playing=false,auto=false,turnX=0,turnY=0,steer=0,lift=0,busy=false,zoom=0;
 function calm(){
  aimX=aimY=turnX=turnY=0
@@ -5333,7 +5388,7 @@ function stop(){
 }
 function move(dt){
  let p=camera.position;
- if(!playing||guide.open||atlas.open){camera.rotation.set(pitch,yaw,0,'YXZ');return}
+ if(!playing||guide.open||atlas.open||results.open||quest.cut){camera.rotation.set(pitch,yaw,0,'YXZ');return}
  if(pilot||settling>0){guideStep(dt);return}
  let down=k=>Number(keys.has(k));
  const mix=(a,b,h)=>a+(b-a)*(1-Math.exp(-dt*h));
@@ -5352,7 +5407,7 @@ function move(dt){
  if(abs(camera.fov-fov)>.005){camera.fov=fov;camera.updateProjectionMatrix()}
  let status=boost?'⇧  Boost':auto?'Auto-glide  ·  Space to stop':'';
  if($('#status').textContent!==status)$('#status').textContent=status;
- const pace=[3.6,13,3.55,3.9,8.2][W]*(boost?2.65:1)/max(1,hypot(forward,side,up));
+ const pace=[3.6,13,3.55,3.9,8.2][W]*(quest.on?quest.pace:1)*(boost?2.65:1)/max(1,hypot(forward,side,up));
  speed=mix(speed,pace*forward,forward?6:10);steer=mix(steer,pace*side,side?7:10);lift=mix(lift,pace*up,9);
  let q=camera.getWorldDirection(new V());
  if(W>1){q.y=0;q.normalize()}
@@ -5388,29 +5443,30 @@ function render(ms){
  }
  if(slow>18&&scale>.6){scale=max(.6,scale*.8);slow=0;resize()}
  if(fast>210&&scale<1){scale=min(1,scale+.12);fast=0;resize()}
- time+=dt;move(dt);guideHUD();
+ time+=dt;questStep(dt);move(dt);footsteps(dt);guideHUD();snd.tick();
+ camera.position.y+=bob;
  uniforms.t.value=time;anim.forEach(f=>f(time));
  camera.updateMatrixWorld();skybox.position.copy(camera.position);
  let s=uniforms.sun.value.clone(),v=camera.getWorldDirection(new V()).dot(s);
  s.multiplyScalar(50).add(camera.position).project(camera);uniforms.sunUV.value.set(s.x*.5+.5,s.y*.5+.5,v);
- if(sea&&(reflectionDirty||playing||W!==2)){
+ frameCount++;if(sea&&(reflectionDirty||playing||W!==2)&&(uniforms.storm.value<.5||frameCount%4===0)){
  reflectionDirty=false;
- let cam=mirrorCamera.copy(camera);cam.position.y*=-1;cam.rotation.x=-pitch;sea.visible=false;skybox.position.copy(cam.position);
- renderer.setRenderTarget(reflectTarget);renderer.render(scene,cam);sea.visible=true;skybox.position.copy(camera.position)
+ let cam=mirrorCamera.copy(camera);cam.position.y*=-1;cam.rotation.x=-pitch;sea.visible=false;let held=torch?.visible;if(torch)torch.visible=false;skybox.position.copy(cam.position);
+ renderer.setRenderTarget(reflectTarget);renderer.render(scene,cam);sea.visible=true;if(torch)torch.visible=held;skybox.position.copy(camera.position)
  }
- renderer.setRenderTarget(buffer);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(post,flatCamera);
+ renderer.setRenderTarget(buffer);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(post,flatCamera);camera.position.y-=bob;
  loader.style.opacity=0;requestAnimationFrame(render)
 }
 function wake(){
  document.body.classList.remove('away');clearTimeout(idle);
  if(playing)idle=setTimeout(()=>document.body.classList.add('away'),3900)
 }
-function enter(){
+function enter(free){
  if(busy||!maps||guide.open)return;
- stop();playing=true;refreshRoute();reflectionDirty=true;document.body.classList.add('playing');document.activeElement?.blur();wake()
+ stop();playing=true;snd.init();if(W===2&&free!==true)startQuest();lastStep.copy(camera.position);refreshRoute();reflectionDirty=true;document.body.classList.add('playing');document.activeElement?.blur();wake();grab()
 }
 function menu(){
- stop();flashEnd=0;playing=false;document.body.classList.remove('playing');wake();
+ stop();release();endQuest();flashEnd=0;playing=false;document.body.classList.remove('playing');wake();
  reset();$('#enter').focus({preventScroll:true})
 }
 function choose(i){
@@ -5422,12 +5478,15 @@ function choose(i){
 window.addEventListener('pointermove',wake);window.addEventListener('pointerdown',wake);
 function point(e){
  if(!playing||guide.open||atlas.open)return;
- if(e.type==='pointerdown'){pilot=false;settling=0;
+ if(locked&&e.type==='pointermove'){lookMove(e);return}
+ if(e.type==='pointerdown'){
  if(e.pointerType==='mouse'&&e.button!==0)return;
- canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,true);
+ pilot=false;settling=0;if(e.pointerType==='mouse')grab();
+ if(!locked)try{canvas.setPointerCapture(e.pointerId)}catch{}pointers.set(e.pointerId,true);
  }
  if(pointers.size&&pointers.keys().next().value!==e.pointerId)return;
  if(e.pointerType==='touch'&&!pointers.has(e.pointerId))return;
+ if(locked||lockedOnce&&e.pointerType==='mouse')return;
  aimX=clamp(2*e.clientX/innerWidth-1,-1,1);
  aimY=clamp(1-2*e.clientY/innerHeight,-1,1);
 }
@@ -5440,7 +5499,7 @@ window.addEventListener('blur',stop);
 document.addEventListener('visibilitychange',stop);
 window.addEventListener('keydown',e=>{
  if(atlas.open){if(e.code==="KeyM"&&!e.repeat)atlas.close();return}
- if(guide.open||e.ctrlKey||e.metaKey||e.altKey||busy)return;
+ if(guide.open||results.open||e.ctrlKey||e.metaKey||e.altKey||busy)return;
  let k=e.code;
  if(!k||k==='Unidentified')k=/^[wasdqer]$/i.test(e.key)?'Key'+e.key.toUpperCase():e.key==='Shift'?'ShiftLeft':e.key;
  if(k==='Escape'&&playing){menu();return}
@@ -5450,15 +5509,17 @@ window.addEventListener('keydown',e=>{
  if(/^Digit[1-5]$/.test(k))choose(Number(k.at(-1))-1);
  return
  }
+ if(k==='KeyN'){if(!e.repeat)snd.mute();return}
+ if(quest.cut){e.preventDefault();if(quest.cut==='finale'&&quest.cutTime>6&&!e.repeat)quest.cutTime=99;return}
  if(['KeyM','KeyG','KeyF'].includes(k)){
  e.preventDefault();if(e.repeat)return;
  if(k==='KeyM')openMap();else if(k==='KeyG')startGuide();else act();return
  }
- if(!/^(Key[WASDQER]|Arrow(Up|Down|Left|Right)|Shift(Left|Right)|Space)$/.test(k))return;
+ if(!/^(Key[WASDQERC]|Arrow(Up|Down|Left|Right)|Shift(Left|Right)|Space)$/.test(k))return;
  if(k==='Space'&&e.target.tagName==='BUTTON')return;
  e.preventDefault();
- if(k==='KeyR'){reset();refreshRoute();return}
- if(!k.startsWith('Shift')){pilot=false;settling=0}
+ if(k==='KeyR'){unstick();refreshRoute();return}
+ if(!k.startsWith('Shift')&&k!=='KeyC'){pilot=false;settling=0}
  if(k==='Space'){if(!e.repeat)auto=!auto;return}
  if(k==='KeyS'||k==='KeyW')auto=false;
  if(k.startsWith('Arrow'))aimX=aimY=0;
@@ -5468,10 +5529,10 @@ window.addEventListener('keyup',e=>{
  keys.delete(e.code);
  if(!e.code||e.code==='Unidentified')keys.delete(e.key==='Shift'?'ShiftLeft':'Key'+e.key.toUpperCase())
 });
-$('#enter').onclick=enter;$('#menu').onclick=menu;$('#home').onclick=()=>{reset();refreshRoute();$('#home').blur()};
-$('#help').onclick=()=>{stop();guide.showModal()};
+$('#enter').onclick=()=>enter();$('#menu').onclick=menu;$('#home').onclick=()=>{unstick();refreshRoute();$('#home').blur()};
+$('#help').onclick=()=>{stop();release();guide.showModal()};
 $('#close').onclick=()=>guide.close();
-guide.onclose=()=>{document.activeElement?.blur();wake()};
+guide.onclose=()=>{document.activeElement?.blur();wake();grab()};
 const root=document.documentElement;
 const full=root.requestFullscreen||root.webkitRequestFullscreen;
 if(!full)$('#full').style.display='none';
@@ -5591,9 +5652,12 @@ function refreshRoute(){
  if(!trail.length&&pilot){pilot=false;announce('Route blocked · Reset your view with R')}
 }
 function setDestination(i){
+ if(W===2&&quest.on)i=questTarget();
  chosen=i;pilot=false;settling=0;arrived=false;refreshRoute();chartTime=0
 }
 function startGuide(){
+ if(quest.cut)return;
+ if(quest.on&&!$('#assist').checked){refreshRoute();quest.motes=time+9;return}
  if(pilot){pilot=false;stop();return}
  stop();settling=0;refreshRoute();
  if(trail.length){pilot=true;arrived=false}
@@ -5625,7 +5689,8 @@ function announce(t){
  $('#notice').textContent=t;flashEnd=time+4.7
 }
 function act(){
- if(!playing||atlas.open||guide.open)return;
+ if(!playing||atlas.open||guide.open||results.open)return;
+ if(W===2&&quest.on){questAct();return}
  let i=chosen;
  if(targetDistance()>range()){
  i=sites[W].findIndex((s,j)=>targetDistance(j)<=range());if(i<0){announce('Move closer or press G for a guided route');return}
@@ -5636,7 +5701,7 @@ function act(){
  try{localStorage.setItem(storageKey,JSON.stringify([...finds]))}catch{}
  let text=[['Treasure recovered','Distress flare lit','Crystals awakened'],['Solar array online','Plasma core online','Meteor shower started'],['Fire lit','Lanterns lit','Aurora revealed'],['Boat under sail','Lighthouse online','Caldera erupting'],['Neon remixed','Wheel in motion','Fireworks launched']][W][i];
  announce(text+'  ·  '+(finds.size===15?'All 15 discovered':finds.size+' / 15 discovered'));
- chartTime=0;reflectionDirty=true;
+ chartTime=0;reflectionDirty=true;snd.find();
 }
 function range(){return [3.1,6.5,2.9,3.5,5][W]}
 function nextSite(){
@@ -5709,7 +5774,7 @@ function drawMap(el,small=false){
 function showPlaces(){
  drawMap(mapCanvas);
  $('#area').textContent=names[W];
- $('#visited').textContent=finds.size+' / 15 discovered';
+ $('#visited').textContent=quest.on?'The Long Night  ·  '+quest.step+' / 5 fires':finds.size+' / 15 discovered';
  $('#places').replaceChildren();
  sites[W].forEach((s,i)=>{
  let b=document.createElement('button');b.className='place';
@@ -5717,13 +5782,13 @@ function showPlaces(){
  b.setAttribute('aria-pressed',i===chosen);b.onclick=()=>{setDestination(i);showPlaces()};$('#places').append(b)
  });
  $('#story').textContent=sites[W][chosen][5];
- $('#go').textContent=targetDistance()<=range()?'Interact here':'Guide me  →';
+ $('#go').textContent=targetDistance()<=range()?'Interact here':quest.on&&!$('#assist').checked?'Show the way  →':'Guide me  →';
  $('#go').disabled=!trail.length&&targetDistance()>range()
 }
 function openMap(){
- if(busy||!playing||guide.open)return;
+ if(busy||!playing||guide.open||quest.cut)return;
  if(atlas.open){atlas.close();return}
- stop();pilot=false;settling=0;refreshRoute();atlas.showModal();showPlaces()
+ stop();pilot=false;settling=0;refreshRoute();release();atlas.showModal();showPlaces()
 }
 mapCanvas.onclick=e=>{
  let r=mapCanvas.getBoundingClientRect(),x=(e.clientX-r.left)*720/r.width,y=(e.clientY-r.top)*720/r.height;
@@ -5733,11 +5798,11 @@ mapCanvas.onclick=e=>{
 };
 $('#track').onclick=()=>{atlas.close();wake()};
 $('#go').onclick=()=>{atlas.close();if(targetDistance()<=range())act();else startGuide()};
-$('#mapClose').onclick=()=>atlas.close();atlas.onclose=()=>{document.activeElement?.blur();wake()};
+$('#mapClose').onclick=()=>atlas.close();atlas.onclose=()=>{document.activeElement?.blur();wake();grab()};
 $('#radar').onclick=openMap;$('#travel').onclick=()=>{if(!pilot&&targetDistance()<=range())act();else startGuide()};
 $('#next').onclick=nextSite;
 function guideHUD(){
- if(!playing||atlas.open||guide.open)return;
+ if(!playing||atlas.open||guide.open||quest.cut)return;
  if(!pilot&&time>routeTimer){
  let near=sites[W].findIndex((s,i)=>!found(i)&&targetDistance(i)<range()*.8);
  if(near>=0&&near!==chosen&&targetDistance()>range())setDestination(near);
@@ -5752,11 +5817,449 @@ function guideHUD(){
  if($('#bearing').textContent!==text)$('#bearing').textContent=text;
  $('#needle').style.transform='rotate('+angle+'rad)';
  $('#needle').style.visibility=near?'hidden':'visible';
- let label=pilot?'G  ·  Stop guide':near?'F  ·  '+s[4]:'G  ·  Guide me';
+ let label=pilot?keyed('G','Stop guide'):near?keyed('F',quest.on&&found(chosen)?'Light your torch':s[4]):keyed('G',quest.on&&!$('#assist').checked?'Show the way':'Guide me');
  if($('#travel').textContent!==label)$('#travel').textContent=label;
- $('#next').hidden=!found(chosen)||pilot;
+ $('#next').hidden=quest.on||!found(chosen)||pilot;
  if(time>chartTime){drawMap(mini,true);chartTime=time+.12}
 }
+
+// ---------------------------------------------------------------- Sound
+// Everything is synthesised with Web Audio, so the game stays a single file.
+const {exp}=Math;
+const settingsKey='meridian-settings-1';
+const snd=(()=>{
+ let ac,master,music,sfx,wet,noiseBuffer,beds,next=0,bar=0,pluckAt=0,chirpAt=0,popAt=0,beatAt=0,finale=false,muted=false,chord;
+ const hz=m=>440*pow(2,(m-69)/12),rnd=(a,b)=>a+(b-a)*Math.random();
+ const scores=[
+ [[41,60,65,67,72],[39,58,63,67,70],[36,55,63,67,70],[34,58,62,65,72]],
+ [[33,57,64,71,76],[29,57,60,64,72],[36,55,64,67,74],[31,55,62,66,74]],
+ [[38,57,60,64,65],[34,53,58,62,65],[41,57,60,64,67],[36,55,60,62,67]],
+ [[36,55,64,67,71],[41,57,60,64,69],[33,57,60,64,67],[43,59,62,65,69]],
+ [[37,56,59,63,68],[33,56,61,64,68],[40,56,59,64,66],[35,54,59,63,66]]];
+ const dawn=[[38,57,62,66,69],[43,59,62,66,71],[45,57,61,64,69],[38,62,66,69,74]];
+ function init(){
+ if(ac){ac.resume();return}
+ const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+ ac=new A();
+ master=ac.createGain();master.gain.value=0;
+ let comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=5;
+ master.connect(comp).connect(ac.destination);
+ music=ac.createGain();sfx=ac.createGain();music.connect(master);sfx.connect(master);
+ noiseBuffer=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate);
+ let d=noiseBuffer.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ let impulse=ac.createBuffer(2,ac.sampleRate*3,ac.sampleRate);
+ for(let c=0;c<2;c++){let b=impulse.getChannelData(c);for(let i=0;i<b.length;i++)b[i]=(Math.random()*2-1)*pow(1-i/b.length,3.2)}
+ let hall=ac.createConvolver();hall.buffer=impulse;wet=ac.createGain();wet.gain.value=.55;wet.connect(hall).connect(master);
+ const bed=(type,f,q)=>{
+ let s=ac.createBufferSource(),filter=ac.createBiquadFilter(),g=ac.createGain(),pan=ac.createStereoPanner();
+ s.buffer=noiseBuffer;s.loop=true;s.playbackRate.value=rnd(.9,1.1);filter.type=type;filter.frequency.value=f;filter.Q.value=q;g.gain.value=0;
+ s.connect(filter).connect(g).connect(pan).connect(sfx);s.start(0,rnd(0,3));return {f:filter.frequency,g:g.gain,p:pan.pan}
+ };
+ beds={wind:bed('bandpass',380,.6),howl:bed('bandpass',900,11),river:bed('bandpass',1100,.5),fire:bed('lowpass',420,.6),rain:bed('highpass',3400,.3),deep:bed('lowpass',150,.5)};
+ volume()
+ }
+ const to=(param,v,k=.25)=>param.setTargetAtTime(v,ac.currentTime,k);
+ function volume(){
+ if(!ac)return;
+ to(music.gain,Number($('#music').value)/100*.9,.05);to(sfx.gain,Number($('#effects').value)/100,.05)
+ }
+ function tone(m,at,len,vol,type='sine',attack=.006,out=music,send=1){
+ let o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=hz(m);
+ g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+attack);g.gain.exponentialRampToValueAtTime(.0001,at+len);
+ o.connect(g);g.connect(out);if(send)g.connect(wet);o.start(at);o.stop(at+len+.05);return o
+ }
+ function bell(m,at,vol){tone(m,at,2.6,vol);tone(m+12,at,1.3,vol*.32);tone(m+28,at,.4,vol*.12)}
+ function burst(type,f0,f1,len,vol,q=1,pan=0,delay=0){
+ if(!ac)return;
+ let at=ac.currentTime+delay,s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),p=ac.createStereoPanner();
+ s.buffer=noiseBuffer;f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,at);f.frequency.exponentialRampToValueAtTime(f1,at+len);
+ g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+min(.02,len*.2));g.gain.exponentialRampToValueAtTime(.0001,at+len);p.pan.value=pan;
+ s.connect(f).connect(g).connect(p).connect(sfx);s.start(at,rnd(0,3));s.stop(at+len+.05)
+ }
+ function pad(notes,at,len,vol){
+ notes.forEach((m,i)=>{
+ for(let cents of [-7,6]){
+ let o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();
+ o.type=i?'triangle':'sawtooth';o.frequency.value=hz(m);o.detune.value=cents;
+ f.type='lowpass';f.frequency.setValueAtTime(260,at);f.frequency.linearRampToValueAtTime(finale?1700:850,at+len*.5);f.frequency.linearRampToValueAtTime(260,at+len*1.3);
+ g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol*(i?1:.5),at+len*.36);g.gain.linearRampToValueAtTime(0,at+len*1.35);
+ o.connect(f).connect(g);g.connect(music);g.connect(wet);o.start(at);o.stop(at+len*1.4)
+ }})
+ }
+ // Direction of a point relative to the view, for stereo placement.
+ function bearing(x,z){let p=camera.position,a=Math.atan2(x-p.x,p.z-z)+yaw;return clamp(sin(a)*.8,-1,1)}
+ function tick(){
+ if(!ac)return;
+ let now=ac.currentTime,p=camera.position,live=playing&&!muted&&!document.hidden;
+ to(master.gain,live?.85:0,live?.5:.12);
+ if(!live)return;
+ let storm=uniforms.storm.value,gust=quest.on?quest.wind:0;
+ let g={wind:0,howl:0,river:0,fire:0,rain:0,deep:0};
+ if(W===0){g.deep=.75;g.wind=.03}
+ if(W===1)g.deep=.42;
+ if(W===2){
+ g.wind=.045+.26*storm+.34*gust;g.howl=.012+.1*storm+.24*gust;
+ to(beds.wind.f,340+260*storm+520*gust+60*sin(time*.7));to(beds.howl.f,640+300*sin(time*.43)*storm+620*gust);
+ let rx=-3*sin(p.z*.12);g.river=.17*exp(-abs(p.x-rx)*.13)*(1-.6*storm);to(beds.river.p,bearing(rx,p.z-2));
+ let best=0,at;
+ for(let k=0;k<5;k++)if(k!==1&&fireOn(k)){let f=firePlace(k),v=exp(-hypot(p.x-f.x,p.z-f.z)*.24);if(v>best){best=v;at=f}}
+ let torch=quest.on&&quest.lit?.12:0;g.fire=.62*best+torch;if(at)to(beds.fire.p,bearing(at.x,at.z));
+ if(best+torch>.06&&now>popAt){popAt=now+rnd(.05,.42);burst('bandpass',rnd(900,3600),rnd(500,900),rnd(.012,.05),rnd(.1,.42)*(best+torch),4,at?bearing(at.x,at.z):.3)}
+ if(quest.on&&quest.warm<.34&&!quest.cut&&now>beatAt){
+ beatAt=now+.62+quest.warm*1.3;for(let j of [0,.19])tone(31,now+j,.22,.5,'sine',.01,sfx,0)}
+ }
+ if(W===3){
+ g.river=.1+.14*pow(.5+.5*sin(time*.62),2);g.wind=.03;to(beds.river.f,620+240*sin(time*.62));
+ if(now>chirpAt){chirpAt=now+rnd(2,7);let v=rnd(.012,.035);for(let j=0,n=floor(rnd(2,6));j<n;j++){let o=tone(rnd(92,99),now+j*.13,.1,v,'sine',.01,sfx);o.frequency.exponentialRampToValueAtTime(hz(rnd(88,101)),now+j*.13+.09)}}
+ }
+ if(W===4){g.rain=.085;g.deep=.3;g.river=.02}
+ if(W===0&&now>chirpAt){chirpAt=now+rnd(.6,3);for(let j=0,n=floor(rnd(2,7));j<n;j++){let m=rnd(62,82),o=tone(m,now+j*.07,.09,.03,'sine',.008,sfx);o.frequency.exponentialRampToValueAtTime(hz(m+9),now+j*.07+.08)}}
+ for(let k in g)to(beds[k].g,g[k]);
+ if(now>next){
+ let score=finale?dawn:scores[W],len=finale?5.2:9;chord=score[bar++%4];
+ next=now+len;pad(chord,now+.05,len,finale?.052:.03)
+ }
+ if(chord&&now>pluckAt){
+ let busy=finale?.33:quest.on?.95-quest.step*.1:1.5;
+ pluckAt=now+busy*(finale?1:pick2([1,1,2,3]));
+ if(quest.wind<.4||!quest.on)bell(chord[1+floor(rnd(0,4))]+(Math.random()<.4?24:12),now+.02,finale?.075:.042)
+ }}
+ const pick2=a=>a[floor(Math.random()*a.length)];
+ const safe=f=>(...a)=>{if(ac)f(...a)};
+ return {init,tick,volume,burst,
+ get muted(){return muted},
+ mute(){muted=!muted;announce(muted?'Sound off':'Sound on')},
+ score(on){finale=on;next=0;pluckAt=0},
+ step:safe(kind=>{
+ let pan=rnd(-.15,.15);
+ if(kind==='snow'){burst('bandpass',rnd(1500,2100),700,.12,.34,.8,pan);burst('highpass',3600,5200,.07,.1,.7,pan,.05)}
+ else if(kind==='wood'){burst('lowpass',420,130,.13,.9,3,pan);burst('bandpass',1500,700,.04,.12,1,pan)}
+ else if(kind==='water'){burst('bandpass',900,2300,.24,.42,1.1,pan);burst('lowpass',600,240,.18,.3,1,pan,.05)}
+ else burst('lowpass',900,300,.09,.3,1,pan)
+ }),
+ ignite:safe(()=>{burst('lowpass',200,2600,.85,.95,.8);burst('bandpass',900,320,1.4,.4,.8,0,.2);let n=ac.currentTime+.12;[62,69,74,77].forEach((m,i)=>bell(m,n+i*.11,.12))}),
+ out:safe(()=>{burst('highpass',5200,1600,.75,.4,.6);tone(50,ac.currentTime,.9,.2,'triangle',.02)}),
+ warn:safe(()=>burst('bandpass',380,1500,1.5,.5,7)),
+ shard:safe(()=>{let n=ac.currentTime;[74,81,86,90].forEach((m,i)=>bell(m,n+i*.085,.12))}),
+ find:safe(()=>{let n=ac.currentTime;[...(scores[W][0].slice(1)),scores[W][0][1]+24].forEach((m,i)=>bell(m+12,n+i*.1,.1))}),
+ fall:safe(()=>{burst('lowpass',700,90,1.6,.8,.7);[50,49,45].forEach((m,i)=>tone(m,ac.currentTime+i*.3,2,.16,'triangle',.05))}),
+ }
+})();
+
+// The bundled Three.js is tree-shaken; these classes are reached through existing objects.
+const Node3=Object.getPrototypeOf(T.Mesh.prototype).constructor,Turn=camera.quaternion.constructor;
+
+// ---------------------------------------------------------------- Mouse look
+const touchy=matchMedia('(pointer:coarse)').matches,keyed=(k,text)=>touchy?text:k+'  ·  '+text;
+let locked=false,lockedOnce=false,shieldHeld=false;
+function grab(){
+ if(touchy||locked||!playing||!$('#look').checked||!canvas.requestPointerLock)return;
+ try{let r=canvas.requestPointerLock();r?.catch?.(()=>{})}catch{}
+}
+function release(){if(document.pointerLockElement)document.exitPointerLock()}
+document.addEventListener('pointerlockchange',()=>{
+ let was=locked;locked=document.pointerLockElement===canvas;if(locked)lockedOnce=true;aimX=aimY=0;
+ if(was&&!locked&&playing&&!atlas.open&&!guide.open&&!results.open){stop();shieldHeld=false;announce('Click to look around  ·  Esc for worlds');wake()}
+});
+function lookMove(e){
+ let k=.0021*Number($('#sense').value)/80,lim=v=>clamp(v,-140,140);
+ if(pilot||settling>0||quest.cut)return;
+ yaw-=lim(e.movementX)*k;pitch=clamp(pitch-lim(e.movementY)*k,-1.48,1.48)
+}
+canvas.addEventListener('mousedown',e=>{if(e.button===2)shieldHeld=true});
+window.addEventListener('mouseup',e=>{if(e.button===2)shieldHeld=false});
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+$('#shield').onpointerdown=e=>{e.preventDefault();shieldHeld=true};
+$('#shield').onpointerup=$('#shield').onpointercancel=$('#shield').onpointerleave=()=>shieldHeld=false;
+{
+ let saved={};try{saved=JSON.parse(localStorage.getItem(settingsKey))||{}}catch{}
+ if(saved.calm===undefined)saved.calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ for(let id of ['sense','music','effects','look','assist','calm']){
+ let el=$('#'+id),box=el.type==='checkbox';
+ if(saved[id]!==undefined){if(box)el.checked=!!saved[id];else el.value=saved[id]}
+ el.oninput=()=>{saved[id]=box?el.checked:el.value;try{localStorage.setItem(settingsKey,JSON.stringify(saved))}catch{}if(id==='look'&&!el.checked)lockedOnce=false;snd.volume()}
+ }
+}
+
+// ---------------------------------------------------------------- The Long Night
+// Winter Valley's level: carry fire up the valley through a blizzard.
+const explore=sites[2],story=[
+ ['Hearth cabin',5,4,0,'Light the fire pit','Start a fire by the cabin porch, then light your torch from it.',6,2,1.1],
+ ['Frost bridge',7.6,-14.9,0,'Light the lanterns','Bring the flame to the timber bridge. The river below is deadly cold.',2,-15,2.2],
+ ['Woodcutter brazier',-14.6,-27.4,0,'Light the brazier','Cross the bridge and climb the west bank to the old iron brazier.',-16,-29,6.4],
+ ['Pinewood brazier',12.8,-46,0,'Light the brazier','The second brazier stands east of the river. Wade across, or go back over the bridge.',14,-47.5,3.6],
+ ['Aurora ridge',-8,-59.4,0,'Light the Meridian beacon','Carry the flame to the great cairn at the head of the valley.',-8,-62,3]];
+const shardSpots=[[-13,9],[14,-9],[-15,-37],[14.5,-29],[3.6,-59]];
+const quest={on:false,step:0,done:[],shards:[],warm:1,flame:0,lit:false,wind:0,cut:null,cutTime:0,clock:0,falls:0,gustAt:0,gust:0,blow:0,pace:1,motes:0,told:{},shield:0};
+const results=$('#results');
+const fireOn=k=>quest.on?!!quest.done[k]:finds.has(6+(k<2?k:2));
+const firePlace=k=>fireSpots[k];
+let fireSpots=[],torch,torchFlame,shardMeshes=[],prints,printAt=0,motes,stride=0,strideSide=1,lastStep=new V(),bob=0,drift=new V();
+
+function clearing(x,z){
+ for(let s of story)if(hypot(x-s[1],z-s[2])<4.6||hypot(x-s[6],z-s[7])<4)return true;
+ for(let [a,b] of shardSpots)if(hypot(x-a,z-b)<2.6)return true;
+ return x>-13&&x<-3&&z<-60&&z>-84
+}
+// Camera-facing flames. "power" fades them and "s" is their height in metres.
+function flame(x,y,z,s,power,parent=scene){
+ let u={...uniforms,power:{value:0},shift:{value:R(0,50)}};
+ let m=add(new T.PlaneGeometry(1.1,1).translate(0,.5,0),material(`
+ uniform sampler2D grain;uniform float t,power,shift;varying vec2 st;varying float far;
+ float n(vec2 p){return texture2D(grain,p/256.).r;}
+ void main(){
+ float x=st.x*2.-1.,y=st.y,T=t*2.6+shift;
+ float w=n(vec2(x*1.6+shift,y*2.6-T))*.62+n(vec2(x*4.+9.,y*5.4-T*1.9))*.38;
+ x+=(w-.5)*(.2+1.1*y);
+ float body=.62*pow(max(0.,1.-y),.72)*smoothstep(-.06,.13,y)+.02;
+ float f=1.-abs(x)/body;f-=y*y*w*1.25;
+ float a=smoothstep(0.,.42,f)*power*smoothstep(1.,.7,abs(st.x*2.-1.));
+ vec3 c=mix(vec3(.95,.16,.02),vec3(1.,.56,.1),smoothstep(.08,.5,f));
+ c=mix(c,vec3(1.,.93,.6),smoothstep(.42,.92,f-y*.42));
+ gl_FragColor=vec4(c,a*far);
+ }`,`
+ uniform float storm;varying vec2 st;varying float far;
+ void main(){
+ vec3 o=modelMatrix[3].xyz,d=cameraPosition-o;float s=length(modelMatrix[0].xyz);
+ vec3 side=normalize(cross(vec3(0.,1.,0.),d)+vec3(1e-5,0.,0.));
+ st=uv;far=exp(-length(d)*.03*storm);
+ gl_Position=projectionMatrix*viewMatrix*vec4(o+side*position.x*s+vec3(0.,position.y*s,0.),1.);
+ }`,{uniforms:u,transparent:true,depthWrite:false,blending:T.AdditiveBlending}),parent);
+ m.position.set(x,y,z);m.scale.setScalar(s);m.frustumCulled=false;
+ anim.push(()=>{let v=power();u.power.value=v;m.visible=v>.01});return m
+}
+// Soft halo. It stays visible through the snow, so a lit fire guides you home.
+function halo(x,y,z,s,color,power,parent=scene){
+ let u={...uniforms,power:{value:0},tone:{value:new V(color>>16&255,color>>8&255,color&255).multiplyScalar(1/255)}};
+ let m=add(new T.PlaneGeometry(1,1),material(`uniform vec3 tone;uniform float power;varying vec2 st;
+ void main(){float r=length(st-.5)*2.;gl_FragColor=vec4(tone,power*pow(max(0.,1.-r),2.4));}`,`
+ varying vec2 st;void main(){st=uv;vec4 v=viewMatrix*vec4(modelMatrix[3].xyz,1.);v.xy+=position.xy*length(modelMatrix[0].xyz);gl_Position=projectionMatrix*v;}`,
+ {uniforms:u,transparent:true,depthWrite:false,blending:T.AdditiveBlending}),parent);
+ m.position.set(x,y,z);m.scale.setScalar(s);m.frustumCulled=false;
+ anim.push(()=>{let v=power();u.power.value=v;m.visible=v>.003});return m
+}
+function brazier(x,z){
+ let y=ground(x,z);
+ for(let i=0;i<9;i++){let a=i*TAU/9;ball(x+.52*cos(a),y+.05,z+.52*sin(a),.25,.2,.22,0x77787c,2,9)}
+ for(let i=0;i<3;i++){let a=i*TAU/3+.4;tube(new V(x+.46*cos(a),y,z+.46*sin(a)),new V(x+.2*cos(a),y+.95,z+.2*sin(a)),.045,.035,0x2b2c31,0,7)}
+ tube(new V(x,y+.82,z),new V(x,y+1.14,z),.2,.47,0x303138,0,18);
+ for(let i=0;i<18;i++){let a=i*TAU/18,b=(i+1)*TAU/18;tube(new V(x+.47*cos(a),y+1.14,z+.47*sin(a)),new V(x+.47*cos(b),y+1.14,z+.47*sin(b)),.035,.035,0x44454d,0,6)}
+ for(let i=0;i<5;i++){let a=i*1.3;tube(new V(x+.3*cos(a),y+1.1,z+.3*sin(a)),new V(x-.24*cos(a+.4),y+1.3,z-.24*sin(a+.4)),.06,.05,0x7a5136,3,7)}
+ trunks.push([x,z,.78]);return y+1.16
+}
+function winterLevel(){
+ let level=k=>()=>fireOn(k)?clamp((time-actionTime[k])*1.3)*(.93+.07*sin(time*17+k)):0;
+ let a=brazier(-16,-29),b=brazier(14,-47.5),h=ground(6,2)+.42,c=ground(-8,-62)+2.12;
+ trunks.push([-8,-62,1.15]);
+ for(let i=0;i<4;i++)tube(new V(-8+.2*cos(i*1.6),c-.12,-62+.2*sin(i*1.6)),new V(-8-.16*cos(i*1.6),c+.24,-62-.16*sin(i*1.6)),.06,.05,0x7a5136,3,7);
+ flush();
+ fireSpots=[new V(6,h+.35,2),new V(3,2.3,-15),new V(-16,a+.4,-29),new V(14,b+.4,-47.5),new V(-8,c+.7,-62)];
+ flame(6,h-.12,2,1.25,level(0));flame(-16,a-.06,-29,1.35,level(2));flame(14,b-.06,-47.5,1.35,level(3));flame(-8,c-.1,-62,2.7,level(4));
+ fireSpots.forEach((p,k)=>halo(p.x,p.y+(k===4?.5:0),p.z,k===4?11:k===1?5:6.5,0xff8a35,()=>.34*level(k)()));
+ // The player's torch and mittens live in camera space.
+ torch=new Node3();scene.add(torch);
+ tube(new V(.05,-.36,.1),new V(0,.02,0),.0125,.015,0x5b3b28,0,12);for(let i=0;i<5;i++)ball(.0012*(i%2),-.012+i*.017,-.001*i,.0225+.002*sin(i*2),.0125,.0225+.002*sin(i*2),i%2?0x3a2a22:0x4a372b,0,16);
+ ball(.032,-.235,.062,.052,.062,.052,0x74302a,0,14);ball(-.014,-.215,.05,.021,.036,.024,0x74302a,0,10);
+ tube(new V(.04,-.27,.085),new V(.09,-.5,.26),.05,.075,0x26384e,0,14);tube(new V(.037,-.262,.08),new V(.048,-.3,.105),.058,.058,0xe6e2da,0,14);
+ flush(torch);
+ let hand=new Node3();torch.add(hand);
+ ball(0,0,0,.05,.068,.034,0x74302a,0,14);ball(.036,-.02,-.004,.022,.036,.02,0x74302a,0,9);
+ tube(new V(-.008,-.05,.01),new V(-.12,-.34,.2),.046,.072,0x26384e,0,14);flush(hand);
+ torchFlame=flame(0,.045,-.004,.27,()=>quest.on&&quest.lit?(.35+.65*quest.flame):0,torch);
+ let glow=halo(0,.14,0,.95,0xff8a35,()=>quest.on&&quest.lit?.3*(.3+.7*quest.flame):0,torch);
+ torch.traverse(o=>o.frustumCulled=false);
+ anim.push(()=>{
+ torch.visible=quest.on&&quest.step>0&&!quest.cut;if(!torch.visible)return;
+ let s=quest.shield;torch.quaternion.copy(camera.quaternion);
+ let sway=$('#calm').checked?0:1,o=new V(.31-.14*s+sway*.006*cos(stride*3.9),-.115-.035*s+sway*.009*sin(stride*7.8),-.6+.05*s);
+ torch.position.copy(camera.position).add(o.applyQuaternion(camera.quaternion));
+ torchFlame.scale.setScalar(.11+.13*quest.flame);
+ hand.position.set(-.16+.075*s,-.34+.42*s,.05);hand.visible=s>.02
+ });
+ // Aurora shards reward detours from the shortest route.
+ shardMeshes=shardSpots.map(([x,z],i)=>{
+ for(let [dx,dz,l] of [[0,0,.42],[.1,.05,.25],[-.08,.07,.21]]){let w=l*.24;tube(new V(dx,0,dz),new V(dx*1.4,l*.62,dz*1.4),w,.003,0x5dffd2,21,6);tube(new V(dx,0,dz),new V(dx*.7,-l*.3,dz*.7),w,.003,0x8d7bff,21,6)}
+ let m=flush(),y=max(0,ground(x,z))+1.15;m.position.set(x,y,z);
+ let show=()=>quest.on&&!quest.shards[i];
+ let ring=halo(x,y,z,3,0x3dffc4,()=>show()?.3+.07*sin(time*2+i):0);
+ anim.push(t=>{m.visible=show();m.rotation.y=t*.9+i;m.position.y=ring.position.y=y+.09*sin(t*1.7+i)});return m
+ });
+ // Footprints reuse a fixed ring of instances.
+ let pg=new T.BufferGeometry(),puv=[],pin=[];
+ for(let i=0;i<220;i++){puv.push(0,0,1,0,0,1,1,1);let j=i*4;pin.push(j,j+1,j+2,j+2,j+1,j+3)}
+ pg.setAttribute('position',new T.BufferAttribute(new Float32Array(220*12),3));pg.setAttribute('uv',new T.Float32BufferAttribute(puv,2));pg.setIndex(pin);
+ prints=add(pg,material(`
+ varying vec2 st;varying float far;void main(){vec2 q=(st-.5)*2.;q.x*=1.+.25*q.y;float r=length(q);
+ float heel=smoothstep(.09,.0,abs(q.y+.22))*.35;gl_FragColor=vec4(.13,.2,.34,(1.-smoothstep(.55,1.,r))*(.5-heel*.5)*far);}`,`
+ uniform float storm;varying vec2 st;varying float far;void main(){st=uv;vec4 p=viewMatrix*vec4(position,1.);far=exp(p.z*(.04+.09*storm));gl_Position=projectionMatrix*p;}`,
+ {transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}));
+ prints.frustumCulled=false;printAt=0;
+ // Motes that show the way when the player asks.
+ let g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(80*3),3));
+ let mat=material(`uniform float show;varying float a;void main(){gl_FragColor=vec4(1.,.8,.4,show*a*(1.-smoothstep(.05,.5,length(gl_PointCoord-.5))));}`,`
+ uniform float t;varying float a;void main(){vec3 p=position;p.y+=.13*sin(t*2.+p.x*3.);vec4 v=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*v;a=.4+.6*pow(.5+.5*sin(t*4.-float(gl_VertexID)*.55),3.);gl_PointSize=clamp(120./max(.5,-v.z),4.,26.);}`,
+ {uniforms:{...uniforms,show:{value:0}},transparent:true,depthWrite:false,blending:T.AdditiveBlending});
+ motes=new T.Points(g,mat);motes.frustumCulled=false;scene.add(motes);
+ anim.push(()=>{
+ let v=quest.on?clamp(quest.motes-time):0;mat.uniforms.show.value=v;motes.visible=v>0;if(!v)return;
+ let q=g.attributes.position,n=min(80,trail.length);for(let i=0;i<n;i++)q.setXYZ(i,trail[i].x,trail[i].y-1.05,trail[i].z);q.needsUpdate=true;g.setDrawRange(0,n)
+ });
+ // Fires cast light on the snow, trees and cabin.
+ anim.push(t=>{
+ // Only the two nearest fires and the torch are passed to the shader.
+ let eye=camera.position,lit=[0,1,2,3,4].filter(fireOn).sort((a,b)=>fireSpots[a].distanceToSquared(eye)-fireSpots[b].distanceToSquared(eye));
+ for(let j=0;j<2;j++){let k=lit[j],p=fireSpots[k];if(p)uniforms.fires.value[j].set(p.x,p.y,p.z,level(k)()*(k===4?4.6:k===1?1.7:2.7));else uniforms.fires.value[j].w=0}
+ let w=quest.on&&quest.lit&&!quest.cut?(.3+.7*quest.flame)*(1.25+.13*sin(t*13)+.1*sin(t*23.7)):0;
+ uniforms.fires.value[2].set(torch.position.x,torch.position.y+.16,torch.position.z,w)
+ })
+}
+let captionTimer=0;
+function say(text,seconds=5.5){let c=$('#caption');clearTimeout(captionTimer);c.textContent=text;c.classList.add('on');captionTimer=setTimeout(()=>c.classList.remove('on'),seconds*1000)}
+function tell(key,text,seconds){if(quest.told[key])return;quest.told[key]=true;say(text,seconds)}
+function questTarget(){
+ if(quest.step===0||quest.lit||quest.step>4)return min(quest.step,4);
+ let p=camera.position,best=0,d=Infinity;
+ for(let k=0;k<quest.step;k++){let e=hypot(p.x-story[k][1],p.z-story[k][2]);if(e<d){d=e;best=k}}
+ return best
+}
+function startQuest(){
+ Object.assign(quest,{on:true,step:0,done:[],shards:[],warm:1,flame:0,lit:false,wind:0,cut:null,clock:0,falls:0,gustAt:0,gust:0,blow:0,pace:1,motes:0,told:{},shield:0});
+ sites[2]=story;actionTime.fill(-100);snd.score(false);reset();lastStep.copy(camera.position);
+ uniforms.storm.value=.1;uniforms.dusk.value=.62;relief=null;
+ document.body.classList.add('quest');document.body.classList.remove('cinema');setDestination(0);
+ say('The Meridian beacon has gone dark. Carry fire up the valley before the storm takes you.',7.5)
+}
+function endQuest(){
+ let was=quest.on;quest.on=false;quest.cut=null;quest.wind=0;quest.shield=0;quest.warm=1;sites[2]=explore;
+ document.body.classList.remove('quest','cinema');$('#white').style.opacity=0;$('#caption').classList.remove('on');$('#gust').textContent='';
+ if(uniforms.storm){uniforms.storm.value=uniforms.dusk.value=uniforms.cold.value=0}
+ snd.score(false);if(was&&W===2){relief=null;setDestination(0)}
+}
+function lightTorch(){quest.lit=true;quest.flame=1;snd.ignite();announce('Torch lit');setDestination()}
+function questAct(){
+ if(quest.cut)return;
+ let i=questTarget();
+ if(targetDistance(i)>range()){announce('Move closer to '+story[i][0]);return}
+ stop();
+ if(quest.done[i]){lightTorch();if(quest.step===1)say('Sprinting fans the flame out. When a gust comes, '+(touchy?'hold Shield':'hold C')+' to protect it.',7);return}
+ quest.done[i]=true;actionTime[i]=time;quest.step=i+1;quest.warm=min(1,quest.warm+.3);settling=.9;reflectionDirty=true;
+ finds.add([6,7,-1,-1,8][i]);finds.delete(-1);try{localStorage.setItem(storageKey,JSON.stringify([...finds]))}catch{}
+ snd.ignite();
+ if(i===4){finish();return}
+ announce(['Fire lit','Lanterns lit','Brazier lit','Brazier lit'][i]+'  ·  '+quest.step+' / 5');
+ say(['Now light your torch from the fire.','The storm is rising. Cross the bridge and climb the west bank.','Halfway there. The next brazier is across the river, to the north-east.','One flame left. Take it to the great cairn at the head of the valley.'][i],7);
+ quest.gustAt=quest.clock+5;setDestination()
+}
+function finish(){
+ quest.cut='finale';quest.cutTime=0;quest.from=camera.position.clone();quest.yaw=yaw;quest.pitch=pitch;settling=0;
+ document.body.classList.add('cinema');snd.score(true);$('#gust').textContent='';$('#caption').classList.remove('on')
+}
+function collapse(){
+ quest.cut='whiteout';quest.cutTime=0;quest.falls++;quest.lit=false;stop();snd.fall();$('#white').style.opacity=1;say('The cold takes you…',2.4)
+}
+function recover(){
+ let k=quest.step-1;
+ if(k<0)reset();else{
+ let s=story[k],n=story[quest.step];camera.position.set(s[1],navHeight(s[1],s[2]),s[2]);yaw=Math.atan2(s[1]-n[1],s[2]-n[2]);pitch=-.04;quest.lit=true;quest.flame=1
+ }
+ quest.warm=.8;quest.cut=null;quest.gust=quest.blow=quest.wind=0;quest.gustAt=quest.clock+7;lastStep.copy(camera.position);
+ $('#white').style.opacity=0;setDestination();say('You wake beside the last fire.',4)
+}
+function showResults(){
+ let t=quest.clock,n=quest.shards.filter(Boolean).length,best=Infinity;
+ try{best=Number(localStorage.getItem('meridian-long-night'))||Infinity;if(t<best)localStorage.setItem('meridian-long-night',t)}catch{}
+ let fmt=s=>floor(s/60)+':'+String(floor(s%60)).padStart(2,'0'),stars=1+(n===5)+(quest.falls===0);
+ $('#stars').textContent='★'.repeat(stars)+'☆'.repeat(3-stars);$('#stars').setAttribute('aria-label',stars+' of 3 stars');
+ $('#rTime').textContent=fmt(t)+(t<best?'  ·  best':'  ·  best '+fmt(best));$('#rShards').textContent=n+' / 5';$('#rFalls').textContent=quest.falls;
+ $('#rHint').textContent=stars===3?'A perfect crossing.':n<5?'Earn a star by finding all five aurora shards.':'Earn a star by never collapsing.';
+ release();results.showModal()
+}
+function ease(x){x=clamp(x);return x*x*(3-2*x)}
+function questStep(dt){
+ let u=uniforms,p=camera.position,approach=(v,to,rate)=>v+(to-v)*(1-Math.exp(-dt*rate));
+ if(W===2){
+ let s=u.storm.value,w=quest.on?quest.wind:0;
+ drift.x+=dt*(.36+5.5*s+11*w);drift.z+=dt*(1.6*s+3*w);u.drift.value.set(drift.x,drift.z)
+ }
+ if(!quest.on||W!==2||!playing||guide.open||atlas.open||results.open)return;
+ if(quest.cut){
+ quest.cutTime+=dt;let c=quest.cutTime;quest.wind=approach(quest.wind,0,1);
+ if(quest.cut==='whiteout'){if(c>2.3)recover()}
+ else{
+ u.storm.value=approach(u.storm.value,0,.75);u.dusk.value=approach(u.dusk.value,0,.2);u.cold.value=approach(u.cold.value,0,1.5);
+ let k=ease(c/9),turn=Math.atan2(sin(-quest.yaw),cos(-quest.yaw));
+ p.copy(quest.from).add(new V(1.2*k,1.5*k,3.4*k));p.y=max(p.y,ground(p.x,p.z)+1.5);
+ yaw=quest.yaw+turn*ease(c/4)+.16*sin(max(0,c-4)*.2);pitch=quest.pitch*(1-ease(c/3))+.4*ease((c-2.5)/6);
+ if(c>5.5)tell('end','The Meridian burns again, and the valley remembers the light.',7);
+ if(c>15&&!results.open)showResults()
+ }
+ return
+ }
+ quest.clock+=dt;
+ let easy=$('#assist').checked,level=[.1,.32,.55,.76,1][min(quest.step,4)];
+ u.storm.value=approach(u.storm.value,level,.22);
+ // Gusts announce themselves, then blow for about three seconds.
+ if(quest.step>0&&quest.lit&&!quest.gust&&!quest.blow&&quest.clock>quest.gustAt){quest.gust=1.7;snd.warn()}
+ if(quest.gust>0){quest.gust-=dt;if(quest.gust<=0){quest.gust=0;quest.blow=2.9}}
+ else if(quest.blow>0){quest.blow-=dt;if(quest.blow<=0){quest.blow=0;quest.gustAt=quest.clock+6.5-3*u.storm.value+Math.random()*2.5}}
+ quest.wind=approach(quest.wind,quest.blow>0?1:quest.gust>0?.25:0,quest.blow>0?5:4);
+ let shield=quest.lit&&(keys.has('KeyC')||shieldHeld);quest.shield=approach(quest.shield,shield?1:0,9);
+ let warning=quest.lit&&(quest.gust>0||quest.blow>0),label=warning?(shield?'Shielding the flame':touchy?'Gust!  Hold Shield':'Gust!  Hold C'):'';
+ if($('#gust').textContent!==label)$('#gust').textContent=label;$('#gust').classList.toggle('safe',shield);
+ let near=99;for(let k=0;k<4;k++)if(quest.done[k])near=min(near,hypot(p.x-fireSpots[k].x,p.z-fireSpots[k].z));
+ if(quest.done[1]&&abs(p.x-3)<7&&abs(p.z+15)<2.5)near=min(near,2);
+ let bridge=abs(p.z+15)<1.48&&abs(p.x-3)<6,wading=!bridge&&ground(p.x,p.z)<-.22;
+ let moving=hypot(speed,steer)>.5,running=moving&&(keys.has('ShiftLeft')||keys.has('ShiftRight')||pointers.size>1);
+ quest.wading=wading;quest.pace=.86*(1-.16*u.storm.value)*(shield?.62:1)*(wading?.75:1)*(1-.25*quest.wind);
+ if(quest.lit){
+ let burn=.007+(running?.055:0)+(wading?.02:0)+quest.wind*(shield?.02:.12+.4*u.storm.value);
+ quest.flame=clamp(quest.flame+dt*(near<3.6?.5:-burn*(easy?.35:1)));
+ if(quest.flame<=0){quest.lit=false;snd.out();announce('Your torch went out');tell('out','Go back to the last fire and light it again. '+(touchy?'Hold Shield':'Hold C')+' when the wind rises.',7);setDestination()}
+ }
+ let loss=.01+.028*u.storm.value+.015*quest.wind+(wading?.05:0);
+ if(quest.lit)loss*=.5;if(running)loss*=.8;if(quest.step===0&&quest.clock<25)loss=0;
+ if(near<4)quest.warm=min(1,quest.warm+dt*.24);else quest.warm-=dt*loss*(easy?.3:1);
+ if(wading)tell('river','The water is freezing. Get out quickly.',4);
+ if(quest.warm<.34)tell('cold','You are freezing. Find a fire or an aurora shard.',5);
+ u.cold.value=approach(u.cold.value,pow(clamp(1-quest.warm*1.25),1.2),2);
+ shardSpots.forEach(([x,z],i)=>{
+ if(quest.shards[i]||hypot(p.x-x,p.z-z)>1.7)return;
+ quest.shards[i]=true;quest.warm=min(1,quest.warm+.35);snd.shard();announce('Aurora shard  ·  '+quest.shards.filter(Boolean).length+' / 5  ·  Warmth restored')
+ });
+ $('#warmBar').style.transform='scaleX('+max(0,quest.warm).toFixed(3)+')';$('#warmBar').classList.toggle('low',quest.warm<.34);
+ $('#flameBar').style.transform='scaleX('+quest.flame.toFixed(3)+')';$('#flameRow').style.opacity=quest.step?1:.35;
+ let head='Fires '+quest.step+' / 5   ·   Shards '+quest.shards.filter(Boolean).length+' / 5';if($('#tally').textContent!==head)$('#tally').textContent=head;
+ if(quest.warm<=0)collapse()
+}
+// Footsteps, prints and a light head bob on the walkable worlds.
+const spin=new Turn(),tilt=new Turn();
+function footsteps(dt){
+ let p=camera.position,d=hypot(p.x-lastStep.x,p.z-lastStep.z);lastStep.copy(p);
+ if(!playing||W<2||d>1.5){bob=0;return}
+ stride+=d;let calmed=$('#calm').checked,rate=clamp(d/max(dt,.001)/3);
+ bob=calmed?0:bob+(sin(stride*7.8)*.03*rate-bob)*min(1,dt*14);
+ if(calmed||!dt)bob=0;
+ let phase=floor(stride/.805);if(phase===strideSide)return;strideSide=phase;
+ let g=ground(p.x,p.z),bridge=W===2&&abs(p.z+15)<1.48&&abs(p.x-3)<6||W===3&&abs(p.z+11)<1.19&&p.x>7.9&&p.x<25.15;
+ let wet=!bridge&&(W===2?g<-.18:W===3&&g<.05);
+ snd.step(bridge?'wood':wet?'water':W===2?'snow':'soft');
+ if(W!==2||bridge||wet)return;
+ let side=phase%2?.13:-.13,x=p.x+cos(yaw)*side,z=p.z-sin(yaw)*side;
+ let n=new V(ground(x-.2,z)-ground(x+.2,z),.4,ground(x,z-.2)-ground(x,z+.2)).normalize();
+ tilt.setFromUnitVectors(new V(0,1,0),n);spin.setFromAxisAngle(new V(0,1,0),yaw).premultiply(tilt);
+ let at=new V(x,ground(x,z)+.03,z),q=prints.geometry.attributes.position,i=printAt++%220*4;
+ for(let j=0;j<4;j++){let c=new V(j&1?.08:-.08,0,j&2?-.17:.17).applyQuaternion(spin).add(at);q.setXYZ(i+j,c.x,c.y,c.z)}
+ q.needsUpdate=true
+}
+$('#again').onclick=()=>{results.returnValue='again';results.close('again')};
+$('#stay').onclick=()=>results.close('stay');$('#leave').onclick=()=>results.close('leave');
+results.onclose=()=>{
+ let v=results.returnValue;results.returnValue='';
+ if(v==='leave'){menu();return}
+ if(v==='again'){startQuest();grab();return}
+ endQuest();stop();grab();wake()
+};
+$('#free').onclick=()=>enter(true);
 
 Promise.all(assets.map(url=>url?new T.TextureLoader().loadAsync(url):null)).then(tex=>{
  seed=257;maps=tex;let noise=new T.DataTexture(Uint8Array.from({length:65536},()=>R(0,256)),256,256,T.RedFormat);
