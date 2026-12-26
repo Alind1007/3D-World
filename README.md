@@ -2,7 +2,22 @@
 
 [Explore online](https://alind1007.github.io/3D-World/) · [Download the standalone HTML](https://github.com/Alind1007/3D-World/raw/refs/heads/main/index.html)
 
-Meridian opens in Winter Valley. Select **Begin the crossing** to play its level, or **Explore freely** to wander. In the other worlds, select **Enter world** and explore at your own pace.
+Meridian opens in Winter Valley. Select **Begin the crossing** to play The Long Night, or choose **Ocean → Begin the dive** for Echoes Below. Both chapters offer **Explore freely**. Orbit, Island and City open directly in free exploration.
+
+## Echoes Below
+
+Three silent relays guard the migration route through Coral Passage. Restore them in any order to hear the calls of a humpback and her calf.
+
+- **C** or **Sonar** sends a pulse through the reef and lights up the route. Use **G** for a guided swim.
+- **F** or **Tune relay** starts a repair. Press **F** or tap **Lock signal** as the white line crosses the green band. Each successive relay needs one more lock. A miss widens the band for another try.
+- **Oxygen** drains faster when boosting. Rise into open water near the surface or repair a relay to refill. An emergency ascent preserves repaired relays. **Assist** slows oxygen loss and makes signals easier to catch.
+- Earn a star for completing the dive, another for perfect tuning and a third for avoiding emergency ascents. Select **Swim with them** to follow the whales without an oxygen limit.
+
+## Field journal
+
+Open **Journal** on the world selector and choose any of 15 landmarks to travel there in free exploration. Press **P** or tap the camera to freeze the scene. Drag to aim, adjust the zoom, choose a film look and toggle the grid. **Save PNG** downloads a clean image without the interface. Press **P** again or choose **Exit** to resume.
+
+When the landmark name appears in the viewfinder, saving also adds a small preview to the journal. Returning for a new photo replaces that preview. The collection stays in this browser when local storage is available. Photos and interaction checkmarks are separate.
 
 ## The Long Night
 
@@ -11,7 +26,7 @@ The Meridian beacon has gone dark. Carry fire up Winter Valley and light five fi
 - **Warmth** falls in the cold, faster in the storm and in the river. Stand by a lit fire to recover.
 - **Your torch** halves the cold. Light it at any burning fire with **F**. Sprinting burns it faster.
 - **Gusts** blow it out. Listen for the rising wind, then hold **C**, the right mouse button or **Shield** on touchscreens.
-- **Aurora shards** glow away from the direct route and restore warmth. There are five.
+- **Aurora shards** glow away from the direct route and restore warmth. The map shows all five fires and marks uncollected shards with gold diamonds.
 - If you collapse, you wake beside the last fire you lit.
 - Earn stars for finishing, for finding every shard and for never collapsing. Your best time is saved locally.
 
@@ -36,7 +51,9 @@ Click the scene to look around with the mouse, and press **Esc** to free the poi
 | M | Open or close the map |
 | G | Start or stop the guide |
 | F | Interact at the selected destination |
-| C or right mouse | Shield your torch |
+| C | Send a sonar pulse underwater or shield the torch in winter |
+| Right mouse | Shield your torch |
+| P | Enter or leave photo mode |
 | N | Mute or unmute |
 | W / S | Move forward / backward |
 | A / D | Strafe left / right |
