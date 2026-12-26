@@ -2,6 +2,7 @@
 const {exp}=Math;
 const settingsKey='meridian-settings-1';
 const snd=(()=>{
+ const threats=new Set();
  let ac,master,music,sfx,wet,noiseBuffer,beds,next=0,bar=0,pluckAt=0,chirpAt=0,popAt=0,beatAt=0,finale=false,muted=false,chord;
  const hz=m=>440*pow(2,(m-69)/12),rnd=(a,b)=>a+(b-a)*Math.random();
  const scores=[
@@ -23,7 +24,7 @@ const snd=(()=>{
  let d=noiseBuffer.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  let impulse=ac.createBuffer(2,ac.sampleRate*3,ac.sampleRate);
  for(let c=0;c<2;c++){let b=impulse.getChannelData(c);for(let i=0;i<b.length;i++)b[i]=(Math.random()*2-1)*pow(1-i/b.length,3.2)}
- let hall=ac.createConvolver();hall.buffer=impulse;wet=ac.createGain();wet.gain.value=.55;wet.connect(hall).connect(master);
+ let hall=ac.createConvolver();hall.buffer=impulse;wet=ac.createGain();wet.gain.value=.55;wet.connect(hall).connect(music);
  const bed=(type,f,q)=>{
  let s=ac.createBufferSource(),filter=ac.createBiquadFilter(),g=ac.createGain(),pan=ac.createStereoPanner();
  s.buffer=noiseBuffer;s.loop=true;s.playbackRate.value=rnd(.9,1.1);filter.type=type;filter.frequency.value=f;filter.Q.value=q;g.gain.value=0;
@@ -40,15 +41,37 @@ const snd=(()=>{
  function tone(m,at,len,vol,type='sine',attack=.006,out=music,send=1){
  let o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=hz(m);
  g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+attack);g.gain.exponentialRampToValueAtTime(.0001,at+len);
- o.connect(g);g.connect(out);if(send)g.connect(wet);o.start(at);o.stop(at+len+.05);return o
+ o.connect(g);g.connect(out);if(send&&out===music)g.connect(wet);o.start(at);o.stop(at+len+.05);return o
  }
  function bell(m,at,vol){tone(m,at,2.6,vol);tone(m+12,at,1.3,vol*.32);tone(m+28,at,.4,vol*.12)}
- function burst(type,f0,f1,len,vol,q=1,pan=0,delay=0){
+ function burst(type,f0,f1,len,vol,q=1,pan=0,delay=0,origin=null){
  if(!ac)return;
- let at=ac.currentTime+delay,s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),p=ac.createStereoPanner();
+ let at=ac.currentTime+delay,s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),p=origin?ac.createPanner():ac.createStereoPanner();
  s.buffer=noiseBuffer;f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,at);f.frequency.exponentialRampToValueAtTime(f1,at+len);
- g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+min(.02,len*.2));g.gain.exponentialRampToValueAtTime(.0001,at+len);p.pan.value=pan;
- s.connect(f).connect(g).connect(p).connect(sfx);s.start(at,rnd(0,3));s.stop(at+len+.05)
+ g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+min(.02,len*.2));g.gain.exponentialRampToValueAtTime(.0001,at+len);
+ if(origin){
+  p.panningModel='HRTF';p.distanceModel='inverse';p.refDistance=3;p.maxDistance=32;p.rolloffFactor=.62;
+  p.setPosition(origin.x,origin.y,origin.z)
+ }else p.pan.value=pan;
+ s.connect(f).connect(g).connect(p).connect(sfx);s.start(at,rnd(0,3));s.stop(at+len+.05);
+ return {s,g}
+ }
+ function threat(type,start,end,length,vol,q,pan,delay=0){
+  if(!ac||!hauntAllowed())return;
+  const place=new V(pan*4,0,delay?-2.8:-6).applyQuaternion(encounterRotation).add(encounterOrigin);
+  const voice=burst(type,start,end,length,vol,q,pan,delay,place);
+  if(!voice)return;
+  threats.add(voice);voice.s.onended=()=>threats.delete(voice)
+ }
+ function cancelScares(){
+  if(!threats.size)return;
+  const t=ac.currentTime;
+  for(const {g,s} of threats){
+   g.gain.cancelScheduledValues(t);
+   g.gain.setTargetAtTime(0,t,.005);
+   try{s.stop(t+.025)}catch{}
+  }
+  threats.clear()
  }
  function pad(notes,at,len,vol){
  notes.forEach((m,i)=>{
@@ -64,9 +87,14 @@ const snd=(()=>{
  function bearing(x,z){let p=camera.position,a=Math.atan2(x-p.x,p.z-z)+yaw;return clamp(sin(a)*.8,-1,1)}
  function tick(){
  if(!ac)return;
- let now=ac.currentTime,p=camera.position,live=playing&&!muted&&!document.hidden;
+ let now=ac.currentTime,p=camera.position,live=playing&&!muted&&!document.hidden&&!lost&&!guide.open&&!atlas.open&&!pausedView();
  to(master.gain,live?.85:0,live?.5:.12);
  if(!live)return;
+ if(W===6&&threats.size){
+  const dir=camera.getWorldDirection(new V()),up=new V(0,1,0).applyQuaternion(camera.quaternion);
+  ac.listener.setPosition(p.x,p.y,p.z);
+  ac.listener.setOrientation(dir.x,dir.y,dir.z,up.x,up.y,up.z)
+ }
  let storm=uniforms.storm.value,gust=quest.on?quest.wind:0;
  let g={wind:0,howl:0,river:0,fire:0,rain:0,deep:0};
  if(W===0){g.deep=.75;g.wind=.03}
@@ -86,8 +114,10 @@ const snd=(()=>{
  g.river=.1+.14*pow(.5+.5*sin(time*.62),2);g.wind=.03;to(beds.river.f,620+240*sin(time*.62));
  if(now>chirpAt){chirpAt=now+rnd(2,7);let v=rnd(.012,.035);for(let j=0,n=floor(rnd(2,6));j<n;j++){let o=tone(rnd(92,99),now+j*.13,.1,v,'sine',.01,sfx);o.frequency.exponentialRampToValueAtTime(hz(rnd(88,101)),now+j*.13+.09)}}
  }
- if(W===5){g.rain=.07+.115*uniforms.storm.value;g.wind=.08+.073*uniforms.storm.value;g.river+=.26*exp(-abs(p.x-3)*.27)}
- if(W===6){g.deep=.54;g.wind=.23;g.howl=.075+.055*sin(time*.74);to(beds.howl.f,220+55*sin(time*.47));g.rain=.032}
+ if(W===5){g.rain=.185*uniforms.storm.value;g.wind=.08+.073*uniforms.storm.value;g.river+=.26*exp(-abs(p.x-3)*.27)+.47*exp(-hypot(p.x-4,p.z+21)*.12);
+ to(beds.river.p,bearing(4,-21));g.rain*=1-.83*weather.cover}
+ if(W===6){let inside=insideChapel(p.x,p.z);
+ g.deep=inside?.2:.45;g.wind=inside?.055:.23;g.howl=hauntMode==='quiet'||inside?0:.075+.055*sin(time*.74);to(beds.howl.f,220+55*sin(time*.47));g.rain=.032}
  if(W===4){g.rain=.085;g.deep=.3;g.river=.02}
  if(W===0&&now>chirpAt){chirpAt=now+rnd(.6,3);for(let j=0,n=floor(rnd(2,7));j<n;j++){let m=rnd(62,82),o=tone(m,now+j*.07,.09,.03,'sine',.008,sfx);o.frequency.exponentialRampToValueAtTime(hz(m+9),now+j*.07+.08)}}
  for(let k in g)to(beds[k].g,g[k]);
@@ -103,7 +133,7 @@ const snd=(()=>{
  }}
  const pick2=a=>a[floor(Math.random()*a.length)];
  const safe=f=>(...a)=>{if(ac)f(...a)};
- return {init,tick,volume,burst,
+ return {init,tick,volume,burst,threat,cancelScares,
  get muted(){return muted},
  mute(){muted=!muted;announce(muted?'Sound off':'Sound on')},
  score(on){finale=on;next=0;pluckAt=0},
@@ -142,5 +172,4 @@ const snd=(()=>{
  }
 })();
 
-// The bundled Three.js is tree-shaken; these classes are reached through existing objects.
-const Node3=Object.getPrototypeOf(T.Mesh.prototype).constructor,Turn=camera.quaternion.constructor;
+const Node3=T.Object3D,Turn=T.Quaternion;

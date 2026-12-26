@@ -210,3 +210,43 @@ article input[type=checkbox]{width:20px;height:20px}#controls{max-height:92dvh;o
 @media(max-width:960px){nav button{padding:12px 9px;font-size:13px}}
 @media(max-width:710px){nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}nav button{height:clamp(48px,9.5vh,96px);justify-content:start;padding:9px 8px;font-size:12px}nav button[aria-pressed=true]:after{width:14px;line-height:14px;font-size:9px}#warning{font-size:12px}}
 @media(max-height:600px){nav{display:flex}nav button{height:14vh;font-size:11px;padding:4px}#warning{margin:0 0 7px;font-size:12px;padding:5px 12px}.keys{margin:1.7vh 0;gap:8px}}
+select,.modes button,#controls .action,#fieldBook button{border:1px solid #ffffff50;border-radius:14px;background:#183643;color:#e8fcf6;padding:8px 13px;font:inherit}
+.modes{display:grid;gap:10px}
+.modes button{height:auto;min-height:46px}
+.modes button:first-child,#controls button.action:hover{background:var(--mint);color:#073034}
+#stats{position:fixed;pointer-events:none;left:50%;transform:translateX(-50%);bottom:4px;background:#061d2cda;color:var(--mint);font:11px monospace;white-space:nowrap;padding:5px 9px;border-radius:10px}
+#controls article{gap:12px}
+#controls select{max-width:57%}
+dialog{max-height:91dvh;overflow:auto}
+#touchMotor{display:none}
+#stickPad{position:fixed;pointer-events:none;transform:translate(-50%,-50%);background:#0c1c3255;border:1px solid #fff8;width:96px;height:96px;border-radius:50%}
+#stickPad i{display:block;width:30px;height:30px;background:#cefff1b0;margin:32px;border-radius:50%}
+#radar.compact{width:74px;height:44px}
+#radar.compact canvas{display:none}
+@media(pointer:coarse){
+ .playing:not(.framing):not(.cinema) #touchMotor{display:flex;position:fixed;bottom:max(3vh,env(safe-area-inset-bottom));right:4vw;gap:6px}
+ #touchMotor button{pointer-events:auto;height:46px;min-width:54px;background:#082237d6;border:1px solid #fff6;touch-action:none}
+}
+@media(pointer:coarse) and (max-width:650px){.playing:not(.framing):not(.cinema) #touchMotor{bottom:24vh}}
+#field,#studyGo[hidden]{display:none}
+.playing.fieldwork:not(.trails):not(.framing) #field{display:flex;width:auto;padding:0 16px;background:linear-gradient(to right,#287662 var(--progress,0%),#081e32ba var(--progress,0%))}
+#field.done svg,#studyNow,#saveStatus{color:var(--mint)}
+#fieldBook{width:430px}
+#fieldBook .line{display:flex;font-size:10px;margin-right:34px;line-height:1.6}
+#fieldBook .corner{font-size:22px;border-radius:50%;height:40px}
+#fieldBook #studyGo{background:var(--mint);color:#102634;font-weight:600;width:100%}
+#fieldImage{max-width:100%;border-radius:10px}
+#studyList{margin-top:18px}
+#studyList small{color:#b5c8d0}
+.saveRow{display:flex;gap:8px}
+.saveRow button{flex:1}
+@media(max-width:730px){
+ #field span{display:none}
+ .playing.fieldwork:not(.trails) #field{width:36px;padding:0}
+ .playing #help{font-size:0;width:36px;padding:0;gap:0}
+ .playing #help svg{display:block}
+}
+@media(max-width:360px){.playing #full{display:none}}
+@media(max-height:380px){.keys{display:none}h1{font-size:8.2vh}#warning{margin:4px 0}#missionList{height:32px}}
+#help.storageWarning:after{content:"!";font-weight:bold;font-size:16px;color:#ffc688}
+#originals{display:flex;flex-wrap:wrap;gap:6px}#originals button{font-size:12px}

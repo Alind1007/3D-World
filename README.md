@@ -4,9 +4,23 @@
 
 Meridian opens in Winter Valley. Pick a world and choose **Missions** to start a three-stage journey. You can also play **Begin the crossing** in Winter Valley, try **Ocean → Begin the dive**, or explore freely in any world.
 
-## Emerald Basin in monsoon season
+## Field notes
 
-Select **Jungle** or press **6** on the world selector. Rain changes intensity as you explore. Look for raindrop rings on the river, watch the elephant and calf cross the ford and follow the tiger tracks into the clearing. The animals follow animated routes.
+Enter a world in free exploration and press **B** or choose the notebook icon. In Ocean and Winter use **Explore freely**. Each study has an optional guided approach. The seven rewards persist in your browser when storage is available.
+
+| World | Field study | Lasting change |
+| --- | --- | --- |
+| Coral Passage | Record two echoes at different depths | Whales return in free exploration |
+| Earth Orbit | Power Helios and hold formation without thrust | Dock approach lights |
+| Winter Valley | Shield the ember on the bridge | A warming brazier during The Long Night |
+| Palm Lagoon | Read the lighthouse bearing from the jetty | Channel markers |
+| Neon Bay | Power the arcade and wheel, then visit the interchange | An elevated tram crosses the city |
+| Emerald Basin | Watch or photograph an undisturbed drink | Trail camera and a separate wildlife photo slot |
+| Hollow Parish | Light the windows and find the altar | A restored pane and dedication |
+
+## Emerald Basin
+
+Select **Jungle** or press **6** on the world selector. Rain changes intensity as you explore. Look for raindrop rings on the river, watch the elephant and calf cross the ford and follow the tiger tracks into the clearing. Tigers and elephants choose short routes, pause and respond to close approaches. In Field notes, choose **Watch the river** to return to the starting bank and give the tiger time to approach. The activity also accepts a steady observation without a photo. Controls lets you select the jungle season, rain and the jungle or lagoon lighting cycle.
 
 Open the map with **M** and choose a discovery. Use **G** to follow the guide and **F** when you arrive.
 
@@ -17,9 +31,9 @@ Press **P** to freeze the scene and save a photo at either location. The journal
 
 ## Hollow Parish
 
-Select **Horror** or press **7**. Follow the lamps to the chapel and explore the cemetery and the well. Low fog drifts between the graves. Listen for footsteps and a heartbeat, then watch for a silhouette approaching through the mist.
+Select **Horror** or press **7**. Follow the lamps to the chapel and explore the cemetery and the well. Low fog drifts between the graves. Step inside the chapel and follow the aisle. Toggle the flashlight with **L** or in Controls.
 
-**Jump scares and sudden sounds are on by default.** Uncheck the box before entering, or disable them in **Controls** before using the field journal to travel there. This also disables the approaching figure and its warning sounds. The setting is saved locally when available. With scares off, all missions, discoveries and treasures remain accessible.
+Choose **Quiet exploration**, **Suspense** or **Full** on entry, including visits through Missions and the Journal. Quiet is the initial choice. It leaves all rewards accessible and disables directed encounters. Suspense adds footsteps and distant figures. Full also allows sudden encounters after a discovery. Change this setting during play in Controls.
 
 ## Missions
 
@@ -71,6 +85,8 @@ Open **Journal** on the world selector and choose any of 23 landmarks to travel 
 
 When the landmark name appears in the viewfinder, saving also adds a small preview to the journal. Returning for a new photo replaces that preview. The collection stays in this browser when local storage is available. Photos and interaction checkmarks are separate.
 
+The optional **Keep the latest original PNG** setting in Controls stores up to 24 PNGs in IndexedDB. Select **View local originals** to download them again. Browser storage can be evicted, blocked or cleared. Keep independent copies of your favourite shots.
+
 ## The Long Night
 
 The Meridian beacon has gone dark. Carry fire up Winter Valley and light five fires before the blizzard takes you.
@@ -92,7 +108,7 @@ Free exploration includes 23 interactive discoveries and 70 mission landmarks. O
 - **Guide me** takes you along the route and turns the camera toward the discovery. Use the movement keys or press **G** to take control again.
 - When you arrive, press **F** or tap the action on screen. Use **Next** to find another discovery, or explore freely.
 
-Checkmarks are saved locally when the browser allows storage. The online site and the downloaded file may keep separate progress.
+Checkmarks are saved locally when the browser allows storage. The online site and the downloaded file may keep separate progress. Use **Controls → Export progress** before moving to another device or replacing the offline HTML. Import the JSON through Controls. Import merges completed progress and records, applies the saved input and weather preferences and preserves existing photographs. The backup includes previews. Keep full-size PNGs separately. Scare choices remain local.
 
 ## Mac and PC
 
@@ -100,6 +116,8 @@ Click the scene to look around with the mouse, and press **Esc** to free the poi
 
 | Input | Action |
 | --- | --- |
+| B | Open or close Field notes in free exploration |
+| L | Switch the Parish flashlight on or off |
 | J | Open or close Missions in free exploration or mission mode |
 | M | Open or close the map |
 | G | Start or stop the guide |
@@ -118,7 +136,7 @@ Click the scene to look around with the mouse, and press **Esc** to free the poi
 | R | Return to the starting view |
 | Esc or Worlds | Return to the world selector |
 
-On touchscreens, hold one finger on the scene to travel and slide it to steer. Touch with a second finger to boost. Release to stop.
+For a trackpad, enable **Drag to look** in Controls and use the keyboard to travel. On touchscreens, drag on the left to move, drag on the right to look, and hold **Boost** to run. Release to stop or tap **Stop** to cancel guided travel.
 
 ## Places to explore
 
@@ -137,6 +155,12 @@ On touchscreens, hold one finger on the scene to travel and slide it to steer. T
 Download the complete `index.html` (about 41 MB) and open it in a browser with WebGL 2 and hardware acceleration. All code, textures and preview images are embedded, and all music and sound effects are generated by the page. No installation, server or network connection is needed after downloading.
 
 The elephant, tiger, macaque and crocodile use embedded 3D meshes with procedural skin and fur shaders. The scenes combine procedural geometry, photographic textures, shaders and animated wildlife. They have bounded terrain and simplified collisions. A desktop GPU is recommended. The renderer adjusts resolution while exploring to reduce frame drops.
+
+## Graphics and development
+
+**Automatic** adjusts internal resolution as you explore. It starts on Battery for coarse pointers and Balanced for other inputs. Battery uses sky reflections and simpler geometry. Balanced and High use planar reflections and flashlight shadows. Resolution and effects change immediately. Texture resolution and geometry detail change on your next world switch. Controls also offers a compass view, environmental captions and frame diagnostics.
+
+Developers can edit the source under [src](src) and rebuild the release with `python3 tools/build.py`. See [DEVELOPMENT.md](DEVELOPMENT.md) for the pipeline, tests, known limits and measurement guidance.
 
 ## Credits
 

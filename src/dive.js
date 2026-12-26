@@ -1,6 +1,6 @@
 // Echoes Below. Progress in a dive is independent of previously opened sites.
 const dive={on:false,cut:false,whales:false},receiver=$('#receiver'),debrief=$('#debrief');
-const pausedView=()=>board.open||consoleBox.open||framing||receiver.open||debrief.open||dive.cut;
+const pausedView=()=>fieldBook.open||board.open||consoleBox.open||framing||receiver.open||debrief.open||dive.cut;
 const relayTips=[
  'Follow the vents through the western tunnel to the relay above the chest.',
  'Look for the mast beyond the arch. A hydrophone hangs off its bow.',
@@ -57,7 +57,7 @@ function lockSignal(){
  if(++dive.locks<=dive.n){snd.shard();signalBand();return}
  receiver.close();dive.done[chosen]=true;dive.n++;dive.air=1;airGauge();
  actionTime[chosen]=time;finds.add(chosen);chartTime=0;snd.find();
- try{localStorage.setItem(storageKey,JSON.stringify([...finds]))}catch{}
+ try{saveValue(storageKey,JSON.stringify([...finds]))}catch{}
  if(dive.n===3){
  stop();dive.cut=dive.whales=true;snd.call();dive.start=time;uniforms.echo.value=-1;
  document.body.classList.add('cinema');say('Listen. Two voices, just beyond the reef.',4.6);
@@ -91,7 +91,7 @@ function diveStep(dt){
 function finishDive(){
  let stars=1+Number(!dive.miss)+Number(!dive.rescues),secs=Math.ceil(dive.clock);
  let best=secs;
- try{best=min(secs,Number(localStorage.getItem('meridian-dive'))||secs);localStorage.setItem('meridian-dive',best)}catch{}
+ try{best=min(secs,Number(localStorage.getItem('meridian-dive'))||secs);saveValue('meridian-dive',best)}catch{}
  $('#dStars').textContent='★'.repeat(stars)+'☆'.repeat(3-stars);
  $('#dTime').textContent=secs+' s';$('#dMiss').textContent=dive.miss;$('#dRescue').textContent=dive.rescues;
  $('#dRecord').textContent='Best time '+best+' s  ·  '+(stars===3?'Perfect dive':'Earn a star for perfect tuning and one for avoiding rescues.');

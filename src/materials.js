@@ -1,6 +1,7 @@
 const $=s=>document.querySelector(s),canvas=$('canvas'),loader=$('#load');
-window.onerror=(m)=>{loader.style.opacity=1;loader.textContent='WebGL 2 required • '+m};
-const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+window.onerror=m=>{loader.style.opacity=1;loader.textContent='Scene error · '+m};
+if(!window.WebGL2RenderingContext)throw Error('WebGL 2 is unavailable in this browser');
+const renderer=new T.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});
 const camera=new T.PerspectiveCamera(63,1,.075,1800),scene=new T.Scene(),V=T.Vector3;
 const {cos,sin,abs,PI,floor,sqrt,hypot,max,min,pow}=Math,TAU=2*PI,clamp=(v,a=0,b=1)=>max(a,min(b,v));
 let seed,R=(a=0,b=1)=>a+(b-a)*((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),pick=a=>a[floor(R()*a.length)];
@@ -12,33 +13,75 @@ varying vec2 st;
 varying float k;
 attribute vec3 tint;
 attribute float id;
-uniform float t;
+uniform float t,wetness;uniform vec2 breeze;uniform vec3 walkerPos;
 void main(){
  vec3 p=position;
+ #if WORLD==5
+ if(id==31.){
+  float tip=uv.y*uv.y;
+  vec2 away=p.xz-walkerPos.xz;
+  float bend=1.-smoothstep(.18,1.3,length(vec3(away,p.y-walkerPos.y+.74)));
+  float gust=.16+.19*sin(t*2.5+p.z*.67+p.x*.44);
+  p.xz+=tip*(gust*breeze+.34*bend*away/max(.13,length(away)));
+  p.y-=tip*(.1*wetness+.21*bend);
+ }
+ #endif
  if(id==5.)p.x+=uv.y*uv.y*(.23*sin(t*1.4+p.x+p.z*.61)+.16*cos(p.y*1.6+t));
  if(id==6.)p.x+=uv.y*.09*sin(t*2.+p.z*1.7+sin(p.x));
  if(id==8.||id==15.)p.z+=sin(t*6.+p.x*5.)*max(0.,.4-p.x)*.17;
  if(id==9.)p.y+=sin(t*1.55+abs(p.z)*1.6)*p.z*p.z*.26;
+ vec3 n=normal;
+ #ifdef USE_INSTANCING
+ p=(instanceMatrix*vec4(p,1.)).xyz;
+ n=mat3(instanceMatrix)*normal;
+ #endif
  P=(modelMatrix*vec4(p,1.)).xyz;
- N=normalize(mat3(modelMatrix)*normal);C=tint;st=uv;k=id;
+ N=normalize(mat3(modelMatrix)*n);C=tint;st=uv;k=id;
  gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);
 }`;
 const lib=`
 uniform float t;
 uniform vec3 sun,flags;
-uniform float storm,dusk;
+uniform float storm,dusk,wetness,drySeason;
 uniform vec4 fires[3];
 uniform sampler2D grain,sky,depthMap;
 uniform mat4 shadowMat;
+uniform float shadowSize,usePlanar,clipWater;
+ #if WORLD==6
+ uniform float lampSize,beamPower;
+ uniform mat4 lampMatrix;uniform sampler2D lampDepth;
+ float lamplight(vec3 eyeRay,vec3 hit){
+  if(beamPower<.5)return 0.;
+  float radius=length(eyeRay.xy)/max(.01,-eyeRay.z);
+  float occ=1.;
+  if(lampSize>.5){
+   vec4 view=lampMatrix*vec4(hit,1.);
+   vec3 clip=.5+.5*view.xyz/max(.01,view.w);
+   radius=length(clip.xy-.5)*1.51;
+   if(radius<.7&&clip.z<1.&&clip.z>.0){
+    vec2 uv=(floor(clip.xy*lampSize-.5)+.5)/lampSize;
+    vec2 off=vec2(1./lampSize,0.);
+    vec4 sampleZ=vec4(texture2D(lampDepth,uv).x,texture2D(lampDepth,uv+off.xy).x,
+       texture2D(lampDepth,uv+off.yx).x,texture2D(lampDepth,uv+off.xx).x);
+    vec4 mask=step(vec4(clip.z-.00017),sampleZ);
+    vec2 f=fract(clip.xy*lampSize-.5);
+    occ=.06+.94*mix(mix(mask.x,mask.y,f.x),mix(mask.z,mask.w,f.x),f.y);
+   }
+  }
+  float cone=1.-smoothstep(.18,.55,radius);
+  float ring=.12*exp(-abs(radius-.38)*37.);
+  return (.05+.96*cone+ring)*occ;
+ }
+ #endif
 varying vec3 P;
 float noise(vec2 p){return texture2D(grain,p/256.).r;}
 float fbm(vec2 p){return .56*noise(p)+.27*noise(p*2.12)+.12*noise(p*4.4)+.05*noise(p*9.1);}
 float shadow(vec3 point){
  vec3 q=(shadowMat*vec4(point,1.)).xyz*.5+.5;
  if(max(abs(q.x-.5),abs(q.y-.5))>.498)return 1.;
- vec2 f=fract(q.xy*3072.-.5);
- vec2 p=(floor(q.xy*3072.-.5)+.5)/3072.;
- vec2 d=vec2(1./3072.,0.);
+ vec2 f=fract(q.xy*shadowSize-.5);
+ vec2 p=(floor(q.xy*shadowSize-.5)+.5)/shadowSize;
+ vec2 d=vec2(1./shadowSize,0.);
  vec4 a=step(vec4(q.z-.00018),vec4(texture2D(depthMap,p).r,texture2D(depthMap,p+d.xy).r,texture2D(depthMap,p+d.yx).r,texture2D(depthMap,p+d.xx).r));
  return mix(mix(a.x,a.y,f.x),mix(a.z,a.w,f.x),f.y);
 }
@@ -105,7 +148,7 @@ uniform sampler2D signs,snow,snowN,cliff,cliffN,reefN,sandN,wet,sand,stone,bark,
 void main(){
 
  #if WORLD>=2
- if(cameraPosition.y<0. && P.y<0.)discard;
+ if(P.y<clipWater)discard;
  #endif
  float kind=floor(k+.5);vec3 v=P-cameraPosition,d=normalize(v),n=normalize(N);
  if(dot(n,d)>0.)n=-n;
@@ -147,15 +190,26 @@ void main(){
  float light=shadow(P+n*.059);
  float nd=max(0.,dot(n,sun));
  #if WORLD==5
+ if(kind==31.)c=mix(c,c*vec3(1.71,.91,.62),drySeason*(.29+.71*noise(P.xz*.47)));
+ if(kind==1.)c=mix(c,c*vec3(1.36,1.02,.73),drySeason*.64);
  float mottled=fbm((P.xz-P.y*sun.xz/sun.y)*.92+.24*sin(t*.62));
  float sunlit=light*(.21+(1.21-.55*storm)*smoothstep(.24,.61,mottled));
  if(kind==31.)nd=.47+.53*abs(dot(n,sun));
  c*=vec3(.39,.56,.58)*(.82+.18*n.y)+vec3(1.16,1.02,.72)*sunlit*(.23+.94*nd);
  c+=vec3(.81,.91,.78)*pow(max(0.,dot(reflect(d,n),sun)),26.)*.25*sunlit;
  if(kind==1.||kind==31.||kind==2.||kind==3.){
- float wet=clamp(storm*.58+noise(P.xz*1.7)*.45,.0,1.);
- float gloss=pow(max(.0,dot(n,normalize(sun-d))),18.);
- c=c*(1.-.14*wet)+wet*vec3(.63,.8,.86)*(.31*gloss+.13*pow(1.-max(0.,dot(n,-d)),4.));
+ float wet=clamp(wetness*.64+noise(P.xz*1.7)*.45,.0,1.);
+ // GGX distribution, Schlick dielectric Fresnel and Smith visibility for the wet layer.
+ vec3 halfway=normalize(sun-d);
+ float nv=max(.002,dot(n,-d)),nh=max(0.,dot(n,halfway));
+ float a2=pow(mix(.64,.29,wet),4.);
+ float den=nh*nh*(a2-1.)+1.;
+ float D=a2/(3.14159*den*den);
+ float V=.5/max(.001,nv*sqrt(nd*nd*(1.-a2)+a2)+nd*sqrt(nv*nv*(1.-a2)+a2));
+ float F=.025+.975*pow(1.-clamp(dot(-d,halfway),0.,1.),5.);
+ float gloss=min(1.5,D*V*F*nd)*sunlit;
+ c=c*(1.-.15*wet)+wet*vec3(.63,.8,.86)*(gloss+.13*pow(1.-nv,4.));
+ if(kind==31.)c+=vec3(.21,.36,.08)*sunlit*pow(max(0.,dot(d,sun)),4.);
  if(kind==1.)c+=vec3(.11,.18,.2)*smoothstep(.52,.79,fbm(P.xz*.9))*wet*max(0.,n.y);
  }
  if(kind==38.)c=C*(.76+.18*n.y+.14*nd);
@@ -166,7 +220,7 @@ void main(){
  c=mix(c,haze,1.-exp(-l*(.024+.009*storm+.035*cloud*exp(-abs(P.y-.52)*1.36))));
  #else
  vec3 ray=normalize((viewMatrix*vec4(v,0.)).xyz);
- float lightCone=smoothstep(.815,.988,-ray.z)*(1.38+.057*sin(t*2.3))/(1.+l*l*.029);
+ float lightCone=lamplight(ray,P+.046*n)*1.42/(1.+l*l*.029);
  c*=vec3(.21,.35,.49)*(.67+.51*n.y+.66*nd*light)+vec3(.94,.91,.77)*lightCone*max(.21,-dot(n,d));
  if(kind==21.||kind==13.)c=C*1.39;
  if(kind==36.)c=C*(.35+flags.x*1.3);

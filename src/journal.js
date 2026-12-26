@@ -19,12 +19,12 @@ $('#journal').onclick=()=>{
  const fade=have?'transparent,#031321d9':'#02131c38,#031321ed';
  card.style.backgroundImage='linear-gradient('+fade+'), url("'+(photos.get(i)||landmarkPrints[i])+'")';
  card.onclick=()=>{
- album.close();stop();busy=true;loader.style.opacity=1;snd.init();
- requestAnimationFrame(()=>{
- if(W!==w)build(w);else reset();
- busy=false;enter(true);setDestination(j);startGuide();
- announce(title.textContent+'  ·  '+keyed('P','Photo mode'))
- })
+ album.close();stop();
+ const go=()=>{
+  const ready=()=>{enter(true);setDestination(j);startGuide();announce(title.textContent+'  ·  '+keyed('P','Photo mode'))};
+  if(W!==w)travelTo(w,ready);else{reset();ready()}
+ };
+ if(w===6)permitParish(go);else go();
  };
  $('#printsGrid').append(card)
  }
@@ -41,13 +41,15 @@ function framedSite(){
  }
  return best
 }
-function keepPrint(index){
- let c=document.createElement('canvas'),ratio=canvas.width/canvas.height;
+function photoPreview(){
+ const c=document.createElement('canvas'),ratio=canvas.width/canvas.height;
  c.width=Math.round(min(340,340*ratio));c.height=Math.round(min(340,340/ratio));
  c.getContext('2d').drawImage(canvas,0,0,c.width,c.height);
- let id=siteID(index),preview=c.toDataURL('image/jpeg',.82);
+ return c.toDataURL('image/jpeg',.82)
+}
+function keepPrint(id,preview){
  photos.set(id,preview);
- try{localStorage.setItem(printsKey+id,preview);return photos.size+' / 23 prints'}catch{return 'Preview saved for this session'}
+ return saveValue(printsKey+id,preview)?photos.size+' / 23 prints':'Preview saved for this session'
 }
 
 // Each brief contains a landmark, its approach, two field stops, three activities and a final objective.

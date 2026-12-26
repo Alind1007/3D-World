@@ -110,8 +110,8 @@ function humpback(calf){
  }`);
  whale.scale.setScalar(calf?.61:1.25);whale.frustumCulled=false;
  anim.push(t=>{
- whale.visible=dive.whales;if(!whale.visible)return;
- let a=(t-dive.start-5)*.087-(calf?.135:0),r=calf?17:14;
+ whale.visible=dive.whales||(!dive.on&&studied(0));if(!whale.visible)return;
+ let a=(t-(dive.whales?dive.start:0)-5)*.087-(calf?.135:0),r=calf?17:14;
  whale.position.set(r*sin(a),(calf?4.72:7.15)+.28*sin(1.16*t+(calf?2:0)),r*cos(a)-15);
  whale.rotation.set(.075*sin(t),a,.06*sin(t*1.16+.4),'YXZ')
  })

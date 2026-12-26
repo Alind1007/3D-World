@@ -122,7 +122,10 @@ function woodlands(){
  for(let x of [-8.4,8.7,-10,10])for(let z of [6,-5,-15]){room();let y=ground(x,z);treeCrown(x,y,z,18,true);trunks.push([x,z,.8])}
  for(let j=0;j<270;j++){
  let side=j%2?1:-1,x=side*R(5.7,11.7),z=R(-19,11);
- room();fernPatch(x,ground(x,z),z,R(.66,2.11))
+ // The regularly used drinking path has close-cropped foliage.
+ const height=R(.66,2.11);
+ if(x>0&&x<8.2&&z>-1.5&&z<6.6)x+=3.5;
+ room();fernPatch(x,ground(x,z),z,height)
  }
  for(let j=0;j<38;j++){
  let x=R(-6,14),z=R(-28,-25),y=R(3,11);

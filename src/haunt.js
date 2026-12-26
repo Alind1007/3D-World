@@ -1,43 +1,89 @@
 let pulseAt=0,batEvent=false,encounters=0,spectre,nightClock=0,nextScare=0,rush=-10,lastFoot=new V(),wandered=0,sideOfShade=0;
-const scareBox=$('#scares'),scareSetting=$('#haunt');
-try{scareSetting.checked=scareBox.checked=localStorage.getItem('meridian-scares')!=='off'}catch{}
-for(let control of [scareBox,scareSetting])control.onchange=()=>{
- scareBox.checked=scareSetting.checked=control.checked;
- try{localStorage.setItem('meridian-scares',control.checked?'on':'off')}catch{}
- restartHaunt()
-};
+const consent=$('#consent'),scareSetting=$('#haunt');
+let parishApproved=false,hauntMode='quiet',watchStart=-100,area=-1,stillFor=0;
+const encounterOrigin=new V(),encounterRotation=camera.quaternion.clone(),crossing=new V();
+try{
+ const mode=localStorage.getItem('meridian-parish-mode');
+ if(['quiet','suspense','full'].includes(mode))hauntMode=mode
+}catch{}
+scareSetting.value=hauntMode;
+function setHaunt(mode){
+ hauntMode=scareSetting.value=mode;
+ try{
+  saveValue('meridian-parish-mode',mode);
+  saveValue('meridian-scares',mode==='full'?'on':'off')
+ }catch{}
+ restartHaunt();viewDirty=true
+}
+scareSetting.onchange=()=>setHaunt(scareSetting.value);
+function permitParish(next){
+ if(consent.open)return;
+ stop();release();consent.returnValue='cancel';
+ consent.onclose=()=>{
+  const answer=consent.returnValue;
+  if(!['quiet','suspense','full'].includes(answer))return;
+  setHaunt(answer);parishApproved=true;next()
+ };
+ consent.showModal();
+ consent.querySelector('[value="'+hauntMode+'"]').focus()
+}
+function endThreat(){
+ rush=watchStart=-100;
+ if(spectre)spectre.visible=false;
+ snd.cancelScares()
+}
 function restartHaunt(){
- pulseAt=encounters=nightClock=wandered=0;nextScare=5.7;rush=-10;lastFoot.copy(camera.position);
- if(spectre)spectre.visible=false
+ encounters=nightClock=wandered=stillFor=0;area=-1;nextScare=22+Math.random()*9;
+ lastFoot.copy(camera.position);endThreat()
+}
+function hauntAllowed(){
+ return W===6&&parishApproved&&hauntMode!=='quiet'&&playing&&!document.hidden&&
+ !atlas.open&&!guide.open&&!album.open&&!pausedView()&&!pilot&&settling<=0&&!busy&&!lost
+}
+function hauntIntensity(){
+ if(!hauntAllowed()||$('#calm').checked)return 0;
+ return clamp(1-abs(nightClock-watchStart-2)*.5)*.6
 }
 function hauntStep(dt){
- if(!playing||!scareBox.checked||document.hidden||atlas.open||guide.open||pausedView()||album.open){
- if(spectre)spectre.visible=false;rush=-10;lastFoot.copy(camera.position);return
+ const p=camera.position,travel=min(.8,p.distanceTo(lastFoot));
+ lastFoot.copy(p);
+ if(!hauntAllowed()||insideChapel(p.x,p.z)){
+  if(rush>-100||watchStart>-100){endThreat();viewDirty=true}
+  return
  }
- let dist=min(.8,lastFoot.distanceTo(camera.position));
- lastFoot.copy(camera.position);nightClock+=dt;wandered+=dist;
- if(nextScare-nightClock<5&&nightClock>pulseAt&&nightClock<nextScare){
- pulseAt=nightClock+.53+(nextScare-nightClock)*.09;
- snd.burst('bandpass',335,140,.34,.33,1.3,sideOfShade*.77);
- snd.burst('highpass',1650,490,.235,.064,1,sideOfShade*.63,.032);
- snd.burst('lowpass',119,39,.31,.72,4,0);
- snd.burst('lowpass',109,48,.27,.51,3,0,.19)
+ if(travel>.001)stillFor=0;else stillFor+=dt;
+ // Standing still never advances the director toward a new event.
+ if(stillFor>1.5){endThreat();nextScare=max(nextScare,nightClock+6);return}
+ nightClock+=dt;wandered+=travel;
+ if(!travel||nightClock<nextScare||wandered<9||insideChapel(p.x,p.z))return;
+ const zone=hypot(p.x,p.z+7)<16?0:hypot(p.x+20,p.z-3)<16?1:hypot(p.x-22,p.z+6)<16?2:3;
+ if(zone===area&&wandered<24)return;
+ const aim=camera.getWorldDirection(new V());aim.y=0;aim.normalize();
+ const side=new V(-aim.z,0,aim.x);
+ sideOfShade=Math.random()>.5?1:-1;
+ crossing.copy(p).addScaledVector(aim,10);
+ // Reserve a clear corridor for a crossing and an approach before scheduling any sound.
+ for(let n=1;n<=12;n++){
+  const x=p.x+aim.x*n,z=p.z+aim.z*n;
+  if(solidAt(x,z)||abs(surfaceY(x,z)-p.y+1.74)>1.6)return
  }
- if(nightClock>=nextScare&&(wandered>5||nightClock>nextScare+18)){
- rush=nightClock;sideOfShade=Math.random()>.5?1:-1;
- nextScare=nightClock+17+Math.random()*22;wandered=0;
- batEvent=++encounters%2===0;
- if(batEvent){
- for(let i=0;i<9;i++)snd.burst('bandpass',1550+i*80,460,.24,.28,2,sideOfShade*cos(i*1.6)*.73,i*.119);
- return
- }
- snd.burst('lowpass',580,65,.76,1.18,2,sideOfShade*.29);
- snd.burst('bandpass',490,2160,.47,.59,5,0,.14);
- snd.burst('highpass',2860,590,.4,.24,1,0,.23)
+ for(let n=-3;n<=3;n++)if(solidAt(crossing.x+side.x*n,crossing.z+side.z*n))return;
+ area=zone;wandered=0;nextScare=nightClock+52+Math.random()*52;
+ encounterOrigin.copy(p);encounterRotation.copy(camera.quaternion);
+ if($('#subtitles').checked)say(sideOfShade>0?'Footsteps to the right':'Footsteps to the left',2);
+ snd.threat('bandpass',540,170,.24,.2,2,sideOfShade*.64);
+ if(Math.random()<.25)return; // A footstep with no payoff.
+ watchStart=nightClock;
+ if(hauntMode==='full'&&(found(0)||found(1)||found(2))&&Math.random()<.68){
+  batEvent=Math.random()<(zone===0?.7:.35);rush=nightClock+3.6;encounters++;
+  if(batEvent){
+   for(let i=0;i<7;i++)snd.threat('bandpass',1510+i*88,480,.26,.22,2,sideOfShade*cos(i)*.7,3.6+i*.115)
+  }else{
+   snd.threat('lowpass',560,62,.8,.81,2,sideOfShade*.28,3.6);
+   snd.threat('bandpass',490,2110,.47,.34,4,0,3.74)
+  }
  }
 }
-// A distant figure appears between encounters. It walks towards the viewer,
-// melting back into the ground fog when the light catches its face.
 function watcher(){
  let silhouette=new Node3();scene.add(silhouette);
  const cloth=0x0b0c12,skin=0x8b8580;
@@ -71,22 +117,17 @@ function watcher(){
  for(let j=-2;j<=2;j++)limb([s*.086+j*.019,-1.16,.15],[s*.123+j*.04,-1.37+.016*abs(j),.221],.015,.004,skin,35);
  let a=flush(silhouette);a.position.set(s*.276,1.79,0);arms.push(a)
  }
- let seen=-1,origin=new V(),direction=0;
  silhouette.visible=false;
- anim.push(t=>{
- let left=nextScare-nightClock;
- let active=playing&&scareBox.checked&&!atlas.open&&!guide.open&&!pausedView()&&rush<nightClock-2&&left<5.2&&left>.64&&!document.hidden;
- silhouette.visible=active;
- if(!active){seen=-1;return}
- if(seen<0){
- seen=nightClock;origin.copy(camera.position);direction=yaw+.21*sideOfShade;
- snd.burst('bandpass',1170,412,1.83,.151,2,-.73*sideOfShade)
- }
- let f=nightClock-seen,d=4.3+1.48*left;
- let x=origin.x-d*sin(direction),z=origin.z-d*cos(direction);
- silhouette.position.set(x,ground(x,z)-2.55*(1-clamp(f*1.6)*clamp((left-.64)*2.1))+.05*sin(f*6.),z);
- silhouette.rotation.set(.09,Math.atan2(camera.position.x-x,camera.position.z-z),.064*sin(f*2.6));
- arms.forEach((arm,i)=>arm.rotation.x=-.24-.17*sin(f*3+i*PI)-.78*clamp(f-2))
+ anim.push(()=>{
+  const age=nightClock-watchStart;
+  silhouette.visible=hauntAllowed()&&age>=0&&age<3.6;
+  if(!silhouette.visible)return;
+  const offset=sideOfShade*(3-age*1.65);
+  const v=new V(offset,0,0).applyQuaternion(encounterRotation);
+  const x=crossing.x+v.x,z=crossing.z+v.z;
+  silhouette.position.set(x,surfaceY(x,z)-2.55*(1-clamp(age*2)*clamp((3.6-age)*2)),z);
+  silhouette.rotation.y=Math.atan2(camera.position.x-x,camera.position.z-z);
+  arms.forEach((arm,i)=>arm.rotation.x=-.24-.17*sin(age*6+i*PI))
  })
 }
 // Ground-hugging layers of mist drift across the graves and tree line.
@@ -154,17 +195,17 @@ function buildShade(){
  }
  limb([0,-1.89,-.25],[0,-.55,-.2],.84,.38,ink,0,19);
  ball(0,.18,-.11,.469,.541,.39,ink,0,24);
- // Keep both encounters in front of nearby walls, preserving depth within the models.
- const nearMat=material(frag,vertex.replace(/}\s*$/, 'gl_Position.z=mix(-gl_Position.w,gl_Position.z,.08);}'));
+ // Use ordinary depth testing so walls can occlude the figure.
+ const nearMat=main;
  flush(n).material=nearMat;n.visible=false;parishBats(nearMat);
  anim.push(()=>{
  let f=nightClock-rush;
- n.visible=!batEvent&&playing&&!framing&&!pausedView()&&!atlas.open&&!guide.open&&scareBox.checked&&f>=0&&f<1.42;
+ n.visible=!batEvent&&playing&&!framing&&!pausedView()&&!atlas.open&&!guide.open&&hauntAllowed()&&f>=0&&f<1.42;
  if(!n.visible)return;
  let calm=$('#calm').checked;
  let distance=calm?2.45:1.43+6*pow(1-clamp(f/.32),3)+7*pow(clamp((f-.92)/.5),2);
- n.position.set(sideOfShade*(calm?0:.57*(1-clamp(f/.37))),-.05,-distance).applyQuaternion(camera.quaternion).add(camera.position);
- n.quaternion.copy(camera.quaternion);n.rotateZ(sideOfShade*(.19+.043*sin(f*9)))
+ n.position.set(sideOfShade*(calm?0:.57*(1-clamp(f/.37))),-.05,-distance).applyQuaternion(encounterRotation).add(encounterOrigin);
+ n.quaternion.copy(encounterRotation);n.rotateZ(sideOfShade*(.19+.043*sin(f*9)))
  })
 }
 // The second encounter breaks into separate silhouettes as it passes the viewer.
@@ -196,9 +237,9 @@ function parishBats(nearMat){
  group.traverse(o=>{if(o.isMesh)o.material=nearMat});
  anim.push(()=>{
  let f=nightClock-rush;
- group.visible=batEvent&&playing&&scareBox.checked&&!pausedView()&&!atlas.open&&!guide.open&&f>=0&&f<1.56;
+ group.visible=batEvent&&playing&&hauntAllowed()&&!pausedView()&&!atlas.open&&!guide.open&&f>=0&&f<1.56;
  if(!group.visible)return;
- group.position.copy(camera.position);group.quaternion.copy(camera.quaternion);
+ group.position.copy(encounterOrigin);group.quaternion.copy(encounterRotation);
  let calm=$('#calm').checked;
  flock.forEach(([bat,wings,a],j)=>{
  let u=(f-j*.041)/.97;bat.visible=u>0&&u<1;if(!bat.visible)return;

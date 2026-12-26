@@ -15,15 +15,16 @@ function flush(parent=scene){
  if(idx>ids.length||ix>indices.length)throw Error('Mesh exceeds geometry capacity');
  const g=new T.BufferGeometry();
  for(let [name,a,s] of [['position',pos,3],['normal',nor,3],['tint',col,3],['uv',uvs,2],['id',ids,1]])g.setAttribute(name,new T.BufferAttribute(a.slice(0,idx*s),s));
- g.setIndex(new T.BufferAttribute(indices.slice(0,ix),1));idx=ix=0;
+ g.setIndex(new T.BufferAttribute(idx<65535?new Uint16Array(indices.subarray(0,ix)):indices.slice(0,ix),1));idx=ix=0;
  return add(g,main,parent)
 }
 function room(){if(idx>155000)flush()}
 function pt(x,y,z,nx,ny,nz,c,k,s=1,u=0,v=0){
+ if(idx>=ids.length)throw Error("Vertex capacity exceeded before write");
  let i=idx++,j=i*3;pos[j]=x;pos[j+1]=y;pos[j+2]=z;nor[j]=nx;nor[j+1]=ny;nor[j+2]=nz;
  col[j]=(c>>16)*s/255;col[j+1]=(c>>8&255)*s/255;col[j+2]=(c&255)*s/255;ids[i]=k;uvs[2*i]=u;uvs[2*i+1]=v
 }
-function face(i,j,k){indices[ix++]=i;indices[ix++]=j;indices[ix++]=k}
+function face(i,j,k){if(ix+3>indices.length)throw Error("Index capacity exceeded before write");indices[ix++]=i;indices[ix++]=j;indices[ix++]=k}
 function join(i,w){face(i,i+1,i+w);face(i+w,i+1,i+w+1)}
 function sheet(a,b,c,d,color,k=0,s=1,v=0,v1=1){
  let n=new V().subVectors(b,a).cross(new V().subVectors(c,a)).normalize();
@@ -35,6 +36,7 @@ function box(x,y,z,w,h,d,c,k=0){
  for(let f of [[0,1,2,3],[4,5,6,7],[0,2,4,6],[1,3,5,7],[0,1,4,5],[2,3,6,7]])sheet(...f.map(p),c,k)
 }
 function tube(a,b,r,h,c,k=0,m=6,s=1){
+ if(quality===tiers.low&&m>5&&r<.28)m=max(5,Math.round(m*.7));
  let axis=b.clone().sub(a).normalize(),u=new V(1,0,0);
  if(abs(axis.x)>.92)u.set(0,0,1);
  u.cross(axis).normalize();let v=u.clone().cross(axis);
@@ -45,6 +47,8 @@ function tube(a,b,r,h,c,k=0,m=6,s=1){
  pt(...b.clone().addScaledVector(n,h),...n,c,k,s,j/m,1)
  }}
 function ball(x,y,z,w,h,d,c,k=0,m=10,s=1){
+ // Preserve silhouettes on the large spheres, spend fewer vertices on small props.
+ if(quality===tiers.low&&m>5&&k!==10&&k!==11)m=max(5,Math.round(m*(max(w,h,d)<1.3?.63:.81)));
  let rows=Math.ceil(m*.6);
  for(let j=0;j<=rows;j++)for(let i=0;i<=m;i++){
  let a=i*TAU/m,b=(j/rows-.5)*PI,X=-cos(a)*cos(b),Y=sin(b),Z=sin(a)*cos(b);
@@ -83,5 +87,69 @@ function terrain(){
  let coord=a=>l*(a*.46+a*a*a*.54),x=coord(i*2/m-1),z=coord(j*2/m-1),y=ground(x,z);
  if(i<m&&j<m)join(idx,m+1);
  pt(x,y,z,ground(x-.2,z)-ground(x+.2,z),.4,ground(x,z-.2)-ground(x,z+.2),W===0?0xcdfaf5:0xffffff,1)
- }flush()
+ }partitionTerrain(flush())
+}
+
+// Each band has contiguous immutable tile indices and shares the terrain vertex attributes.
+// At most eight draws, no per-frame index uploads. The surface sampler retains the same grid.
+let surfaceGrid=null;
+const bands=[], clipMatrix=new T.Matrix4(), planes=new Float64Array(24);
+function partitionTerrain(mesh){
+ const g=mesh.geometry,attr=g.attributes.position;
+ const axis=Float32Array.from({length:377},(_,i)=>attr.getX(i));
+ surfaceGrid={axis,attr};
+ scene.remove(mesh);
+ for(let z=0;z<376;z+=47){
+  const cells=[],index=new Uint32Array(376*47*6),band=new T.BufferGeometry();
+  let offset=0;
+  for(let x=0;x<376;x+=47){
+   let lo=Infinity,hi=-Infinity;
+   for(let j=z;j<=z+47;j++)for(let i=x;i<=x+47;i++){
+    const y=attr.getY(j*377+i);lo=min(lo,y);hi=max(hi,y)
+   }
+   cells.push([axis[x],lo,axis[z],axis[x+47],hi,axis[z+47]]);
+   for(let j=z;j<z+47;j++){
+    const start=(j*376+x)*6;
+    index.set(g.index.array.subarray(start,start+47*6),offset);offset+=47*6
+   }
+  }
+  for(const key in g.attributes)band.setAttribute(key,g.attributes[key]);
+  band.setIndex(new T.BufferAttribute(index,1));
+  const obj=add(band,main);obj.frustumCulled=false;
+  bands.push({obj,cells})
+ }
+}
+function selectTiles(cam){
+ if(!bands.length)return;
+ const m=clipMatrix.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse).elements;
+ let n=0;
+ for(let row=0;row<3;row++)for(let s=-1;s<=1;s+=2)
+  for(let k=0;k<16;k+=4)planes[n++]=m[3+k]+s*m[row+k];
+ for(const {obj,cells} of bands){
+  let first=8,last=-1;
+  outer:for(let i=0;i<8;i++){
+   const b=cells[i];
+   for(let j=0;j<24;j+=4){
+    const x=planes[j],y=planes[j+1],z=planes[j+2];
+    if(planes[j+3]+x*b[x>=0?3:0]+y*b[y>=0?4:1]+z*b[z>=0?5:2]<-.001)continue outer
+   }
+   first=min(first,i);last=i
+  }
+  obj.visible=last>=first;
+  if(obj.visible)obj.geometry.setDrawRange(first*13254,(last-first+1)*13254)
+ }
+}
+function gridCell(a,v){
+ let l=0,h=a.length-1;
+ while(l+1<h){const m=(l+h)>>1;if(a[m]>v)h=m;else l=m}
+ return l
+}
+function surfaceY(x,z){
+ if(!surfaceGrid)return ground(x,z);
+ const {axis:a,attr:p}=surfaceGrid;
+ if(x<a[0]||x>a[376]||z<a[0]||z>a[376])return ground(x,z);
+ const i=gridCell(a,x),j=gridCell(a,z),k=j*377+i;
+ const u=(x-a[i])/(a[i+1]-a[i]),v=(z-a[j])/(a[j+1]-a[j]);
+ const b=p.getY(k+1),c=p.getY(k+377);
+ return u+v<=1?(1-u-v)*p.getY(k)+u*b+v*c:(u+v-1)*p.getY(k+378)+(1-u)*c+(1-v)*b
 }

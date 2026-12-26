@@ -88,7 +88,7 @@ try{
 }catch{}
 const passport=()=>stamps.slice(W*10,W*10+10).filter(n=>n===3).length;
 function saveMissions(){
- try{localStorage.setItem(saveID,JSON.stringify({stamps,remember,lastHub}))}catch{}
+ try{saveValue(saveID,JSON.stringify({stamps,remember,lastHub}))}catch{}
 }
 function missionLabel(){
  $('#missionList').textContent='Missions  ·  '+passport()+' / 10';
@@ -488,6 +488,7 @@ function showBrief(i){
  $('#saving').title='A gold diamond appears near an uncollected treasure. Move close to collect it. Each completed stage saves automatically.'
 }
 function beginJob(i){
+ if(W===6&&!playing&&!parishApproved){board.close();permitParish(()=>beginJob(i));return}
  board.close();
  if(!playing)enter(true);
  stop();document.body.classList.add('trails');
@@ -754,7 +755,7 @@ function treasureStep(){
  for(let {id,pos} of relics){
  if(trove.has(id)||camera.position.distanceToSquared(pos)>(W===1?12.25:3.24))continue;
  trove.add(id);snd.shard();chartTime=0;
- try{localStorage.setItem('meridian-trove-1',JSON.stringify([...trove]))}catch{}
+ try{saveValue('meridian-trove-1',JSON.stringify([...trove]))}catch{}
  let count=collected();
  announce(loot[W]+'  ·  '+count+' / 10'+(count===10?'  ·  Collection complete':''))
  }

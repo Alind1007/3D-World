@@ -159,7 +159,7 @@ function questAct(){
  stop();
  if(quest.done[i]){lightTorch();if(quest.step===1)say('Sprinting fans the flame out. When a gust comes, '+(touchy?'hold Shield':'hold C')+' to protect it.',7);return}
  quest.done[i]=true;actionTime[i]=time;quest.step=i+1;quest.warm=min(1,quest.warm+.3);settling=.9;reflectionDirty=true;
- finds.add([6,7,-1,-1,8][i]);finds.delete(-1);try{localStorage.setItem(storageKey,JSON.stringify([...finds]))}catch{}
+ finds.add([6,7,-1,-1,8][i]);finds.delete(-1);try{saveValue(storageKey,JSON.stringify([...finds]))}catch{}
  snd.ignite();
  if(i===4){finish();return}
  announce(['Fire lit','Lanterns lit','Brazier lit','Brazier lit'][i]+'  ·  '+quest.step+' / 5');
@@ -183,7 +183,7 @@ function recover(){
 }
 function showResults(){
  let t=quest.clock,n=quest.shards.filter(Boolean).length,best=Infinity;
- try{best=Number(localStorage.getItem('meridian-long-night'))||Infinity;if(t<best)localStorage.setItem('meridian-long-night',t)}catch{}
+ try{best=Number(localStorage.getItem('meridian-long-night'))||Infinity;if(t<best)saveValue('meridian-long-night',t)}catch{}
  let fmt=s=>floor(s/60)+':'+String(floor(s%60)).padStart(2,'0'),stars=1+(n===5)+(quest.falls===0);
  $('#stars').textContent='★'.repeat(stars)+'☆'.repeat(3-stars);$('#stars').setAttribute('aria-label',stars+' of 3 stars');
  $('#rTime').textContent=fmt(t)+(t<best?'  ·  best':'  ·  best '+fmt(best));$('#rShards').textContent=n+' / 5';$('#rFalls').textContent=quest.falls;
@@ -223,6 +223,7 @@ function questStep(dt){
  let warning=quest.lit&&(quest.gust>0||quest.blow>0),label=warning?(shield?'Shielding the flame':touchy?'Gust!  Hold Shield':'Gust!  Hold C'):'';
  if($('#gust').textContent!==label)$('#gust').textContent=label;$('#gust').classList.toggle('safe',shield);
  let near=99;for(let k=0;k<4;k++)if(quest.done[k])near=min(near,hypot(p.x-fireSpots[k].x,p.z-fireSpots[k].z));
+ if(studied(2)&&hypot(p.x-5,p.z+16)<3.25)near=min(near,2);
  if(quest.done[1]&&abs(p.x-3)<7&&abs(p.z+15)<2.5)near=min(near,2);
  let bridge=abs(p.z+15)<1.48&&abs(p.x-3)<6,wading=!bridge&&ground(p.x,p.z)<-.22;
  let moving=hypot(speed,steer)>.5,running=moving&&(keys.has('ShiftLeft')||keys.has('ShiftRight')||pointers.size>1);

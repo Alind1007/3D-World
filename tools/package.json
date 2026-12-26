@@ -1,0 +1,6 @@
+{
+ "name":"meridian-vendor",
+ "private":true,
+ "scripts":{"vendor":"node vendor.mjs"},
+ "devDependencies":{"three":"0.175.0","esbuild":"0.25.12"}
+}

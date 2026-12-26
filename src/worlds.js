@@ -111,15 +111,27 @@ function fish(){
  return flush()
 }
 function wildlife(){
- let school=Array.from({length:10},()=>fish());
+ // One indexed geometry per shoal. All 32 fish share an upload and a draw.
+ const node=new T.Object3D();
  for(let i=0;i<8;i++){
- let x=R(-17,17),y=R(.4,6),z=R(-25,9);
- if(i===0){x=1;y=.67;z=-3}
- for(let j=0;j<32;j++){
- let f=pick(school).clone();scene.add(f);f.scale.setScalar(R(.21,.57));let u=x+R(-4,4),v=y+R(-1,1),w=z+R(-2,2),a=R(-.22,.22);
- anim.push(t=>{let b=t*.26+i*1.7+a; f.position.set(u+sin(b)*6,v+.5*sin(b*2+u),w+cos(b)*3);f.rotation.y=Math.atan2(sin(b)*.5,cos(b))})
- }}
- school.forEach(f=>scene.remove(f));
+  const prototype=fish();
+  const group=new T.InstancedMesh(prototype.geometry,main,32);
+  scene.remove(prototype);scene.add(group);
+  const x=i?R(-17,17):1,y=i?R(.4,6):.67,z=i?R(-25,9):-3;
+  const fishData=Array.from({length:32},()=>[R(.21,.57),x+R(-4,4),y+R(-1,1),z+R(-2,2),R(-.22,.22)]);
+  anim.push(t=>{
+   for(let j=0;j<fishData.length;j++){
+    const [k,u,v,w,a]=fishData[j],b=t*.26+i*1.7+a;
+    node.position.set(u+sin(b)*6,v+.5*sin(b*2+u),w+cos(b)*3);
+    const flee=node.position.distanceToSquared(camera.position);
+    if(flee<5)node.position.addScaledVector(previousPosition.copy(node.position).sub(camera.position),1-flee/5);
+    node.scale.setScalar(k);node.rotation.y=Math.atan2(sin(b)*.5,cos(b));
+    node.updateMatrix();group.setMatrixAt(j,node.matrix)
+   }
+   group.instanceMatrix.needsUpdate=true;
+   group.computeBoundingSphere()
+  })
+ }
  for(let i=0;i<4;i++){
  let f=shark();f.scale.setScalar(2.12);
  anim.push(t=>{let a=t*.17+i*1.65+.34;f.position.set(11*sin(a),3.45+i,9*cos(a)-10);f.rotation.y=a})

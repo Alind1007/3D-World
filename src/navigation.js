@@ -8,6 +8,7 @@ const zone=()=>region[W],cell=()=>zone()[2]/(N-1);
 function gridPoint(i){return [zone()[0]+i%N*cell(),zone()[1]+floor(i/N)*cell()]}
 function gridIndex(x,z){return clamp(Math.round((x-zone()[0])/cell()),0,N-1)+N*clamp(Math.round((z-zone()[1])/cell()),0,N-1)}
 function allowed(x,z){
+ if(chapelWall(x,z))return false;
  if(W===0){
  if(abs(x)>84||abs(z)>84)return false;
  let a=min(abs(x-west),abs(x-east));
@@ -22,10 +23,8 @@ function allowed(x,z){
 }
 function onBoardwalk(x,z){return W===5&&abs(z+10)<1.05&&x>-.74&&x<6.46}
 function navHeight(x,z){
- if(W<2)return W===1?0:max(-1.76,ground(x,z)+1.51);
- let bridge=onBoardwalk(x,z)?.675:W===2&&abs(z+15)<1.48&&abs(x-3)<6?1.31:0;
- let pier=W===3&&abs(z+11)<1.19&&x>7.9&&x<25.15?1:0;
- return max(bridge,pier,ground(x,z))+1.74
+ if(W<2)return W===1?0:max(-1.76,surfaceY(x,z)+1.51);
+ return eyeHeight(x,z)
 }
 function grid(){
  navGrid=new Uint8Array(N*N);
@@ -65,8 +64,8 @@ function visible(a,b){
  }
  return true
 }
-function findPath(){
- const [_,x,z,alt]=sites[W][chosen],p=camera.position;
+function findPath(site=sites[W][chosen]){
+ const [_,x,z,alt]=site,p=camera.position;
  let src=nearest(p.x,p.z),dest=nearest(x,z);
  // Breadth-first search with diagonal corner checks and visibility pruning.
  let q=[src],back=new Int32Array(N*N).fill(-1);back[src]=src;
@@ -137,9 +136,18 @@ function guideStep(dt){
  if(trail.length>2)lookAt(b.x,W<2?b.y:p.y-.24,b.z,dt);
  else lookAt(s[6],s[8],s[7],dt);
  let rate=[4.9,19,5.2,6.3,13,5.6,5.3][W],step=rate*dt*(campaign.active&&trail.length>10?1.64:1);
- p.lerp(a,min(1,step/max(.0001,dist)));
- if(W===0)p.y=max(p.y,ground(p.x,p.z)+.66);
- if(dist<=step+.001)trail.shift();
+ previousPosition.copy(p);
+ travelDelta.subVectors(a,p);
+ if(W>=2)travelDelta.y=0;
+ let distance=travelDelta.length();
+ travelDelta.multiplyScalar(min(1,step/max(.0001,distance)));
+ moveBody(p,travelDelta,dt);
+ const left=W>=2?hypot(p.x-a.x,p.z-a.z):p.distanceTo(a);
+ if(left<.025){trail.shift();stalled=0}
+ else if(left>=distance-.0001||p.distanceToSquared(previousPosition)<1e-9){
+  stalled+=dt;
+  if(stalled>.65){stop();refreshRoute();announce('Path obstructed · Try another approach');return}
+ }else stalled=0;
  if(!trail.length){pilot=false;stop();settling=1.7;routeTimer=0}
 }
 function announce(t){
@@ -158,7 +166,7 @@ function act(){
  if(dive.on){tune();return}
  stop();pilot=false;settling=1.5;
  finds.add(siteID(i));actionTime[i]=time;
- try{localStorage.setItem(storageKey,JSON.stringify([...finds]))}catch{}
+ try{saveValue(storageKey,JSON.stringify([...finds]))}catch{}
  let text=[['Treasure recovered','Distress flare lit','Crystals awakened'],['Solar array online','Plasma core online','Meteor shower started'],['Fire lit','Lanterns lit','Aurora revealed'],['Boat under sail','Lighthouse online','Caldera erupting'],['Neon remixed','Wheel in motion','Fireworks launched'],['The herd is gathering','Butterflies released','Tiger approaching','Crocodile surfacing','The troop replies'],['Candles lit','Spirits awakened','Well sealed']][W][i];
  announce(text+'  ·  '+(finds.size===23?'All 23 discovered':finds.size+' / 23 discovered'));
  chartTime=0;reflectionDirty=true;snd.find();
@@ -289,7 +297,11 @@ function guideHUD(){
  let label=campaign.active&&campaign.win?keyed('F','Next mission'):pilot?keyed('G','Stop guide'):near?keyed('F',campaign.active?(campaign.win?'Missions':skillsMap[currentTask().type]):chosen>=siteCount()&&!quest.on?'View mission':dive.on?(found(chosen)?'Next relay':'Tune relay'):quest.on&&found(chosen)?'Light your torch':s[4]):keyed('G',quest.on&&!$('#assist').checked?'Show the way':'Guide me');
  if($('#travel').textContent!==label)$('#travel').textContent=label;
  $('#next').hidden=campaign.active||chosen>=siteCount()||dive.on||quest.on||!found(chosen)||pilot;
- if(time>chartTime){drawMap(mini,true);chartTime=time+.12}
+ if(time>chartTime){
+  const compass=$('#compass').checked;
+  $('#radar').classList.toggle('compact',compass);
+  if(!compass)drawMap(mini,true);chartTime=time+.12
+ }
 }
 
 // ---------------------------------------------------------------- Sound

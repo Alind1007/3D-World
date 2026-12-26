@@ -14,25 +14,40 @@ function fieldMeshes(){
  }
  const m=material(skinCoat,skinPose);
  m.defines.ANIMAL=['tiger','elephant','croc','monkey'].indexOf(species);
- m.uniforms={...uniforms,gait:{value:phase},stride:{value:1},feet:{value:new T.Vector3()}};
+ m.uniforms={...uniforms,gait:{value:phase},stride:{value:1},pads:{value:channels()},bends:{value:channels()},headDrop:{value:0},lower:{value:0}};
  const root=new Node3();scene.add(root);add(models[species],m,root);
  return [root,m.uniforms]
  }
 }
 const skinPose=`
-attribute float cavity;uniform float t,gait,stride;uniform vec3 feet;
+attribute float cavity;uniform float t,gait,stride;uniform vec4 pads[4],bends[4];uniform float headDrop,lower;
 varying vec3 Q,P,N;varying float ao;
 void main(){
- vec3 p=position;Q=p;ao=cavity;
+ vec3 p=position,n=normal;Q=p;ao=cavity;
  #if ANIMAL<2
  bool cat=ANIMAL==0;
  float front=step(0.,p.x),side=step(.0,p.z);
- float f=gait+front*1.72+side*3.14159;
- float knee=1.-smoothstep(.09,cat?.73:1.48,p.y);
- float leg=knee*smoothstep(.03,.15,abs(p.z))*step(p.x,cat?.89:1.52);
- p.x+=leg*stride*(cat?.274:.412)*cos(f);
- p.y+=leg*(stride*(cat?.143:.18)*pow(max(0.,-sin(f)),2.)+mix(feet.x,feet.y,front)+feet.z*sign(p.z));
- p.y+=(1.-knee)*(.013*sin(t*2.2+gait*.17)+stride*.021*sin(gait*2.));
+ int i=int(front*2.+side);
+ vec2 hinge=cat?vec2(mix(-.587,.745,front),mix(-.258,.255,side)):
+                vec2(mix(mix(-.986,-.974,side),.9452,front),mix(mix(-.5398,-.5326,front),.5124,side));
+ float h=cat?.76:1.46;
+ float leg=smoothstep(.014,.13,abs(p.z))*(1.-smoothstep(cat?.95:1.48,cat?1.06:1.76,p.x));
+ float foot=leg*(1.-smoothstep(.09,h*.54,p.y));
+ float upper=1.-smoothstep(.48*h,h,p.y);
+ vec4 pad=pads[i];
+ mat2 twist=mat2(cos(pad.w),-sin(pad.w),sin(pad.w),cos(pad.w));
+ p.xz+=foot*(twist*(p.xz-hinge)+hinge-p.xz);
+ n.xz=mix(n.xz,twist*n.xz,foot);
+ p+=foot*pad.xyz+(leg-foot)*upper*bends[i].xyz;
+ if(cat){
+  float weight=smoothstep(-.49,1.,position.x)*smoothstep(.08,.91,position.y);
+  float a=-.70*headDrop*weight;
+  mat2 bow=mat2(cos(a),sin(a),-sin(a),cos(a));
+  vec2 pivot=vec2(.12,1.02);
+  p.xy=bow*(p.xy-pivot)+pivot-vec2(0.,lower*weight);
+  n.xy=bow*n.xy;
+ }
+ p.y+=(1.-upper)*(.013*sin(t*2.2+gait*.17)+stride*.021*sin(gait*2.));
  #if ANIMAL==1
  float trunk=(1.-smoothstep(.23,2.26,p.y))*smoothstep(2.09,2.33,p.x);
  p.z+=trunk*.34*sin(t*1.39+gait*.16+p.y*.68);
@@ -45,13 +60,14 @@ void main(){
  #else
  p.y+=.013*sin(t*2.6+gait)*smoothstep(.17,.87,p.y);
  #endif
- P=(modelMatrix*vec4(p,1.)).xyz;N=mat3(modelMatrix)*normal;
+ P=(modelMatrix*vec4(p,1.)).xyz;N=mat3(modelMatrix)*n;
  gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);
 }`;
 const skinCoat=lib+`
 varying vec3 Q,N;varying float ao;
 float coatMask(vec3 p,vec3 center,vec3 size){return 1.-smoothstep(.68,1.04,length((p-center)/size));}
 void main(){
+ if(P.y<clipWater)discard;
  vec3 n=normalize(N),v=normalize(cameraPosition-P);
  if(dot(n,v)<0.)n=-n;
  vec3 q=Q;q.z=abs(q.z);
@@ -107,12 +123,14 @@ void main(){
  c*=.66+.52*down+.15*fine;
  #endif
  float rim=pow(1.-max(0.,dot(n,v)),3.);
- float key=max(0.,dot(n,sun));
+ float direct=shadow(P+n*.04)*(1.-.5*storm);
+ float key=max(0.,dot(n,sun))*direct;
+ sheen+=.14*wetness;
  float sky=.76+.24*n.y;
  c=c*ao*(sky*vec3(.91,.97,1.)+vec3(.67,.6,.44)*key);
- c+=sheen*pow(max(0.,dot(normalize(v+sun),n)),31.)*(.6+grainy);
+ c+=sheen*pow(max(0.,dot(normalize(v+sun),n)),31.)*(.6+grainy)*direct;
  c+=rim*(.057+.13*key)*vec3(.93,1.,.88);
- gl_FragColor=vec4(mix(c,vec3(.33,.505,.47),1.-exp(-length(P-cameraPosition)*.021)),1.);
+ gl_FragColor=vec4(mix(c,vec3(.347,.552,.516),1.-exp(-length(P-cameraPosition)*(.024+.009*storm))),1.);
 }`;
 function rainAnimals(){
  const spawn=fieldMeshes();
@@ -133,7 +151,7 @@ function rainAnimals(){
  let c=cos(rot)*scale,s=sin(rot)*scale;
  for(let i=0;i<attr.count;i++){
  let u=attr.getX(i),v=attr.getZ(i);
- attr.setY(i,(ground(x+c*u+s*v,z-s*u+c*v)+.04-y)/scale)
+ attr.setY(i,(surfaceY(x+c*u+s*v,z-s*u+c*v)+.04-y)/scale)
  }
  attr.needsUpdate=true
  }
@@ -166,21 +184,13 @@ function rainAnimals(){
  let t=flush(parent);t.position.set(...(i===0?(cat?[-.967,1.01,0]:[-1.63,2.21,0]):[0,-len,0]));tail.push(t);parent=t;r*=.986
  }
  let shade=shadowPatch(root,cat?3.4:5.4,cat?1.54:3.2);
- let call=visit>=0&&found(visit)?-9:null;
+ const tick=makeWalker(x,z,scale,phase,cat,visit,root,m);
  anim.push(t=>{
- if(visit>=0&&found(visit)&&call===null)call=t;
- root.visible=hypot(camera.position.x-x,camera.position.z-z)<36;if(!root.visible)return;
- let f=call===null?0:clamp((t-call)/6);f=f*f*(3-2*f);
- let pace=cat?.271:.178,theta=t*pace+phase+.52*sin(t*pace+phase),a=(cat?2.64:2.11)*(1-.43*f),b=(cat?2.07:1.69)*(1-.44*f);
- let X=x+a*sin(theta),Z=z+b*cos(theta)+f*(cat?3.42:1.98);
- let rot=Math.atan2(b*sin(theta),a*cos(theta)),c=cos(rot)*scale,s=sin(rot)*scale;
- let height=u=>ground(X+c*u,Z-s*u);
- let back=height(cat?-.72:-1.01),front=height(cat?.61:.9),y=(back+front)*.5;
- root.position.set(X,y,Z);root.rotation.y=rot;
- m.feet.value.set((back-y)/scale,(front-y)/scale,.5*(ground(X+s*.32,Z+c*.32)-ground(X-s*.32,Z-c*.32))/scale);
- let g=m.gait.value=theta*(cat?9:4)/scale;
- m.stride.value=.64+.32*cos(t*pace+phase);
- face.position.y=.013*sin(t*2.2+g*.17)+m.stride.value*.021*sin(g*2);
+ tick(t);if(!root.visible)return;
+ const {x:X,y,z:Z}=root.position,rot=root.rotation.y,g=m.gait.value;
+ const a=face.rotation.z=-.70*m.headDrop.value;
+ face.position.x=.12*(1-cos(a))+1.02*sin(a);
+ face.position.y=1.02*(1-cos(a))-.12*sin(a)-m.lower.value+.013*sin(t*2.2+g*.17)+m.stride.value*.021*sin(g*2);
  tail.forEach((o,i)=>{o.rotation.z=i===0?(cat?-1.15:-.41):(cat?.149*sin(i*.47+t*1.3)-.046:.06*sin(t*1.8+i*.24));o.rotation.x=.054*cos(t*1.73+i*.31)});
  shade(X,y,Z,rot,scale)
  })
@@ -188,8 +198,10 @@ function rainAnimals(){
  walker(-4.5,-4,1,.19,false,0);walker(-5.46,-1.45,.49,.24,false,0);
  walker(6.25,.66,1.15,2.94,true);walker(21,-6.8,1.16,.43,true,2);
  for(let [x,z,k] of [[-54,4,1],[44,42,0],[48,47,0],[-42,-36,1],[22,-49,0],[-10,43,1]])walker(x,z,1,x,!!k);
+ let wakeID=0;
  function croc(cx,cz,phase,size,main){
  let [root,m]=spawn('croc',phase);
+ const trail=uniforms.wakes.value[wakeID++];
  root.scale.setScalar(size);
  for(let s of [-1,1]){
  ball(1.955,.454,s*.063,.028,.013,.021,0x171910);
@@ -204,6 +216,9 @@ function rainAnimals(){
  root.position.set(cx+4.12*sin(u),-.316*size+.029*cos(u*5)+show*.102,cz+2.4*cos(u)+show*.86);
  root.visible=root.position.distanceToSquared(camera.position)<1500;
  root.rotation.y=Math.atan2(2.4*sin(u),4.12*cos(u));
+ const dive=clamp((sin(.25*t+phase)-.64)*3)*(1.-show);
+ root.position.y-=dive*.71;
+ trail.set(root.position.x,root.position.z,root.rotation.y,(1-dive)*size);
  m.gait.value=t*3.07+phase;face.position.z=.045*sin(m.gait.value+3.07)
  })
  }
@@ -311,14 +326,15 @@ function frond(a,b,c,w,color){
  let u=i/6,d=sin(PI*u),mid=a.clone().lerp(b,u).lerp(b.clone().lerp(c,u),u);
  let left=mid.clone().addScaledVector(w,d*.81),right=mid.clone().addScaledVector(w,-d*.76);
  left.y-=d*.097;right.y-=d*.079;
- sheet(prev,edgeL,mid,left,color,31,.94);sheet(edgeR,prev,right,mid,color,31,1.06);
+ sheet(prev,edgeL,mid,left,color,31,.94,u-1/6,u);sheet(edgeR,prev,right,mid,color,31,1.06,u-1/6,u);
  prev=mid;edgeL=left;edgeR=right
  }
 }
 function downpour(){
  let thunder=15;
  anim.push(t=>{
- if(!playing||framing||atlas.open||guide.open||pausedView()||t<thunder)return;
+ if(!playing||framing||atlas.open||guide.open||pausedView()||uniforms.storm.value<.64||t<thunder)return;
+ if($('#subtitles').checked)say('Thunder over the falls',2.2);
  thunder=t+28+Math.random()*27;
  snd.burst('lowpass',225,41,3.18,.63,1.7,-.52);
  snd.burst('lowpass',153,43,2.44,.53,1.26,.56,.54)
@@ -340,7 +356,10 @@ function downpour(){
  gl_Position=projectionMatrix*viewMatrix*vec4(cameraPosition+p,1.);
  }`,{transparent:true,depthWrite:false,blending:T.AdditiveBlending}));
  rain.frustumCulled=false;scene.add(rain);
- anim.push(t=>uniforms.storm.value=.648+.262*sin(t*.126+.41)+.076*cos(t*.68))
+ anim.push(()=>{
+  const count=11000*quality.rain*uniforms.storm.value*(1-.8*weather.cover);
+  g.setDrawRange(0,2*floor(count));rain.visible=count>=1
+ })
 }
 function rainforestLife(){
  rainAnimals();downpour();
