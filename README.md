@@ -72,6 +72,8 @@ Turn on **Assist** in Controls for more forgiving timing, simpler switch layouts
 
 ## Echoes Below
 
+Sharks now track passing shoals, pursue a school for a short burst and fall back to patrol as they tire. Fish scatter and regroup. The sharks never target the diver.
+
 Three silent relays guard the migration route through Coral Passage. Restore them in any order to hear the calls of a humpback and her calf.
 
 - **C** or **Sonar** sends a pulse through the reef and lights up the route. Use **G** for a guided swim.
@@ -136,7 +138,7 @@ Click the scene to look around with the mouse, and press **Esc** to free the poi
 | R | Return to the starting view |
 | Esc or Worlds | Return to the world selector |
 
-For a trackpad, enable **Drag to look** in Controls and use the keyboard to travel. On touchscreens, drag on the left to move, drag on the right to look, and hold **Boost** to run. Release to stop or tap **Stop** to cancel guided travel.
+For a trackpad, enable **Drag to look** in Controls and use the keyboard to travel. On touchscreens, drag on the left to move, drag on the right to look, and hold **Boost** to run. Release to stop or tap **Stop** to cancel guided travel. Use the up and down arrows in Ocean and Orbit to change depth or altitude without tilting the view.
 
 ## Places to explore
 

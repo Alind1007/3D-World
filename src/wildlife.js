@@ -14,13 +14,13 @@ function fieldMeshes(){
  }
  const m=material(skinCoat,skinPose);
  m.defines.ANIMAL=['tiger','elephant','croc','monkey'].indexOf(species);
- m.uniforms={...uniforms,gait:{value:phase},stride:{value:1},pads:{value:channels()},bends:{value:channels()},headDrop:{value:0},lower:{value:0}};
+ m.uniforms={...uniforms,gait:{value:phase},stride:{value:1},pads:{value:channels()},solePlane:{value:channels()},bends:{value:channels()},headDrop:{value:0},lower:{value:0}};
  const root=new Node3();scene.add(root);add(models[species],m,root);
  return [root,m.uniforms]
  }
 }
 const skinPose=`
-attribute float cavity;uniform float t,gait,stride;uniform vec4 pads[4],bends[4];uniform float headDrop,lower;
+attribute float cavity;uniform float t,gait,stride;uniform vec4 pads[4],bends[4],solePlane[4];uniform float headDrop,lower;
 varying vec3 Q,P,N;varying float ao;
 void main(){
  vec3 p=position,n=normal;Q=p;ao=cavity;
@@ -31,11 +31,13 @@ void main(){
  vec2 hinge=cat?vec2(mix(-.587,.745,front),mix(-.258,.255,side)):
                 vec2(mix(mix(-.986,-.974,side),.9452,front),mix(mix(-.5398,-.5326,front),.5124,side));
  float h=cat?.76:1.46;
- float leg=smoothstep(.014,.13,abs(p.z))*(1.-smoothstep(cat?.95:1.48,cat?1.06:1.76,p.x));
+ float leg=smoothstep(.014,.095,abs(p.z))*(1.-smoothstep(cat?.95:1.48,cat?1.06:1.76,p.x));
  float foot=leg*(1.-smoothstep(.09,h*.54,p.y));
  float upper=1.-smoothstep(.48*h,h,p.y);
  vec4 pad=pads[i];
  mat2 twist=mat2(cos(pad.w),-sin(pad.w),sin(pad.w),cos(pad.w));
+ p.y+=foot*dot(solePlane[i].xy,p.xz-hinge);
+ n.xz-=foot*solePlane[i].xy*n.y;
  p.xz+=foot*(twist*(p.xz-hinge)+hinge-p.xz);
  n.xz=mix(n.xz,twist*n.xz,foot);
  p+=foot*pad.xyz+(leg-foot)*upper*bends[i].xyz;

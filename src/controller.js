@@ -19,7 +19,7 @@ function move(dt){
  turnY=mix(turnY,dy?dy*.68:curve(aimY)*.81*sensitivity,dy||abs(aimY)>.09?5.4:10);
  yaw-=dt*turnX;pitch=clamp(pitch+dt*turnY,-1.48,1.48);
  camera.rotation.set(pitch,yaw,0,'YXZ');
- let forward=down('KeyW')-down('KeyS'),side=down('KeyD')-down('KeyA'),up=W<2?down('KeyE')-down('KeyQ'):0;
+ let forward=down('KeyW')-down('KeyS'),side=down('KeyD')-down('KeyA'),up=W<2?clamp(down('KeyE')-down('KeyQ')+verticalIntent(),-1,1):0;
  if(!forward&&(auto||pointers.size))forward=1;
  if(stick){forward=-stick.y;side=stick.x}
  const moving=forward||side||up,boost=moving&&(down('ShiftLeft')||down('ShiftRight')||boostHeld||pointers.size>1);

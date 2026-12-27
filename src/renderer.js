@@ -63,6 +63,7 @@ function reset(){
 function unstick(){if(quest.on&&!quest.cut&&quest.step>0){stop();let s=story[quest.step-1];camera.position.set(s[1],navHeight(s[1],s[2]),s[2])}else reset()}
 function build(i){
  clear();W=i;
+ document.body.classList.toggle('flight',i<2);
  $('h1').textContent=names[i];$('#index').textContent='World 0'+(i+1)+' / 07'+(i===2?'  ·  The Long Night':i===0?'  ·  Echoes Below':i===5?'  ·  River forest':'');seed=45678;reset();
  uniforms={};
  let sun=new V(...[[.32,.69,-.59],[-.77,.41,.58],[.59,.37,-.76],[.56,.74,-.41],[.37,.24,-.78],[.28,.68,-.62],[-.33,.53,-.82]][W]).normalize();

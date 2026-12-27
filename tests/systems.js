@@ -26,6 +26,18 @@ async () => {
   assert(p.z>.9,'boost passed through cabin')
  }else if(W===0){
   toSite(0);observe();toSite(1);observe(6);
+  const sharks=scene.children.filter(m=>m.userData.state==='patrol');
+  const observed=new Set();let largestStep=0;
+  const previous=sharks.map(o=>o.position.clone());
+  for(let tick=1;tick<=500;tick++){
+   time=1.2+.08*tick;anim.forEach(f=>f(time));
+   sharks.forEach((o,i)=>{
+    observed.add(o.userData.state);
+    largestStep=max(largestStep,previous[i].distanceTo(o.position));previous[i].copy(o.position)
+   })
+  }
+  report.sharks={modes:[...observed],largestStep,count:sharks.length};
+  assert(sharks.length===4&&observed.has('pursue')&&observed.has('recover')&&largestStep<.65,'shark continuity '+JSON.stringify(report.sharks));
   assert(scene.children.filter(o=>o.isInstancedMesh).length===8,'school batches');
  }else if(W===1){
   toSite(0);finds.add(siteID(0));observe(85)

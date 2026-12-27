@@ -9,7 +9,7 @@ function rigWalker(root,m,cat,k){
  const refs=cat?[[-.587,-.258],[-.587,.255],[.745,-.258],[.745,.255]]:
   [[-.986,-.5398],[-.974,.5124],[.9452,-.5326],[.9452,.5124]];
  const legs=refs.map(([x,z],i)=>({x,z,phase:[0,.5,.26,.76][i],anchor:new V(),toe:new V(),
-  offset:pads[i],lastSwing:false,loaded:false,ready:false,angle:0}));
+  offset:pads[i],slope:m.solePlane.value[i],slopeDirty:true,lastSwing:false,loaded:false,ready:false,angle:0}));
  let cycle=0;
  function solve(distance,turn,moving,dt){
   const rot=root.rotation.y,c=cos(rot),s=sin(rot),base=root.position;
@@ -24,7 +24,7 @@ function rigWalker(root,m,cat,k){
     if(!leg.ready)leg.anchor.set(x,0,z);
     else leg.anchor.copy(leg.toe);
     leg.anchor.y=surfaceY(leg.anchor.x,leg.anchor.z);
-    leg.angle=rot;leg.ready=true
+    leg.angle=rot;leg.ready=true;leg.slopeDirty=true
    }
    leg.lastSwing=swing;
    if(swing){
@@ -35,6 +35,17 @@ function rigWalker(root,m,cat,k){
     leg.toe.set(X,surfaceY(X,Z)+k*(cat?.15:.18)*sin(PI*f),Z);
     leg.angle+=Math.atan2(sin(rot-leg.angle),cos(rot-leg.angle))*u
    }else leg.toe.copy(leg.anchor);
+   // Fit the support plane in the planted foot's axes, so turning the torso cannot
+   // drag the inside toes. Hold that plane until lift-off. Sample in world metres.
+   if(swing||leg.slopeDirty){
+    const r=k*(cat?.115:.19);
+    const u=cos(leg.angle)*r,w=sin(leg.angle)*r;
+    const X=leg.toe.x,Z=leg.toe.z;
+    const dx=(surfaceY(X+u,Z-w)-surfaceY(X-u,Z+w))/(2*r);
+    const dz=(surfaceY(X+w,Z+u)-surfaceY(X-w,Z-u))/(2*r);
+    leg.slope.set(clamp(dx,-.84,.84),clamp(dz,-.84,.84),0,0);
+    leg.slopeDirty=false
+   }
    leg.loaded=!swing;
    average+=leg.toe.y*.25
   }

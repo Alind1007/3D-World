@@ -40,7 +40,7 @@ const stickPad=$('#stickPad');
 let stick=null,lookContact=null,boostHeld=false;
 function invertSign(){return $('#invert').checked?-1:1}
 function clearContact(){
- stick=lookContact=null;boostHeld=false;stickPad.hidden=true
+ stick=lookContact=null;boostHeld=false;verticalTouches.clear();stickPad.hidden=true
 }
 function endContact(e){
  if(stick?.id===e.pointerId){stick=null;stickPad.hidden=true}
@@ -68,6 +68,20 @@ function dragMove(e){
   stickPad.firstElementChild.style.transform='translate('+stick.x*34+'px,'+stick.y*34+'px)'
  }
 }
+const verticalTouches=new Map();
+function verticalIntent(){
+ let amount=0;
+ for(const v of verticalTouches.values())amount+=v;
+ return amount
+}
+for(const [button,sign] of [[$('#rise'),1],[$('#descend'),-1]]){
+ button.onpointerdown=e=>{
+  if(W>=2||!playing)return;
+  e.preventDefault();button.setPointerCapture(e.pointerId);
+  pilot=false;settling=0;verticalTouches.set(e.pointerId,sign)
+ };
+ button.onpointerup=button.onpointercancel=button.onlostpointercapture=e=>verticalTouches.delete(e.pointerId)
+}
 $('#halt').onclick=stop;
-$('#runFast').onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);boostHeld=true};
+$('#runFast').onpointerdown=e=>{e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);boostHeld=true};
 $('#runFast').onlostpointercapture=$('#runFast').onpointercancel=$('#runFast').onpointerup=()=>boostHeld=false;

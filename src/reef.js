@@ -118,3 +118,100 @@ function humpback(calf){
 }
 
 // A local contact sheet for the fifteen landmarks. Only small prints are retained.
+
+// Shoals publish their centres and velocity. Sharks can only pursue fish in open water.
+// The swimmer is an avoidance stimulus and never a target.
+function reefHunt(){
+ const schools=[],hunters=[],delta=new V(),desired=new V(),away=new V(),test=new V();
+ let last=0;
+ function register(group){
+  const school={group,center:new V(),velocity:new V(),last:-1,scatter:0,pursuer:null};
+  schools.push(school);
+  return (t,x,y,z)=>{
+   if(t!==school.last){
+    if(school.last>=0)school.velocity.set(x,y,z).sub(school.center).multiplyScalar(1/max(.001,t-school.last));
+    school.last=t;school.center.set(x,y,z)
+   }
+   return school
+  }
+ }
+ function evade(pos,school,j){
+  const src=school.pursuer;
+  if(src&&school.scatter>.001){
+   away.subVectors(pos,src);
+   // A school splits around the attack, then gradually reforms.
+   away.y+=sin(7*j)*.72;
+   pos.addScaledVector(away,school.scatter*2.7/max(1,away.length()));
+   pos.z+=school.scatter*.97*cos(j*2.4);
+   pos.y=clamp(pos.y,surfaceY(pos.x,pos.z)+.52,10)
+  }
+  const d=pos.distanceToSquared(camera.position);
+  if(d<5)pos.addScaledVector(away.subVectors(pos,camera.position),1-d/5)
+ }
+ function patrol(mesh,i){
+  const angle=i*1.65+.34;
+  mesh.position.set(10*sin(angle),4.25+i,8*cos(angle)-10);
+  const shark={mesh,i,heading:angle,pace:1.6,prey:null,until:0,next:1.5+i*3,energy:1};
+  hunters.push(shark);mesh.userData.state='patrol'
+ }
+ function clearWater(a,b){
+  if(abs(b.x)>12||b.y<1||b.z< -22)return false;
+  for(let n=1;n<=6;n++){
+   test.copy(a).lerp(b,n/6);
+   if(test.y<surfaceY(test.x,test.z)+.7)return false;
+   for(const [x,y,z,r,h,w] of rocks){
+    if(((test.x-x)/(r+.45))**2+((test.y-y)/(h+.45))**2+((test.z-z)/(w+.45))**2<1)return false
+   }
+  }
+  return true
+ }
+ function step(t){
+  const dt=clamp(t-last,0,.08);last=t;
+  if(!dt)return;
+  for(const school of schools)school.scatter*=exp(-dt*1.7);
+  for(const h of hunters){
+   const p=h.mesh.position;
+   if(!h.prey&&t>=h.next&&h.energy>.72){
+    h.next=t+.65;
+    let distance=11;
+    for(const school of schools){
+     const a=delta.subVectors(school.center,p),d=a.length();
+     if(d>distance||d<1.4||hunters.some(other=>other.prey===school))continue;
+     if(a.x*cos(h.heading)-a.z*sin(h.heading)<.18*d||!clearWater(p,school.center))continue;
+     h.prey=school;distance=d;h.until=t+3.1
+    }
+   }
+   const prey=h.prey;
+   if(prey){
+    const dist=p.distanceTo(prey.center);
+    h.energy=max(0,h.energy-dt*.32);
+    if(dist<6){prey.scatter=max(prey.scatter,clamp((6-dist)/4));prey.pursuer=p}
+    if(dist<1.9||t>h.until||dist>13||h.energy<.12){
+     h.prey=null;h.next=t+7+h.i*1.45
+    }
+   }else h.energy=min(1,h.energy+dt*.09);
+   const phase=t*.17+h.i*1.65+.34;
+   if(h.prey)desired.copy(prey.center).addScaledVector(prey.velocity,.57);
+   else desired.set(10*sin(phase+.72),4.25+h.i+.55*sin(t*.34+h.i),8*cos(phase+.72)-10);
+   h.mesh.userData.state=h.prey?'pursue':h.energy<.72?'recover':'patrol';
+   delta.subVectors(desired,p);
+   if(p.distanceToSquared(camera.position)<13)delta.addScaledVector(away.subVectors(p,camera.position),2.7);
+   for(const other of hunters)if(h!==other&&p.distanceToSquared(other.mesh.position)<6)
+    delta.addScaledVector(away.subVectors(p,other.mesh.position),2);
+   const diff=Math.atan2(-delta.z,delta.x)-h.heading;
+   const turn=clamp(Math.atan2(sin(diff),cos(diff)),-1.2,1.2);
+   h.heading+=turn*dt;
+   h.pace+=((h.prey?4.7:1.75)-h.pace)*(1-exp(-dt*2.6));
+   const dx=cos(h.heading),dz=-sin(h.heading);
+   const ahead=surfaceY(p.x+dx*1.9,p.z+dz*1.9);
+   let up=clamp(delta.y*.65,-.94,1.18);
+   if(ahead+1.2>p.y||abs(p.x+dx*2)>12.8||abs(p.z+dz*2+10)>12.5)up=1.45;
+   // Ascend before the arch and keep the patrol inside the two tunnel ridges.
+   if(abs(p.x+dx*2+2)<8&&abs(p.z+dz*2+18)<4&&p.y<7.35)up=1.5;
+   const distance=dt*h.pace*(abs(p.x)>12.6||abs(p.z+10)>12.4?.36:1);
+   p.x+=dx*distance;p.z+=dz*distance;p.y=clamp(p.y+dt*up,surfaceY(p.x,p.z)+.92,9.4);
+   h.mesh.rotation.set(turn*-.16,h.heading,Math.atan2(up,h.pace)*.47,'YXZ')
+  }
+ }
+ return {register,evade,patrol,step}
+}

@@ -38,7 +38,8 @@
 <div><div id="places"></div><p id="story"></p><footer><button id="track">Follow arrow</button><button id="go">Guide me →</button></footer></div>
 </div></dialog>
 <dialog id="controls" aria-labelledby="guide"><h2 id="guide">Controls</h2><button id="close" aria-label="Close">×</button>
-<p>Click the scene to look around with the mouse. Hold the primary button to walk without a keyboard. Turn mouse look off to steer by pointing instead.</p>
+<p class="touch">Travel with your left thumb and look with your right. Use the arrows to rise and descend in Ocean and Orbit. Tap Stop to interrupt a guided route.</p>
+<p class="desktop">Click the scene to look around with the mouse. Hold the primary button to walk without a keyboard. Turn mouse look off to steer by pointing instead.</p>
 <article>Move <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></article>
 <article>Boost <kbd>⇧ Shift</kbd></article>
 <article>Toggle auto-glide <kbd>Space</kbd></article>
@@ -144,7 +145,7 @@
  <p role="status" id="response"></p>
  <footer><button id="retryPuzzle">Reset</button><button id="assistPuzzle">Hint</button></footer>
 </dialog>
-<div id="touchMotor"><button id="halt">Stop</button><button id="runFast">Boost</button></div><div id="stickPad" hidden><i></i></div>
+<div id="touchMotor"><div id="verticalPad"><button id="rise" aria-label="Rise">↑</button><button id="descend" aria-label="Descend">↓</button></div><button id="halt">Stop</button><button id="runFast">Boost</button></div><div id="stickPad" hidden><i></i></div>
 <div id="stats" hidden></div>
 <dialog id="consent" aria-labelledby="consentHeading">
  <div class="line">Hollow Parish</div><h2 id="consentHeading">Explore your way</h2>

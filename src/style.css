@@ -227,7 +227,11 @@ dialog{max-height:91dvh;overflow:auto}
  .playing:not(.framing):not(.cinema) #touchMotor{display:flex;position:fixed;bottom:max(3vh,env(safe-area-inset-bottom));right:4vw;gap:6px}
  #touchMotor button{pointer-events:auto;height:46px;min-width:54px;background:#082237d6;border:1px solid #fff6;touch-action:none}
 }
-@media(pointer:coarse) and (max-width:650px){.playing:not(.framing):not(.cinema) #touchMotor{bottom:24vh}}
+@media(pointer:coarse) and (max-width:750px) and (min-height:481px){
+ .playing:not(.framing):not(.cinema) #touchMotor{bottom:max(124px,24vh)}
+ .quest #shield{bottom:calc(max(124px,24vh) + 56px);width:64px;height:64px}
+ .quest #caption{bottom:calc(max(124px,24vh) + 132px)}
+}
 #field,#studyGo[hidden]{display:none}
 .playing.fieldwork:not(.trails):not(.framing) #field{display:flex;width:auto;padding:0 16px;background:linear-gradient(to right,#287662 var(--progress,0%),#081e32ba var(--progress,0%))}
 #field.done svg,#studyNow,#saveStatus{color:var(--mint)}
@@ -250,3 +254,18 @@ dialog{max-height:91dvh;overflow:auto}
 @media(max-height:380px){.keys{display:none}h1{font-size:8.2vh}#warning{margin:4px 0}#missionList{height:32px}}
 #help.storageWarning:after{content:"!";font-weight:bold;font-size:16px;color:#ffc688}
 #originals{display:flex;flex-wrap:wrap;gap:6px}#originals button{font-size:12px}
+#verticalPad{display:none}
+@media(pointer:coarse){
+ .flight #verticalPad{position:absolute;display:flex;gap:6px;bottom:52px;right:0}
+ #verticalPad button{font-size:21px}
+ #controls p.touch{display:block}
+ #controls p.desktop{display:none}
+}
+@media(pointer:coarse) and (max-height:480px){
+ #directions{left:50%;right:auto;transform:translateX(-50%);max-width:49vw}
+ #route,#actions button{max-width:48vw;white-space:normal}
+ #shield{height:60px;width:60px;right:2vw;bottom:calc(4vh + 52px)}
+ .playing:not(.framing):not(.cinema) #touchMotor{bottom:4vh;right:2vw}
+ #touchMotor button{min-width:42px;height:42px;font-size:12px}
+ #verticalPad button{font-size:18px}
+}

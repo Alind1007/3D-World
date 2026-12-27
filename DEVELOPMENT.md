@@ -25,6 +25,9 @@ python3 -m playwright install chromium
 python3 tests/smoke.py --mode balanced --systems --missions --save /tmp/meridian-check
 python3 tests/smoke.py --mode low --systems --save /tmp/meridian-battery
 python3 tests/smoke.py --mode high --systems --save /tmp/meridian-high
+python3 tests/touch.py --save /tmp/meridian-touch
+python3 tests/layout.py
+node tests/soles.cjs
 ```
 
 The harness intercepts one local request with the built bytes, rejects external requests and turns off networking. It uses a synthetic frame clock and software WebGL at 480 × 320. The frame counts establish submitted work at this view. CPU submission time includes driver and host scheduling. Neither is a device benchmark.
@@ -34,6 +37,16 @@ The harness intercepts one local request with the built bytes, rejects external 
 * `--systems` exercises study predicates, save merging and rejection, chapel access and consent, animal controls and movement. The pad test reconstructs marker positions from the animation inputs. Inspect the deformed mesh separately.
 * `--save DIR` writes per-pass statistics, route results and screenshots. Combine it with `--systems` to render the river and chapel close-ups, encode a photograph and read back the optional local archive.
 * `--routes-only` bypasses rendering after startup for faster navigation checks. It cannot validate shaders, images or GPU behaviour.
+
+### Additional regression tests
+
+`tests/layout.py` checks 44 touch layouts across free exploration, winter, the dive and flight controls. It uses the page template and stylesheet without the 3D scene. It flags controls that overlap or sit outside the viewport.
+
+`tests/touch.py` runs a 390 × 844 touch browser with network access disabled and no origin storage. It dispatches touch events for the movement stick, simultaneous camera drag, rise and descend buttons. It also exercises the notebook, the temporary progress warning and the Parish sound gate.
+
+`tests/soles.cjs` runs in Node.js with the committed Three.js bundle. It uses the jungle terrain and the three supplied animal instances in isolation, without props, for 40 simulated seconds at 25 ms intervals. A CPU implementation of the lower shader examines each loaded foot at every step. It samples tiger vertices at or below 14 mm and elephant vertices at or below −11 mm in bind space. It reports horizontal slip in metres per second and the vertical separation from the terrain. The maximum gap includes the rounded edges of the pads. The test fails if any sampled vertex penetrates the terrain by 3 cm or slides by 1 mm/s. Keep the CPU model aligned with skinPose when changing the shader. This test is separate from the in-browser anchor test.
+
+The reef test checks that the four sharks switch between patrol, pursuit and recovery during the replay without jumps in their trajectories. It does not certify collision against every coral branch.
 
 ## Profiling a real device
 
