@@ -6,6 +6,17 @@
 
 Meridian opens in Winter Valley. Pick a world and choose **Missions** to start a three-stage journey. You can also play **Begin the crossing** in Winter Valley, try **Ocean → Begin the dive**, or explore freely in any world.
 
+## Start at the cabin
+
+In **Winter Valley → Explore freely**, head for the warm windows across the stream. Walk up the steps and the door swings inward. The four cabins have beds, rugs, writing tables, books, firewood and lit stoves. In the main room press **F** or tap **Rest & resupply** to refill your quiver and get 45 seconds of faster travel. In **The Long Night**, shelter indoors or in the mine to recover warmth.
+
+- **Hearth cabin** is the original house by the river. Light the outdoor fire to the right of the steps.
+- **Alder house** is west of the river. Look for the green door and the courier’s chest.
+- **Owl post** has a blue door northeast of the bridge. Look inside for rescue flares.
+- **East refuge** is a quiet stop on the eastern hillside. Look for the small amber square marked **East Refuge** on the map.
+
+For a longer trip, press **M**, select **Ember Hollow** near the north edge, and choose **Guide me**. Follow the timber supports downhill to a fire and a locked chest. You can unlock it in free exploration, or choose **Missions → 13 · Under the ice** to follow the trail through both outlying houses first.
+
 ## Jumping and winter wildlife
 
 On land, press **Space**, click the mouse wheel or tap **↑ Jump**. Keep moving to carry your momentum over low stones. Land before jumping again. You can step over small rocks, land on larger ones and walk around boulders. Approach bridges from the ends to get onto the planks. The railings, posts, trees and fences block your path.
@@ -24,7 +35,7 @@ Try **Winter Valley → Explore freely**. Look across the river for stags, then 
 | Palm Lagoon | Wild boar roam the island, gulls circle above it and turtles swim offshore. |
 | Neon Bay | Flocks of rock pigeons fly along the streets. |
 | Emerald Basin | Scarlet macaws fly over the ford. Watch the banks for boar and stags. |
-| Hollow Parish | Ravens circle the chapel. Stags and a wild boar move through the mist. |
+| Hollow Parish | Ravens circle the chapel and a lone boar roams the woods. Watch for bats in Suspense or Full. |
 
 Tap **Gear** to cycle through the knife, bow and empty hands. On a keyboard, press **1**, **2** or **3**. Use the on-screen action button, **X**, or the primary mouse button with mouse look. In **Drag to look**, use **X** or the action button. Return to shore before using tools.
 
@@ -65,16 +76,16 @@ Select **Horror** or press **7**. Follow the lamps to the chapel and explore the
 
 Choose **Quiet exploration**, **Suspense** or **Full** on entry, including visits through Missions and the Journal. Quiet is the initial choice. It disables directed encounters and leaves all rewards accessible. You can switch to Quiet at any time in Controls.
 
-In **Suspense**, listen for a second set of footsteps behind you. A distant figure follows while you explore outside. Turn to face it and it stops. Keep the flashlight on it to make it retreat faster. **Full** lets it get closer and adds sudden sounds and jump scares, even before the first discovery. The chapel interior is a refuge in both modes.
+In **Suspense** and **Full**, the lane gets darker. Look up to spot bats between the branches and spirits hanging from trees. Listen for a second set of footsteps behind you. A distant figure follows while you explore outside. Turn to face it and it stops. Keep the flashlight on it to make it retreat faster. **Full** lets it get closer and adds sudden sounds and jump scares, even before the first discovery. The chapel interior is a refuge in both modes.
 
 ## Missions
 
-Each world has ten missions, ten mission landmarks and ten optional treasures. You can take the 70 missions in any order. A mission sends you to three places and gives you a challenge at each stop.
+Each world has 13 missions, 13 mission landmarks and 13 treasures. You can take the **91 missions** in any order. A mission sends you to three places and gives you a challenge at each stop.
 
 1. Choose **Missions** from the world selector or press **J** in free exploration. Select a brief to see all three stops. The preview shows the final destination.
 2. Follow the arrow or press **G** for a guided trip. Press **M** to see the gold pin on the map. In mission mode, selecting a different pin opens its brief.
 3. Press **F** at the destination or tap the action button. Complete the activity to reveal the next route. Look for the **Hint** and **Reset** buttons if you get stuck.
-4. Tap the mission title or press **J** to switch missions. Finishing the third stage marks the mission complete and lights a rotating ring over its landmark.
+4. Tap the mission title or press **J** to switch missions. Missions 1–10 light a rotating ring on completion. Missions 11–13 end with a chest. After the lid opens, use **F** to choose another mission.
 
 The game saves each completed stage in this browser when local storage is available. Resuming a partially completed mission returns you to the previous stop. Leaving a puzzle resets that puzzle. Replaying a finished mission keeps the completion checkmark.
 
@@ -88,10 +99,30 @@ The game saves each completed stage in this browser when local storage is availa
 | Forest guardians | Kapok Camp, Canopy Tower, Sun Pyramid | Amber orchid |
 | The unquiet dead | Ash Crypt, Bell House, Old Infirmary | Grave key |
 
-One treasure is hidden near each new landmark. A gold diamond appears on the map as you get close. Leave the guided path and approach the object to collect it. In Ocean and Orbit you may need to rise or descend. The brief for each landmark shows whether you found its treasure.
+A gold diamond appears near an uncollected treasure. At the original landmarks, leave the guided path and move close to collect it. In Ocean and Orbit you may need to rise or descend. The mission brief shows which treasures you have found.
+
+### New routes beyond the original map
+
+Press **J** and scroll down to missions **11–13** in any world. Each column below gives the final destination. You can also visit these places from the free exploration map. Press **F** or tap **Unlock chest** when you reach a chest. An open lid marks a recovered treasure. If you found it before starting the mission, you can repeat the lock puzzle for mission credit.
+
+| World | 11 | 12 | 13 |
+| --- | --- | --- | --- |
+| Coral Passage | Whale Fall | Triton Court | Pearl Banks |
+| Earth Orbit | Ion Spindle | Blue Meridian | Kite Array |
+| Winter Valley | Alder house | Owl post | Ember Hollow |
+| Palm Lagoon | Tide Workshop | Basalt Arch | Reef Light |
+| Neon Bay | Terminal Nine | Afterglow | Sky Market |
+| Emerald Basin | Rain Archive | Figwater | Jade Orrery |
+| Hollow Parish | Ashen Vault | Vesper Gates | Last Vigil |
+
+**Travel log** in Field notes (**B**) tracks your 21 chests. Choose **Guide me** for a route to a locked chest in your current world. Once you open it, the same button becomes **Fast travel**. This shortcut is available in free exploration. Timed challenges and mission routes still use normal travel.
+
+Backups from the 70-mission edition still load. The new missions and chest rewards have separate save slots so older progress stays with the original locations.
 
 ### Activities
 
+- **Chart a path** asks you to trace a route from the dot to the star using adjacent squares. Tap an earlier square to retrace your steps.
+- **Unlock chest** has three brass dials. Tap each one until its symbol matches the engraving above it.
 - **Survey** reveals the number of horizontal and vertical steps to a hidden source. Locate both sources.
 - **Connect** lets you rotate pipe tiles. Make a continuous path from the left of the first tile to the right of the last.
 - **Tune** gives you two sliders to match a waveform.
@@ -136,7 +167,7 @@ Press **G** for a trail of lights to the next fire. Turn on **Assist** in Contro
 
 ## Map and discoveries
 
-Free exploration includes 23 interactive discoveries and 70 mission landmarks. Open the map with **M** or tap the minimap. Choose a pin or a location in the list. The blue arrow marks your position. North is up.
+Free exploration includes 23 interactive discoveries and 91 mission landmarks. Open the map with **M** or tap the minimap. Choose a pin or a location in the list. The blue arrow marks your position. North is up.
 
 - **Follow arrow** keeps you in control. The arrow points to the next turn along the dashed route. In Ocean or Orbit, watch for the rise and dive hints.
 - **Guide me** takes you along the route and turns the camera toward the discovery. Use the movement keys or press **G** to take control again.
@@ -189,9 +220,9 @@ For a trackpad, enable **Drag to look** in Controls and use the keyboard to trav
 
 ## Offline use
 
-Download the complete `index.html` (about 47 MB) and open it in a browser with WebGL 2 and hardware acceleration. All code, textures, lighting data and preview images are embedded, and all music and sound effects are generated by the page. No installation, server or network connection is needed after downloading.
+Download the complete `index.html` (about 48 MB) and open it in a browser with WebGL 2 and hardware acceleration. All code, textures, lighting data and preview images are embedded, and all music and sound effects are generated by the page. No installation, server or network connection is needed after downloading.
 
-The polar bears, red fox, elephant, tiger, macaque and crocodile use embedded 3D meshes with procedural skin and fur shaders. The scenes combine procedural geometry, photographic textures, shaders and animated wildlife. They have bounded terrain and simplified collisions. A desktop GPU is recommended. The renderer adjusts resolution while exploring to reduce frame drops.
+The stags, boar, polar bears, red fox, elephant, tiger, macaque and crocodile use embedded 3D meshes with procedural skin and fur shaders. The scenes combine procedural geometry, photographic textures, shaders and animated wildlife. They have bounded terrain and simplified collisions. A desktop GPU is recommended. The renderer adjusts resolution while exploring to reduce frame drops.
 
 ## Graphics and development
 
