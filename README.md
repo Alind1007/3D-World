@@ -1,10 +1,30 @@
-# Meridian · 3D World
+# Meridian · The Long Night
+
+*Carry the last flame through a blizzard before the valley freezes.*
+
+Prototype v0.9 · Seven worlds · 91 missions · One offline HTML file
 
 [Explore online](https://alind1007.github.io/3D-World/) · [Download the standalone HTML](https://github.com/Alind1007/3D-World/raw/refs/heads/main/index.html)
 
 **The entire game is in `index.html`.** Download that one file and open it in a WebGL 2 browser to play all seven worlds offline. This README is the optional player guide.
 
-Meridian opens in Winter Valley. Pick a world and choose **Missions** to start a three-stage journey. You can also play **Begin the crossing** in Winter Valley, try **Ocean → Begin the dive**, or explore freely in any world.
+Choose **Play** for The Long Night. You’re the keeper of the Meridian beacon. Mara and her patrol are stranded on the ridge. When the view moves to the cabin, press **F** or tap **Catch the ember**. Follow the lights around the cabin toward Frost Bridge. Protect the torch with **C** or **Shield** when the wind rises.
+
+**More worlds** opens the world selector. Try **Ocean → Begin the dive**, enter a mission or explore freely. In **Missions**, choose **★ Picks** for two recommended routes in each world, or **All 13** for the complete regional list. All 91 missions and their existing save slots are still available.
+
+**Esc** or **Pause** freezes a run. Choose **Resume** to continue. **Return to worlds** ends the current crossing or dive. Completed mission stages and discoveries stay saved when the browser allows storage. The **← The Long Night** button on the world selector returns to the title.
+
+The title also has controls, a 52-second silent trailer made from in-game stills, a gallery and **Making Meridian**. If the browser cannot create a WebGL 2 context, the trailer and gallery still work.
+
+## Restore the seven signals
+
+Each connected world adds a light to the beacon finale. The world selector shows your total. Restore a signal by completing any local mission, finishing the field study, finding every discovery in the region or aligning the signal lens. Existing progress counts.
+
+1. In free exploration, open **Field notes** with **B** or the notebook button.
+2. Choose **Align signal** to travel to the local landmark. Let the guide come to a stop.
+3. Turn your view until the gold light sits in the center ring. Hold it there until it chimes. Find the next two lights in the same way.
+
+The lens records each world separately. Return to Field notes to close the lens early or repeat a completed alignment. Progress exports include your alignments. Backups made before the lens was added also work.
 
 ## Start at the cabin
 
@@ -154,20 +174,20 @@ The optional **Keep the latest original PNG** setting in Controls stores up to 2
 
 ## The Long Night
 
-The Meridian beacon has gone dark. Carry fire up Winter Valley and light five fires before the blizzard takes you.
+Carry the flame from Hearth cabin to Frost bridge, then light the west and east braziers and the beacon at Aurora ridge. The first ember lights the fire and gives you a lit torch in one action. Mara’s messages mark the patrol’s progress. **Reduce camera motion** skips the opening view of the beacon.
 
 - **Warmth** falls in the cold, faster in the storm and in the river. Stand by a lit fire to recover.
-- **Your torch** halves the cold. Light it at any burning fire with **F**. Sprinting burns it faster.
+- **Your torch** halves the cold. If it goes out, follow the route to a lit fire and press **F** to relight it. Sprinting burns it faster.
 - **Gusts** blow it out. Listen for the rising wind, then hold **C**, the right mouse button or **Shield** on touchscreens.
 - **Aurora shards** glow away from the direct route and restore warmth. The map shows all five fires and marks uncollected shards with gold diamonds.
 - If you collapse, you wake beside the last fire you lit.
-- Earn stars for finishing, for finding every shard and for never collapsing. Your best time is saved locally.
+- Earn stars for finishing, for finding every shard and for never collapsing. Your best time is saved locally. Choose **Play again** for another crossing or **Keep exploring** to stay in the valley.
 
 Press **G** for a trail of lights to the next fire. Turn on **Assist** in Controls for gentler cold and the full auto-guide.
 
 ## Map and discoveries
 
-Free exploration includes 23 interactive discoveries and 91 mission landmarks. Open the map with **M** or tap the minimap. Choose a pin or a location in the list. The blue arrow marks your position. North is up.
+Free exploration includes 23 interactive discoveries and 91 mission landmarks. Open the map with **M** or tap **Map**. The crossing and touch layouts use a small Map button to leave more of the scene visible. Choose a pin or a location in the list. The blue arrow marks your position. North is up.
 
 - **Follow arrow** keeps you in control. The arrow points to the next turn along the dashed route. In Ocean or Orbit, watch for the rise and dive hints.
 - **Guide me** takes you along the route and turns the camera toward the discovery. Use the movement keys or press **G** to take control again.
@@ -177,7 +197,7 @@ Checkmarks are saved locally when the browser allows storage. The online site an
 
 ## Mac and PC
 
-Click the scene to look around with the mouse, and press **Esc** to free the pointer. Turn off **Mouse look** in **Controls** to steer by pointing instead. Controls also has sensitivity, music, sound effects, reduced camera motion and Assist.
+Click the scene to look around with the mouse, and press **Esc** to pause and free the pointer. In a panel, **Esc** closes the panel first. Turn off **Mouse look** in **Controls** to steer by pointing instead. Controls also has sensitivity, music, sound effects, reduced camera motion and Assist.
 
 | Input | Action |
 | --- | --- |
@@ -201,8 +221,8 @@ Click the scene to look around with the mouse, and press **Esc** to free the poi
 | V | Toggle auto-glide for hands-free forward movement in any world |
 | Arrow keys | Look around |
 | E / Q | Rise / descend in Ocean and Orbit |
-| R | Return to the starting view |
-| Esc or Worlds | Return to the world selector |
+| R | Return to the starting view or the most recent fire |
+| Esc or Pause | Pause the run, then resume or return to worlds |
 
 For a trackpad, enable **Drag to look** in Controls and use the keyboard to travel. On touchscreens, drag on the left to move, drag on the right to look, hold **Boost** to run and tap **↑ Jump** to jump on land. Release to stop or tap **Stop** to cancel guided travel. Use the up and down arrows in Ocean and Orbit to change depth or altitude without tilting the view.
 
@@ -220,9 +240,19 @@ For a trackpad, enable **Drag to look** in Controls and use the keyboard to trav
 
 ## Offline use
 
-Download the complete `index.html` (about 48 MB) and open it in a browser with WebGL 2 and hardware acceleration. All code, textures, lighting data and preview images are embedded, and all music and sound effects are generated by the page. No installation, server or network connection is needed after downloading.
+Download the complete `index.html` (about 38.1 MB) and open it in a browser with WebGL 2 and hardware acceleration. All code, textures, lighting data and preview images are embedded, and all music and sound effects are generated by the page. No installation, server or network connection is needed after downloading.
 
 The stags, boar, polar bears, red fox, elephant, tiger, macaque and crocodile use embedded 3D meshes with procedural skin and fur shaders. The scenes combine procedural geometry, photographic textures, shaders and animated wildlife. They have bounded terrain and simplified collisions. A desktop GPU is recommended. The renderer adjusts resolution while exploring to reduce frame drops.
+
+## Performance and playtesting
+
+On the website, the title and loading art come first. The first 4.8 MB contain the engine, gameplay code and starter assets for Winter Valley. The browser continues downloading the full file. The game replaces the starter textures as higher resolution versions become available. Selecting another world early can mean waiting for the rest of the file. The loader tracks startup stages, so the percentage is an estimate of readiness.
+
+**Automatic** targets a frame budget of 16.7 ms on desktop and 33.3 ms on touch devices. These correspond to 60 and 30 fps. Actual results depend on hardware, browser and scene. In Controls, enable **Show frame statistics** to see recent frame rate, frame time at the 95th percentile, resolution and main draw count. **Export frame data** saves a local trace.
+
+To record a problem, choose **Pause → Leave feedback**. Add what you were trying to do and what happened. **Copy report** or **Save report** includes the current objective, viewport size and frame statistics when available. Reports stay on your device until you share them.
+
+For a first-time playtest, let the player use the title screen without instructions. Note when they light the torch, how they handle their first gust and where they stop. Ask what they thought the next objective was. Repeat on a phone in landscape and on a laptop.
 
 ## Graphics and development
 
@@ -249,6 +279,10 @@ Start with **Controls → Graphics → Automatic**. It starts on Battery for coa
 | Hollow Parish | Toggle the flashlight with **L** to see drifting motes, the beam in the fog and wet stone along the path. |
 
 Each world has a separate colour grade. The renderer samples packed normal, roughness and occlusion maps, procedural noise and filtered shadow maps. Thin materials use an approximation of subsurface light scattering. Balanced and High preserve bright highlights in a half-float render target when the browser exposes `EXT_color_buffer_float`. Other devices use the standard colour buffer. Camera blur uses depth reprojection and does not track individual moving objects.
+
+The earliest expeditions revolved around finding beacons. The Long Night gives those fires a second role as warm refuges. Making the cabin enterable meant splitting a single collision box into walls, steps and furniture. The same navigation tests caught a guided path that snagged on a whale skeleton.
+
+The current build uses a softer snow sprite, folded branches on nearby pines at Balanced and High, more rounded boulders and a separate outer wing motion for gliding birds. Look for boot treads and breath outside the winter cabins. The wind rises before gusts and the music responds as warmth falls.
 
 To edit Meridian, open `index.html` in a text editor that handles large files. Search for `// src/` to jump between the embedded JavaScript sections. The page styles are in the `<style>` block near the top. Save the file and reload it in your browser. No build step is required.
 
