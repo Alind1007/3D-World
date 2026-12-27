@@ -2,6 +2,8 @@
 
 [Explore online](https://alind1007.github.io/3D-World/) · [Download the standalone HTML](https://github.com/Alind1007/3D-World/raw/refs/heads/main/index.html)
 
+**The entire game is in `index.html`.** Download that one file and open it in a WebGL 2 browser to play all seven worlds offline. This README is the optional player guide.
+
 Meridian opens in Winter Valley. Pick a world and choose **Missions** to start a three-stage journey. You can also play **Begin the crossing** in Winter Valley, try **Ocean → Begin the dive**, or explore freely in any world.
 
 ## Field notes
@@ -162,10 +164,11 @@ The elephant, tiger, macaque and crocodile use embedded 3D meshes with procedura
 
 **Automatic** adjusts internal resolution as you explore. It starts on Battery for coarse pointers and Balanced for other inputs. Battery uses sky reflections and simpler geometry. Balanced and High use planar reflections and flashlight shadows. Resolution and effects change immediately. Texture resolution and geometry detail change on your next world switch. Controls also offers a compass view, environmental captions and frame diagnostics.
 
-Developers can edit the source under [src](src) and rebuild the release with `python3 tools/build.py`. See [DEVELOPMENT.md](DEVELOPMENT.md) for the pipeline, tests, known limits and measurement guidance.
+To edit Meridian, open `index.html` in a text editor that handles large files. Search for `// src/` to jump between the embedded JavaScript sections. The page styles are in the `<style>` block near the top. Save the file and reload it in your browser. No build step is required.
 
 ## Credits
 
+- [Alind Sharma’s portfolio](https://alind1007.github.io/)
 - [Three.js](https://threejs.org/) r175, MIT license included in the HTML. Water normal map from the Three.js examples.
 - [Poly Haven](https://polyhaven.com/) CC0 surface textures, normal maps and sky panoramas. Asset names appear in the HTML.
 - Earth, Moon and cloud maps from the [Three.js planet textures](https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets) and the [three-globe night map](https://github.com/vasturiano/three-globe/blob/master/example/img/earth-night.jpg).
