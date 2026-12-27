@@ -12,6 +12,28 @@ On land, press **Space**, click the mouse wheel or tap **↑ Jump**. Keep moving
 
 In **Winter Valley**, look for the polar bear and cub on the cabin bank and a red fox across the stream. Stand back to watch them sniff, turn and walk. They move away when you get close. Press **P** for a photograph.
 
+## Field gear and wildlife
+
+Try **Winter Valley → Explore freely**. Look across the river for stags, then turn right toward the cabin fence to find a sapling with two mint bands. Gear is available in free exploration in all five walking worlds. You can finish every mission and wildlife study without hunting.
+
+| World | Wildlife to look for |
+| --- | --- |
+| Coral Passage | Sea turtles glide between the reef arches. |
+| Earth Orbit | Butterflies circle flowers inside two glass habitats near the station. |
+| Winter Valley | Snowy owls bank above the river while stags graze on the banks. |
+| Palm Lagoon | Wild boar roam the island, gulls circle above it and turtles swim offshore. |
+| Neon Bay | Flocks of rock pigeons fly along the streets. |
+| Emerald Basin | Scarlet macaws fly over the ford. Watch the banks for boar and stags. |
+| Hollow Parish | Ravens circle the chapel. Stags and a wild boar move through the mist. |
+
+Tap **Gear** to cycle through the knife, bow and empty hands. On a keyboard, press **1**, **2** or **3**. Use the on-screen action button, **X**, or the primary mouse button with mouse look. In **Drag to look**, use **X** or the action button. Return to shore before using tools.
+
+- **Knife** — Stand within two metres of a banded sapling. Aim at the trunk and tap **Cut** three times. The tree falls, leaving a stump and a clear path. You collect one wood and craft up to four arrows. Saplings regrow after 80 seconds once you move away. Unmarked trees stay standing.
+- **Bow** — You start with 12 arrows. Hold **Draw** until the ring fills, then release. A longer draw gives the arrow more speed. Aim ahead of moving targets and allow for drop at long range. Walk over a missed arrow to recover it.
+- **Hunting** — Approach slowly. Stags and wild boar flee when startled, and nearby birds scatter after an impact. The sight names eligible targets. A successful hunt with either tool grants **Swift**, an 18% speed boost for 24 seconds. The new stags, boar and flying birds are huntable. Bears, cubs, foxes, aquatic life and wildlife from the original studies are protected.
+
+Open **Field notes** to see wood collected, hunts and your longest hit. Progress exports include these records. Quiver contents, fallen trees and the positions of animals reset when you load another world.
+
 ## Field notes
 
 Enter a world in free exploration and press **B** or choose the notebook icon. In Ocean and Winter use **Explore freely**. Each study has an optional guided approach. The seven rewards persist in your browser when storage is available.
@@ -41,7 +63,9 @@ Press **P** to freeze the scene and save a photo at either location. The journal
 
 Select **Horror** or press **7**. Follow the lamps to the chapel and explore the cemetery and the well. Low fog drifts between the graves. Step inside the chapel and follow the aisle. Toggle the flashlight with **L** or in Controls.
 
-Choose **Quiet exploration**, **Suspense** or **Full** on entry, including visits through Missions and the Journal. Quiet is the initial choice. It leaves all rewards accessible and disables directed encounters. Suspense adds footsteps and distant figures. Full also allows sudden encounters after a discovery. Change this setting during play in Controls.
+Choose **Quiet exploration**, **Suspense** or **Full** on entry, including visits through Missions and the Journal. Quiet is the initial choice. It disables directed encounters and leaves all rewards accessible. You can switch to Quiet at any time in Controls.
+
+In **Suspense**, listen for a second set of footsteps behind you. A distant figure follows while you explore outside. Turn to face it and it stops. Keep the flashlight on it to make it retreat faster. **Full** lets it get closer and adds sudden sounds and jump scares, even before the first discovery. The chapel interior is a refuge in both modes.
 
 ## Missions
 
@@ -139,7 +163,9 @@ Click the scene to look around with the mouse, and press **Esc** to free the poi
 | W / S | Move forward / backward |
 | A / D | Strafe left / right |
 | Either Shift (⇧) | Hold to boost while moving |
-| Hold primary click | Travel forward without a keyboard |
+| 1 / 2 / 3 or 0 | Equip the knife / bow / empty hands in free exploration on land |
+| X or primary click with a tool | Cut once with the knife or hold and release to shoot the bow |
+| Hold primary click with empty hands | Travel forward without a keyboard |
 | Space or middle mouse | Jump on land. Space toggles auto-glide in Ocean and Orbit. |
 | V | Toggle auto-glide for hands-free forward movement in any world |
 | Arrow keys | Look around |
@@ -163,7 +189,7 @@ For a trackpad, enable **Drag to look** in Controls and use the keyboard to trav
 
 ## Offline use
 
-Download the complete `index.html` (about 42 MB) and open it in a browser with WebGL 2 and hardware acceleration. All code, textures and preview images are embedded, and all music and sound effects are generated by the page. No installation, server or network connection is needed after downloading.
+Download the complete `index.html` (about 43 MB) and open it in a browser with WebGL 2 and hardware acceleration. All code, textures and preview images are embedded, and all music and sound effects are generated by the page. No installation, server or network connection is needed after downloading.
 
 The polar bears, red fox, elephant, tiger, macaque and crocodile use embedded 3D meshes with procedural skin and fur shaders. The scenes combine procedural geometry, photographic textures, shaders and animated wildlife. They have bounded terrain and simplified collisions. A desktop GPU is recommended. The renderer adjusts resolution while exploring to reduce frame drops.
 
