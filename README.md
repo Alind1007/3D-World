@@ -292,7 +292,7 @@ To edit Meridian, open `index.html` in a text editor that handles large files. S
 
 ## Credits
 
-- [Alind Sharma’s portfolio](https://alind1007.github.io/)
+- Meridian was built by Alind Sharma.
 - [Three.js](https://threejs.org/) r175, MIT license included in the HTML. Water normal map from the Three.js examples.
 - [Poly Haven](https://polyhaven.com/license) CC0 surface textures, normal maps and sky panoramas. The embedded HDR lighting maps use [Pink Sunrise](https://polyhaven.com/a/pink_sunrise), [Kloofendal 48d Partly Cloudy Pure Sky](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) and [Belfast Sunset Pure Sky](https://polyhaven.com/a/belfast_sunset_puresky). Packed material channels use `coral_ground_02`, `rock_face_03`, `snow_02`, `coast_sand_01`, `asphalt_02`, `damp_beach_sand` and `lichen_rock`.
 - Earth, Moon and cloud maps from the [Three.js planet textures](https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets) and the [three-globe night map](https://github.com/vasturiano/three-globe/blob/master/example/img/earth-night.jpg).
